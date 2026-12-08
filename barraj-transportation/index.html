@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barraj Transportation — Plan financier</title>
-<meta name="claude:search" content="Financial planning app for a parcel delivery company: compare delivery vans to buy or lease, loan terms, operating costs and profit. Pick a role (owner-driver, company only, driver only) and see every scenario ranked, with what-if tables. Clean blue business dashboard with tables, in French.">
+<meta name="claude:search" content="Financial planning app for a parcel delivery company: manage drivers and delivery vans (buy or lease, any loan length), company expenses and profit. Switch between the owner's personal income and the company's results, and compare every vehicle option with what-if tables. Clean blue business dashboard with tables, in French.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f4c81">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -26,7 +26,6 @@
   header h1 { margin: 0; font-size: 22px; }
   header .sub { opacity: .85; font-size: 13px; }
   header .actions button { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px; }
-  header .actions button:hover { background: rgba(255,255,255,.25); }
   nav { max-width: 1150px; margin: 14px auto 0; display: flex; gap: 4px; overflow-x: auto; }
   nav button { background: none; border: 0; color: #fff; opacity: .75; padding: 10px 14px; font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px 8px 0 0; white-space: nowrap; }
   nav button.active { background: var(--bg); color: var(--brand); opacity: 1; }
@@ -34,9 +33,8 @@
   section { display: none; }
   section.active { display: block; }
   h2 { font-size: 18px; margin: 0 0 10px; }
-  h3 { font-size: 15px; margin: 0 0 8px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
   .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
   .kpi.main { border: 2px solid var(--brand); }
   .kpi .label { color: var(--muted); font-size: 13px; }
@@ -55,10 +53,11 @@
   .legend { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
   .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-bottom: 16px; }
   .grid2 > .card { margin-bottom: 0; }
-  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 18px; }
+  .form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px 18px; }
   .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
   .field .row { display: flex; align-items: center; gap: 6px; }
   .field input, .field select, .field textarea { width: 100%; padding: 8px 10px; border: 1px solid #c9d2dd; border-radius: 8px; font: inherit; background: #fff; }
+  .field input[type=checkbox] { width: 20px; height: 20px; padding: 0; }
   .field textarea { min-height: 60px; resize: vertical; }
   .field.wide { grid-column: 1 / -1; }
   .field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
@@ -67,28 +66,31 @@
   .notes li { margin-bottom: 8px; }
   .warn { color: var(--warn); }
   .muted { color: var(--muted); }
-  .picker { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: grid; gap: 12px; }
-  .picker .line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .picker .lbl { font-weight: 600; min-width: 150px; }
+  .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .views button { text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; font: inherit; cursor: pointer; color: var(--ink); }
+  .views button.active { border-color: var(--brand); background: var(--brand-2); }
+  .views button b { display: block; font-size: 17px; }
+  .views button span { color: var(--muted); font-size: 13px; }
   .pills { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pills button { border: 1px solid #c9d2dd; background: #fff; border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
+  .pills button { border: 1px solid #c9d2dd; background: #fff; border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; }
   .pills button.active { background: var(--brand); color: #fff; border-color: var(--brand); }
-  .pills button small { display: block; font-size: 11px; opacity: .8; }
-  .picker select { padding: 7px 10px; border: 1px solid #c9d2dd; border-radius: 8px; font: inherit; min-width: 260px; max-width: 100%; }
+  .inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .inline select { padding: 7px 10px; border: 1px solid #c9d2dd; border-radius: 8px; font: inherit; max-width: 100%; }
   .btn { border: 1px solid var(--brand); background: var(--brand); color: #fff; border-radius: 8px; padding: 7px 14px; font: inherit; cursor: pointer; }
   .btn.ghost { background: #fff; color: var(--brand); }
   .btn.danger { background: #fff; color: var(--bad); border-color: #e3b3af; }
   .btn.small { padding: 4px 10px; font-size: 13px; }
   .vhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
-  .vcard.selected { border: 2px solid var(--brand); }
   .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--brand-2); color: var(--brand); margin-left: 6px; }
   .tag.best { background: #e3f4ea; color: var(--good); }
+  .tag.me { background: #fff1c7; color: #7a5600; }
   .vsum { color: var(--muted); font-size: 13px; margin-top: 10px; }
   details summary { cursor: pointer; font-weight: 600; color: var(--brand); }
   .bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 10px 0 6px; }
   .bar span { display: block; height: 100%; }
   .heat td.cell { font-weight: 600; }
   .status { font-size: 12px; opacity: .85; margin-top: 2px; }
+  .empty { color: var(--muted); padding: 10px 0; }
   .modal { position: fixed; inset: 0; background: rgba(15,25,40,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
   .modal.open { display: flex; }
   .modal .box { background: #fff; border-radius: 12px; padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
@@ -96,15 +98,13 @@
   .modal .box .btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
   @media (max-width: 600px) {
     main { padding: 14px; }
-    .picker .lbl { min-width: 0; width: 100%; }
-    .picker select { min-width: 0; width: 100%; }
-    .pills button { padding: 6px 12px; }
+    .inline select { width: 100%; }
     .kpi .value { font-size: 22px; }
     header { padding: 14px 14px 0; }
   }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 30px; }
   @media print {
-    header .actions, nav, .picker, .btn { display: none !important; }
+    header .actions, nav, .views, .btn, .inline { display: none !important; }
     section { display: block !important; page-break-after: always; }
     body { background: #fff; }
   }
@@ -123,71 +123,76 @@
       <button id="btnReset" type="button">Valeurs par défaut</button>
     </div>
   </div>
-  <nav id="tabs">
+  <nav>
     <button data-tab="dash" class="active">Tableau de bord</button>
+    <button data-tab="drivers">Chauffeurs</button>
     <button data-tab="vehicles">Véhicules</button>
+    <button data-tab="company">Entreprise</button>
     <button data-tab="all">Toutes les possibilités</button>
-    <button data-tab="inputs">Hypothèses</button>
-    <button data-tab="truck">Financement</button>
-    <button data-tab="costs">Dépenses</button>
-    <button data-tab="profit">Profit</button>
-    <button data-tab="fleet">Flotte</button>
+    <button data-tab="finance">Financement</button>
+    <button data-tab="growth">Croissance</button>
     <button data-tab="notes">Notes</button>
   </nav>
 </header>
 
 <main>
-  <!-- Sélection commune (copiée en haut des pages principales) -->
-  <template id="pickerTpl">
-    <div class="picker">
-      <div class="line"><span class="lbl">Je suis :</span><div class="pills rolePills"></div></div>
-      <div class="line"><span class="lbl">Véhicule :</span><select class="vehSelect"></select></div>
-      <div class="line termLine"><span class="lbl">Durée du prêt :</span><div class="pills termPills"></div></div>
-    </div>
-  </template>
-
   <!-- Tableau de bord -->
   <section id="dash" class="active">
-    <div class="pickerSlot"></div>
+    <div class="views viewSlot"></div>
     <div class="kpis" id="kpis"></div>
     <div class="grid2">
-      <div class="card">
-        <h2>Qui gagne quoi ? (par mois)</h2>
-        <table id="dashRoles"></table>
-      </div>
-      <div class="card">
-        <h2>Où vont les revenus d'un camion (par mois)</h2>
-        <div class="bar" id="splitBar"></div>
-        <table id="splitTable"></table>
-      </div>
+      <div class="card" id="meCard"><h2 id="meTitle"></h2><table id="meTable"></table></div>
+      <div class="card"><h2>Résultat de l'entreprise (par mois)</h2><table id="plTable"></table></div>
     </div>
     <div class="card">
-      <h2>Top 5 des possibilités pour toi</h2>
-      <p class="legend" id="topLegend"></p>
-      <table id="topTable"></table>
+      <div class="vhead"><h2 style="margin:0">Chauffeurs de l'entreprise (par mois)</h2><button class="btn small ghost" type="button" data-goto="drivers">Ajouter ou modifier</button></div>
+      <table id="driversTable"></table>
     </div>
+    <div class="card">
+      <h2>Où va l'argent de l'entreprise (par mois)</h2>
+      <div class="bar" id="splitBar"></div>
+      <table id="splitTable"></table>
+    </div>
+  </section>
+
+  <!-- Chauffeurs -->
+  <section id="drivers">
+    <p class="legend">L'entreprise compte un chauffeur par fiche. Coche « C'est moi » sur la fiche où tu conduis. Chaque chauffeur a son camion ; deux chauffeurs peuvent partager le même camion.</p>
+    <div class="vhead" style="justify-content:flex-start"><button class="btn" type="button" data-add="driver">+ Ajouter un chauffeur</button></div>
+    <div id="driverList"></div>
   </section>
 
   <!-- Véhicules -->
   <section id="vehicles">
-    <p class="legend">Ajoute, modifie, duplique ou supprime des véhicules (achat ou location). Chaque véhicule est comparé automatiquement dans « Toutes les possibilités ».</p>
+    <p class="legend">Ajoute, modifie, duplique ou supprime des véhicules. Seuls les véhicules donnés à un chauffeur comptent dans les dépenses de l'entreprise ; les autres servent à comparer.</p>
     <div class="vhead" style="justify-content:flex-start">
-      <button class="btn" type="button" data-add="buy">+ Ajouter un véhicule à acheter</button>
-      <button class="btn ghost" type="button" data-add="lease">+ Ajouter une location</button>
+      <button class="btn" type="button" data-add="buy">+ Véhicule à acheter</button>
+      <button class="btn ghost" type="button" data-add="lease">+ Véhicule en location</button>
     </div>
     <div id="vehicleList"></div>
   </section>
 
+  <!-- Entreprise -->
+  <section id="company">
+    <div id="companyForms"></div>
+    <div class="card">
+      <div class="vhead"><h2 style="margin:0">Autres dépenses de l'entreprise (par mois)</h2><button class="btn small" type="button" data-add="expense">+ Ajouter une dépense</button></div>
+      <p class="legend">Exemples : comptable, téléphone, assurance responsabilité, permis, logiciel. Elles sont déduites du profit de l'entreprise.</p>
+      <div id="expenseList"></div>
+    </div>
+  </section>
+
   <!-- Toutes les possibilités -->
   <section id="all">
-    <div class="pickerSlot" data-noveh="1"></div>
+    <div class="views viewSlot"></div>
     <div class="card">
-      <h2>Toutes les possibilités (par mois)</h2>
-      <p class="legend">Chaque véhicule × chaque durée de prêt, classé du meilleur au pire pour ton rôle. Clique sur « Choisir » pour l'utiliser partout dans l'application. Attention : un prêt plus long donne plus de revenu par mois, mais coûte plus d'intérêts au total (dernière colonne).</p>
+      <h2>Quel véhicule et quelle durée de prêt choisir ?</h2>
+      <div class="inline"><span>Pour le camion de :</span><select id="focusDriver"></select></div>
+      <p class="legend" id="allLegend"></p>
       <table id="allTable"></table>
     </div>
     <div class="card">
-      <h2>Et si… ? Ton revenu par mois selon les routes et le prix par route</h2>
+      <h2>Et si… ? Selon les routes et le prix par route (par mois)</h2>
       <p class="legend" id="whatIfLegend"></p>
       <table id="whatIfTable" class="heat"></table>
     </div>
@@ -198,64 +203,39 @@
     </div>
   </section>
 
-  <!-- Hypothèses -->
-  <section id="inputs">
-    <p class="legend">Ces valeurs s'appliquent à tous les véhicules. Les prix des véhicules se modifient dans l'onglet « Véhicules ». Tout est enregistré sur cet appareil.</p>
-    <div id="forms"></div>
-  </section>
-
   <!-- Financement -->
-  <section id="truck">
-    <div class="pickerSlot"></div>
+  <section id="finance">
+    <div class="inline"><span>Véhicule :</span><select id="financeVehicle"></select></div>
     <p class="legend">Légende : ✔ confirmé (taux officiel ou calcul) · ≈ estimation · ? à vérifier</p>
-    <div id="truckBuy">
+    <div id="financeBuy">
       <div class="grid2">
-        <div class="card"><h2>1. Véhicule</h2><table id="vehTable"></table></div>
-        <div class="card"><h2>2. Prix d'acquisition</h2><table id="acqTable"></table></div>
+        <div class="card"><h2>Véhicule</h2><table id="vehTable"></table></div>
+        <div class="card"><h2>Prix d'acquisition</h2><table id="acqTable"></table></div>
       </div>
-      <div class="card"><h2>3. Options de financement</h2><table id="finTable"></table></div>
+      <div class="card"><h2>Comparer les durées de prêt</h2><table id="finTable"></table></div>
+      <div class="card"><h2>Dépenses du véhicule (par mois)</h2><table id="opTable"></table></div>
       <div class="card">
         <details>
-          <summary>Tableau d'amortissement du prêt (<span id="amortTerm"></span> mois)</summary>
+          <summary>Tableau d'amortissement (<span id="amortTerm"></span> mois)</summary>
           <div style="margin-top:12px"><table id="amortTable"></table></div>
         </details>
       </div>
     </div>
-    <div id="truckLease" class="card"><h2>Location</h2><table id="leaseInfoTable"></table></div>
+    <div id="financeLease" class="card"><h2>Location</h2><table id="leaseTable"></table></div>
   </section>
 
-  <!-- Dépenses -->
-  <section id="costs">
-    <div class="pickerSlot"></div>
-    <p class="legend">Légende : ✔ confirmé · ≈ estimation · ? à vérifier</p>
-    <div class="card"><h2>Dépenses opérationnelles du véhicule choisi</h2><table id="opTable"></table></div>
-    <div class="card" id="vehCostCard"><h2>Coût total du véhicule par durée de prêt (par mois)</h2><table id="vehCostTable"></table></div>
-    <div class="card"><h2>Coût de tous les véhicules (par mois)</h2><p class="legend" id="allCostLegend"></p><table id="allCostTable"></table></div>
-  </section>
-
-  <!-- Profit -->
-  <section id="profit">
-    <div class="pickerSlot"></div>
-    <div class="grid2">
-      <div class="card"><h2>Profit du chauffeur (par mois)</h2><table id="driverTable"></table></div>
-      <div class="card"><h2>Ton revenu selon ton rôle</h2><table id="ownerTable"></table></div>
-    </div>
-    <div class="card"><h2>Profit de Barraj Transportation (par mois)</h2><table id="barrajTable"></table></div>
-    <div class="card" id="perVehCard"><h2>Profit par véhicule selon la durée du prêt (par mois)</h2><table id="perVehTable"></table></div>
-    <div class="card"><h2>Seuil de rentabilité</h2><table id="beTable"></table></div>
-  </section>
-
-  <!-- Flotte -->
-  <section id="fleet">
-    <div class="pickerSlot"></div>
+  <!-- Croissance -->
+  <section id="growth">
+    <div class="views viewSlot"></div>
     <div class="card">
-      <h2>Flotte (par année)</h2>
-      <p class="legend" id="fleetLegend"></p>
+      <h2>Si j'ajoute des chauffeurs (par année)</h2>
+      <div class="inline"><span>Nouveaux chauffeurs comme :</span><select id="growthTemplate"></select></div>
       <div class="field" style="max-width:260px;margin-bottom:12px">
-        <label for="fleetCustomInput">Nombre de véhicules (colonne personnalisée)</label>
-        <input type="number" id="fleetCustomInput" min="1" step="1">
+        <label for="growthCount">Nombre de nouveaux chauffeurs (colonne personnalisée)</label>
+        <input type="number" id="growthCount" min="1" step="1">
       </div>
-      <table id="fleetTable"></table>
+      <p class="legend" id="growthLegend"></p>
+      <table id="growthTable"></table>
     </div>
   </section>
 
@@ -275,73 +255,79 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "barraj-plan-v2";
-  var OLD_KEY = "barraj-plan-v1";
+  var STORAGE_KEY = "barraj-plan-v3";
+  var OLD_KEYS = ["barraj-plan-v2", "barraj-plan-v1"];
   var TERMS = [24, 36, 48, 60, 72];
-  var ROLES = [
-    { id: "owner", label: "Chauffeur et propriétaire", hint: "Je conduis et je possède Barraj" },
-    { id: "company", label: "Barraj seulement", hint: "J'engage un chauffeur" },
-    { id: "driver", label: "Chauffeur seulement", hint: "Je conduis, payé par route" }
-  ];
 
   var DEFAULT_VEHICLES = [
     { id: "ford2017", name: "Ford Transit 150 Cargo Van 2017 (occasion)", mode: "buy",
-      price: 15000, down: 0, rate: 8, saaqYear: 363.3, insurance: 200, maintenance: 250, reserve: 100, monthly: 0,
+      price: 15000, down: 0, rate: 8, term: 60, saaqYear: 363.3, insurance: 200, maintenance: 250, reserve: 100, monthly: 0,
       size: "? Vérifier au moins 270 pi³ (exigence Intelcom)",
-      notes: "Le prêteur peut refuser 60 mois sur un véhicule de 2017. Choisir un prêt sans pénalité de remboursement anticipé." },
+      notes: "Le prêteur peut refuser un long prêt sur un véhicule de 2017. Choisir un prêt sans pénalité de remboursement anticipé." },
     { id: "ulease", name: "Camion loué U-Lease", mode: "lease",
-      price: 0, down: 0, rate: 0, saaqYear: 0, insurance: 500, maintenance: 0, reserve: 0, monthly: 1500,
+      price: 0, down: 0, rate: 0, term: 0, saaqYear: 0, insurance: 500, maintenance: 0, reserve: 0, monthly: 1500,
       size: "",
       notes: "Assurance légale incluse, km illimité, assistance 24/7. Dommages, franchise et contraventions à ta charge. ⚠ Les conditions U-Lease interdisent le transport de biens contre rémunération : obtenir leur accord écrit." }
   ];
 
   var DEFAULTS = {
+    version: 3,
     companyName: "Barraj Transportation",
     client: "Intelcom",
     region: "Québec",
     activity: "Livraison commerciale de colis",
+    ownerName: "Mohamad Albarraj",
+    ownerPct: 100,
     revenuePerRoute: 480,
-    daysPerMonth: 21,
-    driverPay: 350,
-    fuelPerDay: 40,
-    fuelPaidBy: "driver",
     gst: 5,
     qst: 9.975,
-    role: "owner",
-    vehicleId: "ford2017",
-    term: 60,
-    fleetCustom: 2,
-    vehicles: DEFAULT_VEHICLES
+    view: "me",
+    focusDriverId: "d1",
+    financeVehicleId: "ford2017",
+    growthTemplateId: "d1",
+    growthCount: 2,
+    vehicles: DEFAULT_VEHICLES,
+    drivers: [
+      { id: "d1", name: "Mohamad Albarraj", isMe: true, pay: 350, routes: 21, fuelPerDay: 40, fuelPaidBy: "driver", vehicleId: "ford2017" }
+    ],
+    expenses: []
   };
 
-  var FIELDS = [
-    { group: "Entreprise", items: [
+  var COMPANY_FIELDS = [
+    { group: "L'entreprise", items: [
       { key: "companyName", label: "Nom de l'entreprise", type: "text" },
       { key: "client", label: "Client", type: "text" },
       { key: "activity", label: "Activité", type: "text" },
       { key: "region", label: "Région", type: "text" }
     ]},
-    { group: "Revenus", items: [
-      { key: "revenuePerRoute", label: "Revenu par route", unit: "$", step: 1, note: "Payé par le client, avant dépenses. ? Avant ou après TPS/TVQ ?" },
-      { key: "daysPerMonth", label: "Jours travaillés par mois", unit: "jours", step: 1, note: "21 = 5 jours par semaine" }
+    { group: "Propriétaire", items: [
+      { key: "ownerName", label: "Ton nom", type: "text" },
+      { key: "ownerPct", label: "Ta part de l'entreprise", unit: "%", step: 1, note: "100 % si l'entreprise est à toi seul" }
     ]},
-    { group: "Chauffeur", items: [
-      { key: "driverPay", label: "Paie par route", unit: "$", step: 1, note: "Payée par Barraj Transportation" },
-      { key: "fuelPerDay", label: "Essence par jour", unit: "$", step: 1, note: "Entre 30 et 50 $" },
-      { key: "fuelPaidBy", label: "Essence payée par", type: "select", options: [["driver", "Le chauffeur"], ["barraj", "Barraj Transportation"]] }
-    ]},
-    { group: "Taxes", items: [
+    { group: "Revenus et taxes", items: [
+      { key: "revenuePerRoute", label: "Revenu par route", unit: "$", step: 1, note: "Payé par le client. ? Avant ou après TPS/TVQ ?" },
       { key: "gst", label: "TPS", unit: "%", step: 0.001, note: "✔ Taux officiel" },
       { key: "qst", label: "TVQ", unit: "%", step: 0.001, note: "✔ Taux officiel" }
     ]}
   ];
 
+  var DRIVER_FIELDS = [
+    { key: "name", label: "Nom du chauffeur", type: "text" },
+    { key: "isMe", label: "C'est moi", type: "check", note: "Coche si c'est toi qui conduis ce camion" },
+    { key: "vehicleId", label: "Camion", type: "vehicle" },
+    { key: "pay", label: "Paie par route", unit: "$", step: 1 },
+    { key: "routes", label: "Routes par mois", unit: "routes", step: 1, note: "21 = 5 jours par semaine" },
+    { key: "fuelPerDay", label: "Essence par jour", unit: "$", step: 1, note: "Entre 30 et 50 $" },
+    { key: "fuelPaidBy", label: "Essence payée par", type: "select", options: [["driver", "Le chauffeur"], ["barraj", "L'entreprise"]] }
+  ];
+
   var VFIELDS = {
-    common1: [{ key: "name", label: "Nom du véhicule", type: "text", wide: true }],
+    head: [{ key: "name", label: "Nom du véhicule", type: "text", wide: true }],
     buy: [
       { key: "price", label: "Prix avant taxes", unit: "$", step: 100 },
       { key: "down", label: "Mise de fonds", unit: "$", step: 100 },
       { key: "rate", label: "Taux d'intérêt annuel", unit: "%", step: 0.1, note: "Sous réserve du prêteur" },
+      { key: "term", label: "Durée du prêt", type: "term" },
       { key: "saaqYear", label: "Immatriculation SAAQ (par année)", unit: "$/an", step: 0.01, note: "Plaque F ≤ 3 000 kg : 363,30 $" },
       { key: "insurance", label: "Assurance commerciale", unit: "$/mois", step: 10, note: "≈ À valider avec un courtier" },
       { key: "maintenance", label: "Entretien, réparations, pneus", unit: "$/mois", step: 10, note: "≈ Estimation" },
@@ -354,47 +340,72 @@
       { key: "saaqYear", label: "Immatriculation (si non incluse)", unit: "$/an", step: 0.01 },
       { key: "reserve", label: "Réserve (franchise, dommages)", unit: "$/mois", step: 10 }
     ],
-    common2: [
+    tail: [
       { key: "size", label: "Taille / capacité", type: "text", wide: true },
       { key: "notes", label: "Notes", type: "textarea", wide: true }
     ]
   };
+  var TEXT_KEYS = { name: 1, size: 1, notes: 1, fuelPaidBy: 1, vehicleId: 1 };
 
   // ---------- state ----------
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  var state = load();
+  function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36); }
 
-  function load() {
-    var s = null;
-    try { s = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) { s = null; }
-    if (!s) {
-      // migrate the first version of the app, if present
-      var old = null;
-      try { old = JSON.parse(localStorage.getItem(OLD_KEY)); } catch (e) { old = null; }
-      s = clone(DEFAULTS);
-      if (old) {
-        ["companyName", "client", "region", "activity", "revenuePerRoute", "daysPerMonth", "driverPay", "fuelPerDay", "gst", "qst", "fleetCustom"].forEach(function (k) {
-          if (old[k] !== undefined && old[k] !== "") s[k] = old[k];
-        });
-        var f = s.vehicles[0], l = s.vehicles[1];
-        if (old.vehicle) f.name = old.vehicle;
-        ["price", "down", "rate", "saaqYear", "insurance", "maintenance", "reserve"].forEach(function (k) { if (old[k] !== undefined) f[k] = old[k]; });
-        if (old.lease !== undefined) l.monthly = old.lease;
-        if (old.leaseInsurance !== undefined) l.insurance = old.leaseInsurance;
-        if (old.term) s.term = old.term;
-      }
+  // Convert a saved plan from the earlier versions of the app.
+  function migrateOld(s) {
+    var o = clone(DEFAULTS);
+    ["companyName", "client", "region", "activity", "revenuePerRoute", "gst", "qst"].forEach(function (k) { if (s[k] !== undefined && s[k] !== "") o[k] = s[k]; });
+    var term = Number(s.term) || 60;
+    if (Array.isArray(s.vehicles) && s.vehicles.length) {
+      o.vehicles = s.vehicles.map(function (v) { v = clone(v); if (v.mode === "buy" && !v.term) v.term = term; return v; });
+    } else if (s.price !== undefined || s.lease !== undefined) { // first version
+      var f = o.vehicles[0], l = o.vehicles[1];
+      if (s.vehicle) f.name = s.vehicle;
+      ["price", "down", "rate", "saaqYear", "insurance", "maintenance", "reserve"].forEach(function (k) { if (s[k] !== undefined) f[k] = s[k]; });
+      f.term = term;
+      if (s.lease !== undefined) l.monthly = s.lease;
+      if (s.leaseInsurance !== undefined) l.insurance = s.leaseInsurance;
     }
-    return normalize(s);
+    var vid = s.vehicleId || o.vehicles[0].id;
+    var company = s.role === "company";
+    o.drivers = [{ id: "d1", name: company ? "Chauffeur 1" : o.ownerName, isMe: !company,
+      pay: s.driverPay !== undefined ? s.driverPay : 350, routes: s.daysPerMonth !== undefined ? s.daysPerMonth : 21,
+      fuelPerDay: s.fuelPerDay !== undefined ? s.fuelPerDay : 40, fuelPaidBy: s.fuelPaidBy || "driver", vehicleId: vid }];
+    o.view = company ? "company" : "me";
+    if (s.fleetCustom) o.growthCount = s.fleetCustom;
+    return o;
   }
+
   function normalize(s) {
+    s = s && typeof s === "object" ? s : {};
+    if (!(Number(s.version) >= 3)) s = migrateOld(s);
     var out = clone(DEFAULTS);
-    Object.keys(DEFAULTS).forEach(function (k) { if (s[k] !== undefined && s[k] !== null && s[k] !== "") out[k] = s[k]; });
+    Object.keys(DEFAULTS).forEach(function (k) { if (s[k] !== undefined && s[k] !== null && s[k] !== "") out[k] = clone(s[k]); });
+    out.version = 3;
     if (!Array.isArray(out.vehicles) || !out.vehicles.length) out.vehicles = clone(DEFAULT_VEHICLES);
-    if (TERMS.indexOf(Number(out.term)) < 0) out.term = 60;
-    if (!ROLES.some(function (r) { return r.id === out.role; })) out.role = "owner";
-    if (!getVehicle(out.vehicleId, out)) out.vehicleId = out.vehicles[0].id;
+    out.vehicles.forEach(function (v) { if (!v.id) v.id = uid("v"); if (v.mode !== "lease") { v.mode = "buy"; if (!(Number(v.term) > 0)) v.term = 60; } });
+    if (!Array.isArray(out.drivers)) out.drivers = [];
+    out.drivers.forEach(function (d) { if (!d.id) d.id = uid("d"); if (d.vehicleId && !findIn(out.vehicles, d.vehicleId)) d.vehicleId = ""; d.isMe = !!d.isMe; });
+    if (!Array.isArray(out.expenses)) out.expenses = [];
+    if (out.view !== "company") out.view = "me";
+    if (!findIn(out.drivers, out.focusDriverId)) out.focusDriverId = out.drivers.length ? out.drivers[0].id : "";
+    if (!findIn(out.drivers, out.growthTemplateId)) out.growthTemplateId = out.drivers.length ? out.drivers[0].id : "";
+    if (!findIn(out.vehicles, out.financeVehicleId)) out.financeVehicleId = out.vehicles[0].id;
     return out;
   }
+  function findIn(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+
+  function load() {
+    var keys = [STORAGE_KEY].concat(OLD_KEYS);
+    for (var i = 0; i < keys.length; i++) {
+      var s = null;
+      try { s = JSON.parse(localStorage.getItem(keys[i])); } catch (e) { s = null; }
+      if (s) return normalize(s);
+    }
+    return normalize(clone(DEFAULTS));
+  }
+  var state = load();
+
   function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
   function save() { saveLocal(); queueRemote(); }
 
@@ -438,7 +449,7 @@
         var slow = setTimeout(function () { if (!remote.ready) setStatus("Connexion lente — enregistré sur cet appareil"); }, 10000);
         remote.doc.onSnapshot(function (snap) {
           var cached = snap.metadata && snap.metadata.fromCache;
-          if (!snap.exists && cached) return; // not an answer yet
+          if (!snap.exists && cached) return;
           var first = !remote.ready;
           if (first) { remote.ready = true; clearTimeout(slow); }
           if (snap.exists) {
@@ -447,14 +458,12 @@
             var busy = remote.writing || remote.timer;
             if (!mine && !busy && !(cached && !first)) {
               remote.pending = false;
-              state = normalize(d);
+              state = normalize(clone(d));
               saveLocal();
-              buildVehicleForms();
-              render();
+              buildAll();
             }
             if (first) setStatus("Enregistré dans ton compte Claude");
           } else if (first) {
-            // nothing stored yet: keep what this device has, save it once the person changes something
             setStatus(remote.pending ? "Enregistrement…" : "Enregistré dans ton compte Claude");
             if (remote.pending) queueRemote();
           }
@@ -466,7 +475,7 @@
     }).catch(function () { setStatus("Enregistré sur cet appareil"); });
   }
 
-  // ---------- in-page dialog (pop-ups are blocked inside claude.ai) ----------
+  // ---------- in-page dialog ----------
   var modalYes = null;
   function ask(msg, yesLabel, onYes, okOnly) {
     document.getElementById("modalMsg").textContent = msg;
@@ -477,7 +486,6 @@
     document.getElementById("modalYes").focus();
   }
   function closeModal() { document.getElementById("modal").classList.remove("open"); modalYes = null; }
-  function getVehicle(id, s) { s = s || state; for (var i = 0; i < s.vehicles.length; i++) if (s.vehicles[i].id === id) return s.vehicles[i]; return null; }
 
   // ---------- formatting ----------
   var money = new Intl.NumberFormat("fr-CA", { style: "currency", currency: "CAD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -488,12 +496,12 @@
   function $m0(v) { var r = Math.round(v); return money0.format(r === 0 ? 0 : r); }
   function signed(v, zero) { return '<span class="' + (v < 0 ? "neg" : "pos") + '">' + (zero ? $m0(v) : $m(v)) + "</span>"; }
   function esc(s) { return String(s === undefined || s === null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function n(k) { var v = Number(state[k]); return isFinite(v) ? v : 0; }
-  function vn(v, k) { var x = Number(v[k]); return isFinite(x) ? x : 0; }
-  function roleLabel(id) { for (var i = 0; i < ROLES.length; i++) if (ROLES[i].id === id) return ROLES[i].label; return ""; }
+  function num(o, k) { var x = Number(o[k]); return isFinite(x) ? x : 0; }
+  function n(k) { return num(state, k); }
+  function li(arr) { return arr.filter(Boolean).map(function (x) { return "<li>" + x + "</li>"; }).join(""); }
 
   // ---------- finance ----------
-  function pmt(r, nper, pv) { return r === 0 ? pv / nper : pv * r / (1 - Math.pow(1 + r, -nper)); }
+  function pmt(r, nper, pv) { if (nper <= 0) return 0; return r === 0 ? pv / nper : pv * r / (1 - Math.pow(1 + r, -nper)); }
   function schedule(r, nper, pv) {
     var pay = pmt(r, nper, pv), bal = pv, rows = [];
     for (var i = 1; i <= nper; i++) {
@@ -503,68 +511,90 @@
     }
     return rows;
   }
+  function termOf(v) { return Math.max(1, Math.round(num(v, "term")) || 60); }
 
-  // General figures (same for every vehicle). Optional overrides for "what if" tables.
-  function general(over) {
-    over = over || {};
-    var g = {};
-    g.revenuePerRoute = over.revenuePerRoute !== undefined ? over.revenuePerRoute : n("revenuePerRoute");
-    g.days = over.days !== undefined ? over.days : n("daysPerMonth");
-    g.driverPay = n("driverPay");
-    g.fuelPerDay = n("fuelPerDay");
-    g.barrajFuel = state.fuelPaidBy === "barraj";
-    g.revenueMonth = g.revenuePerRoute * g.days;
-    g.driverPayMonth = g.driverPay * g.days;
-    g.fuelMonth = g.fuelPerDay * g.days;
-    g.marginPerRoute = g.revenuePerRoute - g.driverPay - (g.barrajFuel ? g.fuelPerDay : 0);
-    g.grossMonth = g.marginPerRoute * g.days;
-    g.driverNet = g.driverPayMonth - (g.barrajFuel ? 0 : g.fuelMonth);
-    return g;
-  }
-
-  // One vehicle + one term (term ignored for leases).
-  function scenario(v, term, g, costFactor) {
-    costFactor = costFactor || 1;
-    var s = { v: v, term: v.mode === "buy" ? term : null };
+  // Monthly cost of one vehicle. opts: { term, costFactor }
+  function vehicleCost(st, v, opts) {
+    opts = opts || {};
+    var cf = opts.costFactor || 1;
+    var c = { v: v };
     if (v.mode === "buy") {
-      s.price = vn(v, "price");
-      s.gstAmt = s.price * n("gst") / 100;
-      s.qstAmt = s.price * n("qst") / 100;
-      s.taxes = s.gstAmt + s.qstAmt;
-      s.total = s.price + s.taxes;
-      s.financed = Math.max(s.total - vn(v, "down"), 0);
-      s.r = vn(v, "rate") / 100 / 12;
-      s.pay = pmt(s.r, term, s.financed);
-      s.totalPaid = s.pay * term;
-      s.interest = s.totalPaid - s.financed;
+      c.term = opts.term || termOf(v);
+      c.price = num(v, "price");
+      c.gstAmt = c.price * num(st, "gst") / 100;
+      c.qstAmt = c.price * num(st, "qst") / 100;
+      c.taxes = c.gstAmt + c.qstAmt;
+      c.total = c.price + c.taxes;
+      c.financed = Math.max(c.total - num(v, "down"), 0);
+      c.r = num(v, "rate") / 100 / 12;
+      c.pay = pmt(c.r, c.term, c.financed);
+      c.totalPaid = c.pay * c.term;
+      c.interest = c.totalPaid - c.financed;
     } else {
-      s.pay = vn(v, "monthly");
+      c.pay = num(v, "monthly");
     }
-    s.saaqMonth = vn(v, "saaqYear") / 12;
-    s.insurance = vn(v, "insurance") * costFactor;
-    s.maintenance = vn(v, "maintenance") * costFactor;
-    s.reserve = vn(v, "reserve");
-    s.opMonth = s.saaqMonth + s.insurance + s.maintenance;
-    s.vehMonth = s.pay + s.opMonth;
-    s.barraj = g.grossMonth - s.vehMonth;
-    s.barrajRes = s.barraj - s.reserve;
-    s.income = { owner: g.driverNet + s.barraj, company: s.barraj, driver: g.driverNet };
-    s.costPerDay = g.days ? s.vehMonth / g.days : 0;
-    s.minRevenue = g.driverPay + (g.barrajFuel ? g.fuelPerDay : 0) + s.costPerDay;
-    s.routesToPay = g.marginPerRoute > 0 ? s.vehMonth / g.marginPerRoute : Infinity;
-    return s;
+    c.saaq = num(v, "saaqYear") / 12;
+    c.insurance = num(v, "insurance") * cf;
+    c.maintenance = num(v, "maintenance") * cf;
+    c.reserve = num(v, "reserve");
+    c.month = c.pay + c.saaq + c.insurance + c.maintenance;
+    return c;
   }
 
-  function allScenarios(g) {
-    var list = [];
-    state.vehicles.forEach(function (v) {
-      if (v.mode === "buy") TERMS.forEach(function (t) { list.push(scenario(v, t, g)); });
-      else list.push(scenario(v, null, g));
+  // Whole-company result. over: { routes, revenuePerRoute, costFactor, extraMonthly, termOverride:{vehicleId,term} }
+  function compute(st, over) {
+    over = over || {};
+    var R = {};
+    R.rev = over.revenuePerRoute !== undefined ? over.revenuePerRoute : num(st, "revenuePerRoute");
+    var users = {};
+    st.drivers.forEach(function (d) { if (d.vehicleId && findIn(st.vehicles, d.vehicleId)) users[d.vehicleId] = (users[d.vehicleId] || 0) + 1; });
+    R.veh = {};
+    Object.keys(users).forEach(function (id) {
+      var v = findIn(st.vehicles, id);
+      var term = over.termOverride && over.termOverride.vehicleId === id ? over.termOverride.term : undefined;
+      R.veh[id] = vehicleCost(st, v, { term: term, costFactor: over.costFactor });
+      R.veh[id].users = users[id];
     });
-    return list;
+    R.drivers = st.drivers.map(function (d) {
+      var routes = over.routes !== undefined ? over.routes : num(d, "routes");
+      var x = { d: d, routes: routes };
+      x.revenue = R.rev * routes;
+      x.pay = num(d, "pay") * routes;
+      x.fuel = num(d, "fuelPerDay") * routes;
+      x.companyFuel = d.fuelPaidBy === "barraj" ? x.fuel : 0;
+      x.net = x.pay - (d.fuelPaidBy === "barraj" ? 0 : x.fuel);
+      var vc = R.veh[d.vehicleId];
+      x.vehShare = vc ? vc.month / vc.users : 0;
+      x.reserveShare = vc ? vc.reserve / vc.users : 0;
+      x.contribution = x.revenue - x.pay - x.companyFuel - x.vehShare;
+      return x;
+    });
+    function sum(list, k) { return list.reduce(function (a, x) { return a + x[k]; }, 0); }
+    var vlist = Object.keys(R.veh).map(function (k) { return R.veh[k]; });
+    R.revenue = sum(R.drivers, "revenue");
+    R.pay = sum(R.drivers, "pay");
+    R.companyFuel = sum(R.drivers, "companyFuel");
+    R.vehPay = sum(vlist, "pay");
+    R.vehInsurance = sum(vlist, "insurance");
+    R.vehMaint = sum(vlist, "maintenance") + sum(vlist, "saaq");
+    R.vehicles = sum(vlist, "month");
+    R.reserve = sum(vlist, "reserve");
+    R.expenses = st.expenses.reduce(function (a, e) { return a + num(e, "monthly"); }, 0) + (over.extraMonthly || 0);
+    R.profit = R.revenue - R.pay - R.companyFuel - R.vehicles - R.expenses;
+    R.profitRes = R.profit - R.reserve;
+    R.pct = Math.min(Math.max(num(st, "ownerPct"), 0), 100);
+    R.myShare = R.profit * R.pct / 100;
+    var mine = R.drivers.filter(function (x) { return x.d.isMe; });
+    R.myRoutes = sum(mine, "routes");
+    R.myPay = sum(mine, "pay");
+    R.myFuel = mine.reduce(function (a, x) { return a + (x.d.fuelPaidBy === "barraj" ? 0 : x.fuel); }, 0);
+    R.myNet = sum(mine, "net");
+    R.myTotal = R.myNet + R.myShare;
+    R.metric = st.view === "company" ? R.profit : R.myTotal;
+    R.margins = R.drivers.reduce(function (a, x) { return a + (x.routes ? (x.revenue - x.pay - x.companyFuel) / x.routes : 0); }, 0);
+    return R;
   }
-  function scLabel(s) { return esc(s.v.name) + (s.v.mode === "buy" ? " — prêt " + s.term + " mois" : " — location"); }
-  function isCurrent(s) { return s.v.id === state.vehicleId && (s.v.mode !== "buy" || s.term === n("term")); }
+  function metricLabel() { return state.view === "company" ? "Profit de " + esc(state.companyName) : "Revenu de " + esc(state.ownerName); }
 
   // ---------- table helper ----------
   function table(id, head, rows) {
@@ -584,491 +614,527 @@
     document.getElementById(id).innerHTML = h;
   }
   function st(t) { return { t: t, cls: "status" }; }
-  function li(arr) { return arr.map(function (x) { return "<li>" + x + "</li>"; }).join(""); }
-
-  // ---------- pickers ----------
-  function buildPickers() {
-    var tpl = document.getElementById("pickerTpl");
-    document.querySelectorAll(".pickerSlot").forEach(function (slot) {
-      slot.innerHTML = "";
-      var node = tpl.content.cloneNode(true);
-      if (slot.getAttribute("data-noveh")) {
-        node.querySelectorAll(".line")[1].remove();
-        node.querySelector(".termLine").remove();
-      }
-      slot.appendChild(node);
-    });
+  function L(t) { return { t: t, cls: "left" }; }
+  function sharedWithOthers(vehicleId, driverId) { return state.drivers.some(function (x) { return x.id !== driverId && x.vehicleId === vehicleId; }); }
+  function vName(id) { var v = findIn(state.vehicles, id); return v ? esc(v.name) : '<span class="muted">Aucun camion</span>'; }
+  function vehOptions(sel, withNone) {
+    return (withNone ? '<option value="">Aucun camion</option>' : "") + state.vehicles.map(function (v) {
+      return '<option value="' + esc(v.id) + '"' + (v.id === sel ? " selected" : "") + ">" + esc(v.name) + (v.mode === "buy" ? " (achat)" : " (location)") + "</option>";
+    }).join("");
   }
-  function renderPickers() {
-    var v = getVehicle(state.vehicleId);
-    document.querySelectorAll(".rolePills").forEach(function (el) {
-      el.innerHTML = ROLES.map(function (r) {
-        return '<button type="button" data-role="' + r.id + '" class="' + (r.id === state.role ? "active" : "") + '">' + r.label + "<small>" + r.hint + "</small></button>";
-      }).join("");
-    });
-    document.querySelectorAll(".vehSelect").forEach(function (el) {
-      el.innerHTML = state.vehicles.map(function (x) {
-        return '<option value="' + esc(x.id) + '"' + (x.id === state.vehicleId ? " selected" : "") + ">" + esc(x.name) + (x.mode === "buy" ? " (achat)" : " (location)") + "</option>";
-      }).join("");
-    });
-    document.querySelectorAll(".termLine").forEach(function (el) { el.style.display = v.mode === "buy" ? "" : "none"; });
-    document.querySelectorAll(".termPills").forEach(function (el) {
-      el.innerHTML = TERMS.map(function (t) {
-        return '<button type="button" data-term="' + t + '" class="' + (t === n("term") ? "active" : "") + '">' + t + " mois</button>";
-      }).join("");
-    });
+  function driverOptions(sel) {
+    return state.drivers.map(function (d) { return '<option value="' + esc(d.id) + '"' + (d.id === sel ? " selected" : "") + ">" + esc(d.name || "Sans nom") + "</option>"; }).join("");
   }
 
   // ---------- render ----------
   function render() {
-    var g = general();
-    var v = getVehicle(state.vehicleId);
-    var term = n("term");
-    var s = scenario(v, term, g);
-    var role = state.role;
-    var name = esc(state.companyName || "Barraj Transportation");
+    var R = compute(state);
+    var me = state.view !== "company";
+    var cname = esc(state.companyName || "Barraj Transportation");
+    var oname = esc(state.ownerName || "Moi");
     var client = esc(state.client);
 
-    document.getElementById("hdrName").innerHTML = name;
+    document.getElementById("hdrName").innerHTML = cname;
     document.getElementById("hdrSub").textContent = [state.activity, state.region, "Client : " + state.client].filter(Boolean).join(" · ");
     document.title = (state.companyName || "Barraj Transportation") + " — Plan financier";
-    renderPickers();
 
-    var vLabel = esc(v.name) + (v.mode === "buy" ? ", prêt de " + term + " mois" : ", location");
-    var fuelWho = g.barrajFuel ? "payée par Barraj" : "payée par le chauffeur";
+    // view switch
+    var vhtml = '<button type="button" data-view="me" class="' + (me ? "active" : "") + '"><b>' + oname + '</b><span>Moi : ma paie de chauffeur + ma part de l\'entreprise</span></button>' +
+      '<button type="button" data-view="company" class="' + (!me ? "active" : "") + '"><b>' + cname + "</b><span>L'entreprise : " + state.drivers.length + " chauffeur" + (state.drivers.length > 1 ? "s" : "") + ", profit et dépenses</span></button>";
+    document.querySelectorAll(".viewSlot").forEach(function (el) { el.innerHTML = vhtml; });
 
-    // ----- KPIs -----
-    var you = s.income[role];
-    var kpis = [];
-    if (role === "owner") {
-      kpis.push({ l: "Ton revenu total (chauffeur + propriétaire)", v: $m0(you), h: "par mois · " + $m0(you * 12) + " par année", cls: you < 0 ? "neg" : "pos", main: true });
-      kpis.push({ l: "Ta paie de chauffeur nette", v: $m0(g.driverNet), h: $m0(g.driverPay) + " × " + g.days + " routes" + (g.barrajFuel ? "" : ", moins l'essence") });
-      kpis.push({ l: "Profit de Barraj", v: $m0(s.barraj), h: "par mois, après dépenses du véhicule", cls: s.barraj < 0 ? "neg" : "pos" });
-    } else if (role === "company") {
-      kpis.push({ l: "Ton revenu (profit de Barraj)", v: $m0(you), h: "par mois · " + $m0(you * 12) + " par année", cls: you < 0 ? "neg" : "pos", main: true });
-      kpis.push({ l: "Profit après réserve d'urgence", v: $m0(s.barrajRes), h: $m0(s.reserve) + " mis de côté par mois", cls: s.barrajRes < 0 ? "neg" : "pos" });
-      kpis.push({ l: "Paie du chauffeur engagé", v: $m0(g.driverPayMonth), h: $m0(g.driverPay) + " × " + g.days + " routes, par mois" });
+    // KPIs
+    var trucks = Object.keys(R.veh).length;
+    var k = [];
+    if (me) {
+      k.push({ l: "Mon revenu total", v: $m0(R.myTotal), h: "par mois · " + $m0(R.myTotal * 12) + " par année", cls: R.myTotal < 0 ? "neg" : "pos", main: true });
+      k.push({ l: "Ma paie de chauffeur nette", v: $m0(R.myNet), h: R.myRoutes ? num1.format(R.myRoutes) + " routes par mois" : "Coche « C'est moi » dans Chauffeurs" });
+      k.push({ l: "Ma part du profit (" + num1.format(R.pct) + " %)", v: $m0(R.myShare), h: "par mois", cls: R.myShare < 0 ? "neg" : "pos" });
     } else {
-      kpis.push({ l: "Ton revenu de chauffeur", v: $m0(you), h: "par mois · " + $m0(you * 12) + " par année", cls: you < 0 ? "neg" : "pos", main: true });
-      kpis.push({ l: "Paie brute", v: $m0(g.driverPayMonth), h: $m0(g.driverPay) + " × " + g.days + " routes" });
-      kpis.push({ l: "Essence", v: $m0(g.barrajFuel ? 0 : g.fuelMonth), h: g.barrajFuel ? "payée par Barraj" : $m0(g.fuelPerDay) + " × " + g.days + " jours, à ta charge" });
+      k.push({ l: "Profit de l'entreprise", v: $m0(R.profit), h: "par mois · " + $m0(R.profit * 12) + " par année", cls: R.profit < 0 ? "neg" : "pos", main: true });
+      k.push({ l: "Profit après réserve", v: $m0(R.profitRes), h: $m0(R.reserve) + " mis de côté par mois", cls: R.profitRes < 0 ? "neg" : "pos" });
+      k.push({ l: "Paie des chauffeurs", v: $m0(R.pay), h: state.drivers.length + " chauffeur(s), par mois" });
     }
-    kpis.push({ l: "Revenu par camion", v: $m0(g.revenueMonth), h: $m0(g.revenuePerRoute) + " × " + g.days + " routes, par mois" });
-    kpis.push({ l: v.mode === "buy" ? "Mensualité du camion" : "Location du camion", v: $m0(s.pay), h: v.mode === "buy" ? $m0(s.financed) + " financés à " + num1.format(vn(v, "rate")) + " %, " + term + " mois" : "par mois, avant taxes" });
-    kpis.push({ l: "Routes pour payer le camion", v: isFinite(s.routesToPay) ? num1.format(s.routesToPay) : "—", h: "par mois, sur " + g.days + " routes" });
-    document.getElementById("kpis").innerHTML = kpis.map(function (k) {
-      return '<div class="kpi' + (k.main ? " main" : "") + '"><div class="label">' + k.l + '</div><div class="value ' + (k.cls || "") + '">' + k.v + '</div><div class="hint">' + k.h + "</div></div>";
+    k.push({ l: "Revenu de l'entreprise", v: $m0(R.revenue), h: $m0(R.rev) + " par route, par mois" });
+    k.push({ l: "Coût des camions", v: $m0(R.vehicles), h: trucks + " camion" + (trucks > 1 ? "s" : "") + " utilisé" + (trucks > 1 ? "s" : "") + ", par mois" });
+    document.getElementById("kpis").innerHTML = k.map(function (x) {
+      return '<div class="kpi' + (x.main ? " main" : "") + '"><div class="label">' + x.l + '</div><div class="value ' + (x.cls || "") + '">' + x.v + '</div><div class="hint">' + x.h + "</div></div>";
     }).join("");
 
-    // ----- roles table -----
-    table("dashRoles", ["Rôle", "Par mois", "Par année"], ROLES.map(function (r) {
-      var val = s.income[r.id];
-      return { cls: r.id === role ? "highlight" : "", cells: [r.label + '<div class="muted" style="font-size:12px;font-weight:400">' + r.hint + "</div>", signed(val), signed(val * 12, true)] };
-    }));
+    // me table
+    document.getElementById("meTitle").innerHTML = "Ce que " + oname + " gagne (par mois)";
+    table("meTable", ["", "Par mois", "Par année"], [
+      ["Paie de chauffeur (" + num1.format(R.myRoutes) + " routes)", $m(R.myPay), $m0(R.myPay * 12)],
+      ["Moins : essence", $m(-R.myFuel), $m0(-R.myFuel * 12)],
+      { cls: "total", cells: ["Paie nette", signed(R.myNet), signed(R.myNet * 12, true)] },
+      ["Part du profit de l'entreprise (" + num1.format(R.pct) + " %)", signed(R.myShare), signed(R.myShare * 12, true)],
+      { cls: "highlight", cells: ["Total pour " + oname, signed(R.myTotal), signed(R.myTotal * 12, true)] }
+    ]);
 
-    // ----- split -----
+    // P&L
+    table("plTable", ["", "Par mois", "Par année"], [
+      ["Revenu (" + num1.format(R.drivers.reduce(function (a, x) { return a + x.routes; }, 0)) + " routes)", $m(R.revenue), $m0(R.revenue * 12)],
+      ["Moins : paie des chauffeurs", $m(-R.pay), $m0(-R.pay * 12)],
+      ["Moins : essence payée par l'entreprise", $m(-R.companyFuel), $m0(-R.companyFuel * 12)],
+      ["Moins : financement / location des camions", $m(-R.vehPay), $m0(-R.vehPay * 12)],
+      ["Moins : assurance des camions", $m(-R.vehInsurance), $m0(-R.vehInsurance * 12)],
+      ["Moins : entretien et SAAQ", $m(-R.vehMaint), $m0(-R.vehMaint * 12)],
+      ["Moins : autres dépenses", $m(-R.expenses), $m0(-R.expenses * 12)],
+      { cls: "total", cells: ["Profit de l'entreprise", signed(R.profit), signed(R.profit * 12, true)] },
+      ["Moins : réserve d'urgence", $m(-R.reserve), $m0(-R.reserve * 12)],
+      { cls: "highlight", cells: ["Profit après réserve", signed(R.profitRes), signed(R.profitRes * 12, true)] }
+    ]);
+
+    // drivers table
+    if (!state.drivers.length) document.getElementById("driversTable").innerHTML = '<tbody><tr><td class="empty">Aucun chauffeur. Ajoute un chauffeur dans l\'onglet Chauffeurs.</td></tr></tbody>';
+    else table("driversTable", [L("Chauffeur"), L("Camion"), "Routes", "Revenu", "Paie", "Essence (entr.)", "Camion (part)", "Rapporte à l'entreprise", "Net du chauffeur"],
+      R.drivers.map(function (x) {
+        return { cls: x.d.isMe ? "sel" : "", cells: [L(esc(x.d.name || "Sans nom") + (x.d.isMe ? '<span class="tag me">Moi</span>' : "")), L(vName(x.d.vehicleId)), num1.format(x.routes), $m0(x.revenue), $m0(x.pay), $m0(x.companyFuel), $m0(x.vehShare), signed(x.contribution, true), $m0(x.net)] };
+      }).concat(state.drivers.length > 1 ? [{ cls: "total", cells: ["Total", "", num1.format(R.drivers.reduce(function (a, x) { return a + x.routes; }, 0)), $m0(R.revenue), $m0(R.pay), $m0(R.companyFuel), $m0(R.vehicles), signed(R.revenue - R.pay - R.companyFuel - R.vehicles, true), ""] }] : []));
+
+    // split
     var parts = [
-      { l: "Paie du chauffeur", v: g.driverPayMonth, col: "#5b8fc7" },
-      { l: "Essence (Barraj)", v: g.barrajFuel ? g.fuelMonth : 0, col: "#e0b84f" },
-      { l: v.mode === "buy" ? "Financement du camion" : "Location du camion", v: s.pay, col: "#d08c3c" },
-      { l: "Assurance commerciale", v: s.insurance, col: "#c0605a" },
-      { l: "Entretien et SAAQ", v: s.maintenance + s.saaqMonth, col: "#8e7cc3" },
-      { l: "Réserve d'urgence", v: s.reserve, col: "#9aa5b1" }
+      { l: "Paie des chauffeurs", v: R.pay, col: "#5b8fc7" },
+      { l: "Essence (entreprise)", v: R.companyFuel, col: "#e0b84f" },
+      { l: "Financement / location", v: R.vehPay, col: "#d08c3c" },
+      { l: "Assurance", v: R.vehInsurance, col: "#c0605a" },
+      { l: "Entretien et SAAQ", v: R.vehMaint, col: "#8e7cc3" },
+      { l: "Autres dépenses", v: R.expenses, col: "#6c8a9b" },
+      { l: "Réserve d'urgence", v: R.reserve, col: "#9aa5b1" }
     ].filter(function (p) { return p.v > 0; });
     var used = parts.reduce(function (a, p) { return a + p.v; }, 0);
-    var left = g.revenueMonth - used;
-    var profitPart = { l: "Profit après réserve", v: left, col: left >= 0 ? "#2e9c63" : "#b3261e" };
+    var profitPart = { l: "Profit après réserve", v: R.revenue - used, col: R.revenue - used >= 0 ? "#2e9c63" : "#b3261e" };
     parts.push(profitPart);
-    var denom = Math.max(g.revenueMonth, used) || 1;
+    var denom = Math.max(R.revenue, used) || 1;
     document.getElementById("splitBar").innerHTML = parts.filter(function (p) { return p.v > 0; }).map(function (p) {
       return '<span title="' + esc(p.l) + '" style="width:' + (p.v / denom * 100) + "%;background:" + p.col + '"></span>';
     }).join("");
     table("splitTable", ["Poste", "Par mois", "% du revenu"], parts.map(function (p) {
       return ['<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:' + p.col + ';margin-right:6px"></span>' + p.l,
-        p === profitPart ? signed(p.v) : $m(p.v),
-        g.revenueMonth ? num1.format(p.v / g.revenueMonth * 100) + " %" : "—"];
-    }).concat([{ cls: "total", cells: ["Revenu", $m(g.revenueMonth), "100 %"] }]));
+        p === profitPart ? signed(p.v) : $m(p.v), R.revenue ? num1.format(p.v / R.revenue * 100) + " %" : "—"];
+    }).concat([{ cls: "total", cells: ["Revenu", $m(R.revenue), "100 %"] }]));
 
-    // ----- all scenarios -----
-    var list = allScenarios(g);
-    var sortKey = role === "driver" ? "company" : role;
-    list.sort(function (a, b) { return b.income[sortKey] - a.income[sortKey]; });
-    var best = list[0];
-    function scRow(x, i, withBtn) {
-      var cur = isCurrent(x);
-      var tags = (i === 0 ? '<span class="tag best">Meilleur</span>' : "") + (cur ? '<span class="tag">Choisi</span>' : "");
-      var cells = [{ t: (i + 1) + ". " + scLabel(x) + tags, cls: "left" },
-        $m0(x.vehMonth),
-        signed(x.barraj, true),
-        signed(x.barrajRes, true),
-        { t: signed(x.income[role], true), cls: "sel" },
-        signed(x.income[role] * 12, true),
-        isFinite(x.routesToPay) ? num1.format(x.routesToPay) : "—",
-        x.v.mode === "buy" ? $m0(x.interest) : "—"];
-      if (withBtn) cells.push(cur ? "" : '<button class="btn small ghost" type="button" data-pick="' + esc(x.v.id) + '" data-pickterm="' + (x.term || "") + '">Choisir</button>');
-      return { cls: cur ? "highlight" : "", cells: cells };
-    }
-    var allHead = [{ t: "Possibilité", cls: "left" }, "Coût du véhicule", "Profit Barraj", "Après réserve", { t: "Ton revenu", cls: "sel" }, "Ton revenu / an", "Routes pour payer", "Intérêts totaux"];
-    table("allTable", allHead.concat([""]), list.map(function (x, i) { return scRow(x, i, true); }));
-    table("topTable", allHead.concat([""]), list.slice(0, 5).map(function (x, i) { return scRow(x, i, true); }));
-    document.getElementById("topLegend").innerHTML = "Rôle : <b>" + roleLabel(role) + "</b>. " +
-      (role === "driver" ? "Comme chauffeur seulement, ton revenu ne dépend pas du véhicule; le classement suit le profit de Barraj. " : "") +
-      "Meilleure option : <b>" + scLabel(best) + "</b>.";
+    renderPossibilities(R);
+    renderFinance();
+    renderGrowth();
+    renderNotes(R, client, cname);
+    renderSummaries(R);
+    syncInputs();
+  }
 
-    // ----- what-if grid -----
-    var revs = [-60, -30, 0, 30, 60].map(function (d) { return g.revenuePerRoute + d; }).filter(function (x) { return x > 0; });
-    var daysList = [10, 15, 18, g.days, 23].filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
-    var minV = Infinity, maxV = -Infinity, grid = {};
-    daysList.forEach(function (d) {
-      revs.forEach(function (rv) {
-        var val = scenario(v, term, general({ days: d, revenuePerRoute: rv })).income[role];
-        grid[d + "_" + rv] = val; minV = Math.min(minV, val); maxV = Math.max(maxV, val);
+  function renderPossibilities(R) {
+    var fsel = document.getElementById("focusDriver");
+    fsel.innerHTML = driverOptions(state.focusDriverId);
+    var d = findIn(state.drivers, state.focusDriverId);
+    var lbl = metricLabel();
+    if (!d) {
+      document.getElementById("allLegend").textContent = "Ajoute un chauffeur pour comparer les véhicules.";
+      document.getElementById("allTable").innerHTML = "";
+    } else {
+      var list = [];
+      state.vehicles.forEach(function (v) {
+        var terms = v.mode === "buy" ? TERMS.concat([termOf(v)]).filter(function (t, i, a) { return a.indexOf(t) === i; }).sort(function (a, b) { return a - b; }) : [null];
+        terms.forEach(function (t) {
+          // each driver needs a truck of their own: if another driver already uses this one, count a second truck of the same model
+          var s2 = clone(state), vid = v.id;
+          if (sharedWithOthers(v.id, d.id)) { var cp = clone(v); cp.id = "opt_copy"; s2.vehicles.push(cp); vid = cp.id; }
+          findIn(s2.drivers, d.id).vehicleId = vid;
+          if (t) findIn(s2.vehicles, vid).term = t;
+          var r2 = compute(s2);
+          list.push({ v: v, term: t, R: r2, cost: r2.veh[vid], copy: vid !== v.id });
+        });
       });
-    });
-    function heat(val) {
-      if (val < 0) return "background:#f9dedc";
-      var t = maxV > 0 ? Math.max(0, val) / maxV : 0;
-      return "background:rgba(46,156,99," + (0.08 + t * 0.32).toFixed(2) + ")";
+      list.sort(function (a, b) { return b.R.metric - a.R.metric; });
+      table("allTable", [L("Possibilité"), "Coût du camion", "Profit entreprise", "Revenu de " + esc(state.ownerName), { t: lbl + " / an", cls: "sel" }, "Intérêts totaux", ""], list.map(function (x, i) {
+        var cur = d.vehicleId === x.v.id && (x.v.mode !== "buy" || termOf(x.v) === x.term);
+        var label = esc(x.v.name) + (x.copy ? " (un 2e camion)" : "") + (x.v.mode === "buy" ? " — prêt " + x.term + " mois" : " — location");
+        return { cls: cur ? "highlight" : "", cells: [L((i + 1) + ". " + label + (i === 0 ? '<span class="tag best">Meilleur</span>' : "") + (cur ? '<span class="tag">Actuel</span>' : "")),
+          $m0(x.cost.month), signed(x.R.profit, true), signed(x.R.myTotal, true), { t: signed(x.R.metric * 12, true), cls: "sel" },
+          x.v.mode === "buy" ? $m0(x.cost.interest) : "—",
+          cur ? "" : '<button class="btn small ghost" type="button" data-pick="' + esc(x.v.id) + '" data-pickterm="' + (x.term || "") + '">Choisir</button>'] };
+      }));
+      document.getElementById("allLegend").innerHTML = "Chaque véhicule × chaque durée de prêt, comme si <b>" + esc(d.name) + "</b> le conduisait. Classé selon : <b>" + lbl + "</b>. « Choisir » donne ce camion (et cette durée) à " + esc(d.name) + ". Un prêt plus long baisse la mensualité mais coûte plus d'intérêts.";
     }
-    table("whatIfTable", [{ t: "Routes par mois ↓ / Prix par route →", cls: "left" }].concat(revs.map(function (rv) { return { t: $m0(rv), cls: rv === g.revenuePerRoute ? "sel" : "" }; })),
-      daysList.map(function (d) {
-        return { cells: [{ t: d + " routes" + (d === g.days ? " (actuel)" : ""), cls: "left" }].concat(revs.map(function (rv) {
-          var val = grid[d + "_" + rv], cur = d === g.days && rv === g.revenuePerRoute;
-          return { t: (cur ? "<u>" : "") + $m0(val) + (cur ? "</u>" : ""), cls: "cell", style: heat(val) };
+
+    // what-if grid
+    var revs = [-60, -30, 0, 30, 60].map(function (x) { return R.rev + x; }).filter(function (x) { return x > 0; });
+    var avgRoutes = state.drivers.length ? Math.round(R.drivers.reduce(function (a, x) { return a + x.routes; }, 0) / state.drivers.length) : 21;
+    var routesList = [10, 15, 18, avgRoutes, 23].filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
+    var maxV = 0, grid = {};
+    routesList.forEach(function (rt) { revs.forEach(function (rv) { var val = compute(state, { routes: rt, revenuePerRoute: rv }).metric; grid[rt + "_" + rv] = val; maxV = Math.max(maxV, val); }); });
+    table("whatIfTable", [L("Routes par chauffeur ↓ / Prix par route →")].concat(revs.map(function (rv) { return { t: $m0(rv), cls: rv === R.rev ? "sel" : "" }; })),
+      routesList.map(function (rt) {
+        return { cells: [L(rt + " routes" + (rt === avgRoutes ? " (≈ actuel)" : ""))].concat(revs.map(function (rv) {
+          var val = grid[rt + "_" + rv];
+          var bg = val < 0 ? "background:#f9dedc" : "background:rgba(46,156,99," + (0.08 + (maxV > 0 ? val / maxV : 0) * 0.32).toFixed(2) + ")";
+          return { t: $m0(val), cls: "cell", style: bg };
         })) };
       }));
-    document.getElementById("whatIfLegend").innerHTML = "Rôle : <b>" + roleLabel(role) + "</b> · Véhicule : <b>" + vLabel + "</b>. La case soulignée est ta situation actuelle. Rouge = perte.";
+    document.getElementById("whatIfLegend").innerHTML = "Montant : <b>" + lbl + "</b> par mois, si chaque chauffeur fait ce nombre de routes. Rouge = perte.";
 
-    // ----- risk table -----
     var risks = [
-      { l: "Situation actuelle", sc: s },
-      { l: "Assurance et entretien +25 %", sc: scenario(v, term, g, 1.25) },
-      { l: "Assurance et entretien +50 %", sc: scenario(v, term, g, 1.5) },
-      { l: "Grosse réparation de 3 000 $ cette année", sc: s, extra: 3000 / 12 },
-      { l: "5 routes de moins par mois", sc: scenario(v, term, general({ days: Math.max(g.days - 5, 0) })) },
-      { l: "Prix par route −10 %", sc: scenario(v, term, general({ revenuePerRoute: g.revenuePerRoute * 0.9 })) }
+      { l: "Situation actuelle", R: R },
+      { l: "Assurance et entretien +25 %", R: compute(state, { costFactor: 1.25 }) },
+      { l: "Assurance et entretien +50 %", R: compute(state, { costFactor: 1.5 }) },
+      { l: "Grosse réparation de 3 000 $ cette année", R: compute(state, { extraMonthly: 250 }) },
+      { l: "5 routes de moins par chauffeur", R: compute(state, { routes: Math.max(avgRoutes - 5, 0) }) },
+      { l: "Prix par route −10 %", R: compute(state, { revenuePerRoute: R.rev * 0.9 }) }
     ];
-    table("riskTable", [{ t: "Situation", cls: "left" }, "Profit Barraj / mois", { t: "Ton revenu / mois", cls: "sel" }, "Ton revenu / an", "Écart / an"], risks.map(function (r, i) {
-      var extra = r.extra || 0;
-      var b = r.sc.barraj - extra;
-      var yv = r.sc.income[role] - (role === "driver" ? 0 : extra);
-      return { cls: i === 0 ? "highlight" : "", cells: [{ t: r.l, cls: "left" }, signed(b, true), { t: signed(yv, true), cls: "sel" }, signed(yv * 12, true), i === 0 ? "—" : signed((yv - s.income[role]) * 12, true)] };
+    table("riskTable", [L("Situation"), "Profit entreprise / mois", { t: lbl + " / mois", cls: "sel" }, "Écart / an"], risks.map(function (x, i) {
+      return { cls: i === 0 ? "highlight" : "", cells: [L(x.l), signed(x.R.profit, true), { t: signed(x.R.metric, true), cls: "sel" }, i === 0 ? "—" : signed((x.R.metric - R.metric) * 12, true)] };
     }));
-    document.getElementById("riskLegend").innerHTML = "Rôle : <b>" + roleLabel(role) + "</b> · Véhicule : <b>" + vLabel + "</b>.";
+    document.getElementById("riskLegend").innerHTML = "Montant : <b>" + lbl + "</b>.";
+  }
 
-    // ----- financing -----
-    document.getElementById("truckBuy").style.display = v.mode === "buy" ? "" : "none";
-    document.getElementById("truckLease").style.display = v.mode === "buy" ? "none" : "";
-    if (v.mode === "buy") {
-      table("vehTable", null, [
-        ["Véhicule", { t: esc(v.name), cls: "left" }],
-        ["Utilisation", { t: esc(state.activity) + " · " + esc(state.region), cls: "left" }],
-        ["Taille", { t: '<span class="warn">' + esc(v.size || "—") + "</span>", cls: "left" }],
-        ["Notes", { t: esc(v.notes || "—"), cls: "left" }]
+  function renderFinance() {
+    var fsel = document.getElementById("financeVehicle");
+    fsel.innerHTML = vehOptions(state.financeVehicleId);
+    var v = findIn(state.vehicles, state.financeVehicleId);
+    var buy = v.mode === "buy";
+    document.getElementById("financeBuy").style.display = buy ? "" : "none";
+    document.getElementById("financeLease").style.display = buy ? "none" : "";
+    var c = vehicleCost(state, v);
+    var usedBy = state.drivers.filter(function (d) { return d.vehicleId === v.id; }).map(function (d) { return esc(d.name); });
+    if (!buy) {
+      table("leaseTable", ["Élément", "Montant", { t: "Notes", cls: "status" }], [
+        ["Véhicule", L(esc(v.name)), st(usedBy.length ? "Utilisé par : " + usedBy.join(", ") : "Pas encore donné à un chauffeur")],
+        ["Location par mois (avant taxes)", $m(c.pay), st("≈ " + $m0(c.pay * (1 + (n("gst") + n("qst")) / 100)) + " avec taxes")],
+        ["Assurance", $m(c.insurance), st("")],
+        ["Entretien et immatriculation", $m(c.maintenance + c.saaq), st("")],
+        { cls: "total", cells: ["Total par mois", $m(c.month), st($m0(c.month * 12) + " par année")] },
+        ["Notes", L(esc(v.notes || "—")), st("")]
       ]);
-      table("acqTable", ["Élément", "Montant", { t: "Statut", cls: "status" }], [
-        ["Prix avant taxes", $m(s.price), st("Fourni (prix du véhicule)")],
-        ["TPS (" + numX.format(n("gst")) + " %)", $m(s.gstAmt), st("✔ taux officiel")],
-        ["TVQ (" + numX.format(n("qst")) + " %)", $m(s.qstAmt), st("✔ taux officiel")],
-        ["Total des taxes", $m(s.taxes), st("✔ calcul")],
-        { cls: "total", cells: ["Prix total avec taxes", $m(s.total), st("✔ calcul")] },
-        ["Mise de fonds", $m(vn(v, "down")), st("Hypothèse")],
-        ["Taux d'intérêt annuel", num1.format(vn(v, "rate")) + " %", st("Hypothèse, sous réserve du prêteur")],
-        { cls: "highlight", cells: ["Montant financé", $m(s.financed), st("✔ calcul (taxes financées)")] }
-      ]);
-      var terms = TERMS.map(function (t) {
-        var x = scenario(v, t, g), sch = schedule(x.r, t, x.financed), i1 = 0;
-        for (var i = 0; i < 12; i++) i1 += sch[i].interest;
-        x.int1 = i1; x.princ1 = x.pay * 12 - i1; x.bal1 = x.financed - x.princ1; x.schedule = sch;
-        return x;
-      });
-      var tHead = ["Élément"].concat(TERMS.map(function (t) { return { t: t + " mois", cls: t === term ? "sel" : "" }; }));
-      function tRow(label, fn, cls) { return { cls: cls || "", cells: [label].concat(terms.map(function (x) { return { t: fn(x), cls: x.term === term ? "sel" : "" }; })) }; }
-      table("finTable", tHead, [
-        tRow("Mensualité", function (x) { return $m(x.pay); }, "total"),
-        tRow("Intérêts totaux", function (x) { return $m(x.interest); }),
-        tRow("Total remboursé", function (x) { return $m(x.totalPaid); }),
-        tRow("Intérêts payés, année 1 (dépense)", function (x) { return $m(x.int1); }),
-        tRow("Capital remboursé, année 1 (pas une dépense)", function (x) { return $m(x.princ1); }),
-        tRow("Solde dû après 1 an", function (x) { return $m(x.bal1); })
-      ]);
-      var cur = terms[TERMS.indexOf(term)];
-      document.getElementById("amortTerm").textContent = term;
-      table("amortTable", ["Mois", "Paiement", "Intérêts", "Capital", "Solde"], cur.schedule.map(function (r) {
-        return { cls: r.m % 12 === 0 ? "sel" : "", cells: [r.m, $m(r.pay), $m(r.interest), $m(r.principal), $m(r.bal)] };
-      }));
-
-      table("vehCostTable", tHead, [
-        tRow("Financement", function (x) { return $m(x.pay); }),
-        tRow("Immatriculation SAAQ", function (x) { return $m(x.saaqMonth); }),
-        tRow("Assurance commerciale", function (x) { return $m(x.insurance); }),
-        tRow("Entretien, réparations et pneus", function (x) { return $m(x.maintenance); }),
-        tRow("Total mensuel", function (x) { return $m(x.vehMonth); }, "total"),
-        tRow("Total annuel", function (x) { return $m(x.vehMonth * 12); }, "highlight")
-      ]);
-      table("perVehTable", tHead, [
-        tRow("Revenu (" + $m0(g.revenuePerRoute) + " × " + g.days + ")", function () { return $m(g.revenueMonth); }),
-        tRow("Moins : paie du chauffeur", function () { return $m(-g.driverPayMonth); }),
-        tRow("Moins : essence (Barraj)", function () { return $m(g.barrajFuel ? -g.fuelMonth : 0); }),
-        tRow("Profit AVANT dépenses", function () { return $m(g.grossMonth); }, "total"),
-        tRow("Moins : coût du véhicule", function (x) { return $m(-x.vehMonth); }),
-        tRow("Profit APRÈS dépenses", function (x) { return signed(x.barraj); }, "total"),
-        tRow("Moins : réserve d'urgence", function (x) { return $m(-x.reserve); }),
-        tRow("Profit après réserve (mois)", function (x) { return signed(x.barrajRes); }, "total"),
-        tRow("Profit après réserve (année)", function (x) { return signed(x.barrajRes * 12); }, "highlight")
-      ]);
-    } else {
-      table("leaseInfoTable", ["Élément", "Montant", { t: "Notes", cls: "status" }], [
-        ["Véhicule", { t: esc(v.name), cls: "left" }, st("")],
-        ["Location par mois (avant taxes)", $m(s.pay), st("Taxes en plus : ≈ " + $m0(s.pay * (1 + (n("gst") + n("qst")) / 100)) + " avec taxes")],
-        ["Location par année", $m(s.pay * 12), st("")],
-        ["Pas de prêt", "—", st("Le camion n'est pas à toi à la fin.")],
-        ["Notes", { t: esc(v.notes || "—"), cls: "left" }, st("")]
-      ]);
+      return;
     }
-    document.getElementById("vehCostCard").style.display = v.mode === "buy" ? "" : "none";
-    document.getElementById("perVehCard").style.display = v.mode === "buy" ? "" : "none";
-
-    // ----- costs -----
+    table("vehTable", null, [
+      ["Véhicule", L(esc(v.name))],
+      ["Utilisé par", L(usedBy.length ? usedBy.join(", ") : '<span class="muted">Pas encore donné à un chauffeur</span>')],
+      ["Taille", L('<span class="warn">' + esc(v.size || "—") + "</span>")],
+      ["Notes", L(esc(v.notes || "—"))]
+    ]);
+    table("acqTable", ["Élément", "Montant", { t: "Statut", cls: "status" }], [
+      ["Prix avant taxes", $m(c.price), st("Fourni")],
+      ["TPS (" + numX.format(n("gst")) + " %)", $m(c.gstAmt), st("✔ taux officiel")],
+      ["TVQ (" + numX.format(n("qst")) + " %)", $m(c.qstAmt), st("✔ taux officiel")],
+      { cls: "total", cells: ["Prix total avec taxes", $m(c.total), st("✔ calcul")] },
+      ["Mise de fonds", $m(num(v, "down")), st("Hypothèse")],
+      ["Taux d'intérêt annuel", num1.format(num(v, "rate")) + " %", st("Sous réserve du prêteur")],
+      { cls: "highlight", cells: ["Montant financé", $m(c.financed), st("✔ calcul (taxes financées)")] }
+    ]);
+    var myTerm = termOf(v);
+    var terms = TERMS.concat([myTerm]).filter(function (t, i, a) { return a.indexOf(t) === i; }).sort(function (a, b) { return a - b; });
+    var cols = terms.map(function (t) {
+      var x = vehicleCost(state, v, { term: t }), sch = schedule(x.r, t, x.financed), i1 = 0;
+      for (var i = 0; i < Math.min(12, sch.length); i++) i1 += sch[i].interest;
+      x.int1 = i1; x.princ1 = x.pay * Math.min(12, t) - i1; x.bal1 = x.financed - x.princ1; x.schedule = sch;
+      return x;
+    });
+    function tRow(label, fn, cls) { return { cls: cls || "", cells: [label].concat(cols.map(function (x) { return { t: fn(x), cls: x.term === myTerm ? "sel" : "" }; })) }; }
+    table("finTable", ["Élément"].concat(cols.map(function (x) { return { t: x.term + " mois" + (x.term === myTerm ? " (choisi)" : ""), cls: x.term === myTerm ? "sel" : "" }; })), [
+      tRow("Mensualité", function (x) { return $m(x.pay); }, "total"),
+      tRow("Coût total du camion / mois", function (x) { return $m(x.month); }),
+      tRow("Intérêts totaux", function (x) { return $m(x.interest); }),
+      tRow("Total remboursé", function (x) { return $m(x.totalPaid); }),
+      tRow("Intérêts payés, année 1", function (x) { return $m(x.int1); }),
+      tRow("Solde dû après 1 an", function (x) { return $m(x.bal1); })
+    ]);
     table("opTable", ["Dépense", "Par mois", "Par année", { t: "Statut", cls: "status" }], [
-      [v.mode === "buy" ? "Financement (" + term + " mois)" : "Location", $m(s.pay), $m(s.pay * 12), st(v.mode === "buy" ? "✔ calcul" : "Avant taxes")],
-      ["Immatriculation SAAQ", $m(s.saaqMonth), $m(vn(v, "saaqYear")), st(v.mode === "buy" ? "✔ tarif SAAQ" : "")],
-      ["Assurance commerciale", $m(s.insurance), $m(s.insurance * 12), st("≈ à valider avec un courtier")],
-      ["Entretien, réparations et pneus", $m(s.maintenance), $m(s.maintenance * 12), st("≈ estimation")],
-      { cls: "total", cells: ["Total du véhicule", $m(s.vehMonth), $m(s.vehMonth * 12), st("Calcul")] },
-      ["Essence", $m(g.barrajFuel ? g.fuelMonth : 0), $m(g.barrajFuel ? g.fuelMonth * 12 : 0), st(fuelWho)],
-      ["Réserve d'urgence", $m(s.reserve), $m(s.reserve * 12), st("≈ mise de côté : " + $m0(s.reserve * 24) + " après 2 ans")]
+      ["Financement (" + myTerm + " mois)", $m(c.pay), $m(c.pay * 12), st("✔ calcul")],
+      ["Immatriculation SAAQ", $m(c.saaq), $m(c.saaq * 12), st("✔ tarif SAAQ")],
+      ["Assurance commerciale", $m(c.insurance), $m(c.insurance * 12), st("≈ à valider avec un courtier")],
+      ["Entretien, réparations et pneus", $m(c.maintenance), $m(c.maintenance * 12), st("≈ estimation")],
+      { cls: "total", cells: ["Total du camion", $m(c.month), $m(c.month * 12), st("Calcul")] },
+      ["Réserve d'urgence", $m(c.reserve), $m(c.reserve * 12), st("Mise de côté : " + $m0(c.reserve * 24) + " après 2 ans")]
     ]);
-    var costList = state.vehicles.map(function (x) { return scenario(x, term, g); });
-    table("allCostTable", [{ t: "Véhicule", cls: "left" }, "Financement / location", "SAAQ", "Assurance", "Entretien", "Total / mois", "Total / an"], costList.map(function (x) {
-      return { cls: x.v.id === state.vehicleId ? "highlight" : "", cells: [{ t: esc(x.v.name) + (x.v.mode === "buy" ? " (achat)" : " (location)"), cls: "left" }, $m0(x.pay), $m0(x.saaqMonth), $m0(x.insurance), $m0(x.maintenance), $m0(x.vehMonth), $m0(x.vehMonth * 12)] };
+    var cur = cols[terms.indexOf(myTerm)];
+    document.getElementById("amortTerm").textContent = myTerm;
+    table("amortTable", ["Mois", "Paiement", "Intérêts", "Capital", "Solde"], cur.schedule.map(function (r) {
+      return { cls: r.m % 12 === 0 ? "sel" : "", cells: [r.m, $m(r.pay), $m(r.interest), $m(r.principal), $m(r.bal)] };
     }));
-    document.getElementById("allCostLegend").textContent = "Les véhicules achetés sont calculés avec un prêt de " + term + " mois.";
+  }
 
-    // ----- profit -----
-    table("driverTable", ["", "Par mois"], [
-      ["Paie (" + $m0(g.driverPay) + " × " + g.days + " routes)", $m(g.driverPayMonth)],
-      ["Moins : essence (" + $m0(g.fuelPerDay) + " × " + g.days + " jours, " + fuelWho + ")", $m(g.barrajFuel ? 0 : -g.fuelMonth)],
-      { cls: "total", cells: ["Profit du chauffeur", signed(g.driverNet)] },
-      { cls: "highlight", cells: ["Par année", signed(g.driverNet * 12)] }
+  function renderGrowth() {
+    var gsel = document.getElementById("growthTemplate");
+    gsel.innerHTML = driverOptions(state.growthTemplateId);
+    var t = findIn(state.drivers, state.growthTemplateId);
+    var gi = document.getElementById("growthCount");
+    var gc = Math.max(1, Math.round(n("growthCount")));
+    if (document.activeElement !== gi) gi.value = gc;
+    if (!t) { document.getElementById("growthLegend").textContent = "Ajoute un chauffeur pour voir la croissance."; document.getElementById("growthTable").innerHTML = ""; return; }
+    var sizes = [0, 1, 2, 4, 9];
+    if (sizes.indexOf(gc) < 0) sizes.push(gc);
+    sizes.sort(function (a, b) { return a - b; });
+    var res = sizes.map(function (k) {
+      var s2 = clone(state);
+      var tv = findIn(s2.vehicles, t.vehicleId);
+      for (var i = 0; i < k; i++) {
+        var nd = clone(t); nd.id = "g" + i; nd.isMe = false; nd.name = "Nouveau " + (i + 1);
+        if (tv) { var nv = clone(tv); nv.id = "gv" + i; s2.vehicles.push(nv); nd.vehicleId = nv.id; }
+        s2.drivers.push(nd);
+      }
+      return { k: k, R: compute(s2) };
+    });
+    function row(label, fn, cls) { return { cls: cls || "", cells: [label].concat(res.map(fn)) }; }
+    table("growthTable", ["Par année"].concat(res.map(function (x) { return { t: (x.k === 0 ? "Aujourd'hui" : "+" + x.k + " chauffeur" + (x.k > 1 ? "s" : "")) + '<div class="muted" style="font-weight:400">' + (state.drivers.length + x.k) + " au total</div>", cls: x.k === gc ? "sel" : "" }; })), [
+      row("Revenu", function (x) { return $m0(x.R.revenue * 12); }),
+      row("Paie des chauffeurs", function (x) { return $m0(x.R.pay * 12); }),
+      row("Coût des camions", function (x) { return $m0(x.R.vehicles * 12); }),
+      row("Autres dépenses", function (x) { return $m0(x.R.expenses * 12); }),
+      row("Profit de l'entreprise", function (x) { return signed(x.R.profit * 12, true); }, "total"),
+      row("Profit après réserve", function (x) { return signed(x.R.profitRes * 12, true); }),
+      row("Revenu de " + esc(state.ownerName), function (x) { return signed(x.R.myTotal * 12, true); }, "highlight")
     ]);
-    table("ownerTable", ["Rôle", "Ta paie nette", "Profit Barraj", "Total / mois", "Total / an"], ROLES.map(function (r) {
-      var pay = r.id === "company" ? 0 : g.driverNet, bp = r.id === "driver" ? 0 : s.barraj;
-      return { cls: r.id === role ? "highlight" : "", cells: [r.label, $m0(pay), signed(bp, true), signed(pay + bp, true), signed((pay + bp) * 12, true)] };
-    }));
-    table("barrajTable", ["Étape", vLabel], [
-      ["Revenu par route", $m(g.revenuePerRoute)],
-      ["Moins : paie du chauffeur", $m(-g.driverPay)],
-      ["Moins : essence (si payée par Barraj)", $m(g.barrajFuel ? -g.fuelPerDay : 0)],
-      ["Marge par route", $m(g.marginPerRoute)],
-      ["× Routes par mois", g.days],
-      { cls: "total", cells: ["Profit AVANT dépenses (par mois)", $m(g.grossMonth)] },
-      [v.mode === "buy" ? "Moins : financement" : "Moins : location", $m(-s.pay)],
-      ["Moins : assurance commerciale", $m(-s.insurance)],
-      ["Moins : entretien et immatriculation", $m(-(s.maintenance + s.saaqMonth))],
-      { cls: "total", cells: ["Profit APRÈS dépenses (par mois)", signed(s.barraj)] },
-      ["Moins : réserve d'urgence", $m(-s.reserve)],
-      { cls: "total", cells: ["Profit après réserve (par mois)", signed(s.barrajRes)] },
-      { cls: "highlight", cells: ["Profit APRÈS dépenses (par année)", signed(s.barraj * 12)] }
-    ]);
-    table("beTable", ["Élément", vLabel], [
-      ["Coût du véhicule par jour travaillé", $m(s.costPerDay)],
-      ["Revenu minimum par route (chauffeur + véhicule)", $m(s.minRevenue)],
-      ["Routes par mois pour payer le véhicule", isFinite(s.routesToPay) ? num1.format(s.routesToPay) : "—"],
-      ["Routes par mois pour ne rien perdre (avec réserve)", g.marginPerRoute > 0 ? num1.format((s.vehMonth + s.reserve) / g.marginPerRoute) : "—"]
-    ]);
+    document.getElementById("growthLegend").innerHTML = "Chaque nouveau chauffeur a la même paie, les mêmes routes et un camion comme celui de <b>" + esc(t.name) + "</b> (" + vName(t.vehicleId) + ").";
+  }
 
-    // ----- fleet -----
-    var fc = Math.max(1, Math.round(n("fleetCustom")));
-    var sizes = [1, 3, 5, 10];
-    if (sizes.indexOf(fc) < 0) sizes.push(fc);
-    var fleetInput = document.getElementById("fleetCustomInput");
-    if (document.activeElement !== fleetInput) fleetInput.value = fc;
-    function frow(label, fn, cls) { return { cls: cls || "", cells: [label].concat(sizes.map(fn)) }; }
-    table("fleetTable", ["Élément"].concat(sizes.map(function (k) { return k + (k > 1 ? " véhicules" : " véhicule"); })), [
-      frow("Revenu", function (k) { return $m0(g.revenueMonth * 12 * k); }),
-      frow("Paie des chauffeurs", function (k) { return $m0(g.driverPayMonth * 12 * k); }),
-      frow("Essence (Barraj)", function (k) { return $m0(g.barrajFuel ? g.fuelMonth * 12 * k : 0); }),
-      frow("Coût des véhicules", function (k) { return $m0(s.vehMonth * 12 * k); }),
-      frow("Profit de Barraj", function (k) { return signed(s.barraj * 12 * k, true); }, "total"),
-      frow("Profit après réserve", function (k) { return signed(s.barrajRes * 12 * k, true); }),
-      frow("Ton revenu (" + roleLabel(role) + ")", function (k) {
-        var val = role === "owner" ? s.barraj * 12 * k + g.driverNet * 12 : role === "company" ? s.barraj * 12 * k : g.driverNet * 12;
-        return signed(val, true);
-      }, "highlight")
-    ]);
-    document.getElementById("fleetLegend").innerHTML = "Véhicule : <b>" + vLabel + "</b>. " +
-      (role === "owner" ? "Tu conduis un camion; les autres sont conduits par des chauffeurs engagés." :
-       role === "company" ? "Tous les camions sont conduits par des chauffeurs engagés." :
-       "Comme chauffeur seulement, ton revenu ne change pas avec la taille de la flotte.");
-
-    // ----- notes -----
-    var buyV = v.mode === "buy" ? v : state.vehicles.filter(function (x) { return x.mode === "buy"; })[0];
-    var bs = buyV ? scenario(buyV, term, g) : null;
+  function renderNotes(R, client, cname) {
+    var buyV = state.vehicles.filter(function (v) { return v.mode === "buy"; })[0];
+    var bs = buyV ? vehicleCost(state, buyV) : null;
+    var perTruck = state.drivers.length ? R.revenue * 12 / state.drivers.length : n("revenuePerRoute") * 21 * 12;
     document.getElementById("noteTax").innerHTML = li([
-      "Revenu d'environ " + $m0(g.revenueMonth * 12) + " par an par véhicule : au-dessus de 30 000 $, l'inscription à la TPS et à la TVQ est obligatoire.",
-      bs ? "Une fois inscrite, " + name + " peut en principe récupérer les " + $m0(bs.taxes) + " de taxes payées à l'achat de « " + esc(buyV.name) + " » (CTI/RTI) : usage d'au moins 90 % pour l'entreprise (entreprise individuelle) ou plus de 50 % (société). ≈ À valider avec un comptable." : "Les taxes payées sur la location peuvent en principe être récupérées (CTI/RTI) une fois inscrite. ≈ À valider avec un comptable.",
+      "Revenu d'environ " + $m0(perTruck) + " par an par chauffeur (" + $m0(R.revenue * 12) + " pour l'entreprise) : au-dessus de 30 000 $, l'inscription à la TPS et à la TVQ est obligatoire.",
+      bs ? "Une fois inscrite, " + cname + " peut en principe récupérer les " + $m0(bs.taxes) + " de taxes payées à l'achat de « " + esc(buyV.name) + " » (CTI/RTI). ≈ À valider avec un comptable." : "",
       bs ? "Si les taxes sont récupérées, le coût réel du camion est " + $m0(bs.price) + ". Financer les taxes coûte quand même des intérêts." : "",
-      '<span class="warn">? Vérifier avec ' + client + " si les " + $m0(g.revenuePerRoute) + " par route sont avant ou après TPS et TVQ.</span>"
-    ].filter(Boolean));
+      '<span class="warn">? Vérifier avec ' + client + " si les " + $m0(R.rev) + " par route sont avant ou après TPS et TVQ.</span>"
+    ]);
     document.getElementById("noteAmort").innerHTML = li([
       "Le capital remboursé n'est pas une dépense : seuls les intérêts et l'amortissement le sont.",
       bs ? "Amortissement fiscal : fourgonnette en catégorie 10 (DPA 30 %), environ " + $m0(bs.price * 0.15) + " la 1re année avec la règle de la demi-année. ≈ À valider avec un comptable." : "",
       '<span class="warn">? Frais initiaux à vérifier : immatriculation initiale ou transfert SAAQ, frais de dossier du prêteur, inspection mécanique avant achat.</span>'
-    ].filter(Boolean));
+    ]);
     var reco = [];
     if (bs) {
-      var a = scenario(buyV, 24, g), b = scenario(buyV, 60, g);
-      reco.push("<b>« " + esc(buyV.name) + " »</b> : 60 mois donne une meilleure trésorerie, environ " + $m0(a.pay - b.pay) + " par mois de plus que 24 mois, mais environ " + $m0(b.interest - a.interest) + " d'intérêts de plus. Le prêteur peut refuser un long prêt sur un vieux véhicule; 36 mois est un bon compromis.");
-      reco.push("Choisir un prêt sans pénalité de remboursement anticipé, pour rembourser plus vite quand les routes rapportent.");
+      var a = vehicleCost(state, buyV, { term: 24 }), b = vehicleCost(state, buyV, { term: 60 });
+      reco.push("« " + esc(buyV.name) + " » : 60 mois donne environ " + $m0(a.pay - b.pay) + " de moins à payer par mois que 24 mois, mais environ " + $m0(b.interest - a.interest) + " d'intérêts de plus. 36 mois est un bon compromis si le prêteur refuse un long prêt.");
+      reco.push("Choisir un prêt sans pénalité de remboursement anticipé.");
     }
-    reco.push("Meilleure possibilité pour toi (" + roleLabel(role) + ") : <b>" + scLabel(best) + "</b>, " + $m0(best.income[role]) + " par mois. Voir « Toutes les possibilités ».");
+    reco.push("Compare toutes les options dans « Toutes les possibilités », et l'effet d'engager d'autres chauffeurs dans « Croissance ».");
     document.getElementById("noteReco").innerHTML = li(reco);
-    var lease = state.vehicles.filter(function (x) { return x.mode === "lease"; })[0];
     document.getElementById("noteIntelcom").innerHTML = li([
       client + " exige un véhicule d'au moins 270 pi³ : choisir un toit moyen ou haut, ou l'empattement de 148 po.",
       "Les montants d'assurance exigés par " + client + " ne sont pas publics : les demander à l'inscription.",
-      lease ? "Location « " + esc(lease.name) + " » : " + $m0(vn(lease, "monthly")) + " par mois avant taxes (≈ " + $m0(vn(lease, "monthly") * (1 + (n("gst") + n("qst")) / 100)) + " avec taxes)." : "",
-      '<span class="warn">⚠ Les conditions U-Lease interdisent le transport de biens contre rémunération : obtenir leur accord écrit pour la livraison ' + client + ".</span>",
+      '<span class="warn">⚠ Les conditions U-Lease interdisent le transport de biens contre rémunération : obtenir leur accord écrit.</span>',
       "Achat : assurance, entretien et réparations à ta charge, mais le camion t'appartient à la fin du prêt."
-    ].filter(Boolean));
+    ]);
+  }
 
-    // vehicle card summaries
-    state.vehicles.forEach(function (x) {
-      var el = document.getElementById("vsum_" + x.id);
-      if (!el) return;
-      var sc = scenario(x, term, g);
-      el.innerHTML = (x.mode === "buy" ? "Prix avec taxes " + $m0(sc.total) + " · mensualité " + $m0(sc.pay) + " (" + term + " mois) · " : "Location " + $m0(sc.pay) + "/mois · ") +
-        "coût total " + $m0(sc.vehMonth) + "/mois · profit Barraj " + signed(sc.barraj, true) + "/mois · ton revenu " + signed(sc.income[role], true) + "/mois";
-      var card = document.getElementById("vcard_" + x.id);
-      if (card) card.classList.toggle("selected", x.id === state.vehicleId);
+  function renderSummaries(R) {
+    R.drivers.forEach(function (x) {
+      var el = document.getElementById("dsum_" + x.d.id);
+      if (el) el.innerHTML = "Revenu " + $m0(x.revenue) + " · paie " + $m0(x.pay) + " · camion (part) " + $m0(x.vehShare) + " · rapporte à l'entreprise " + signed(x.contribution, true) + " · net du chauffeur " + $m0(x.net) + " par mois";
     });
-
-    syncInputs();
+    state.vehicles.forEach(function (v) {
+      var el = document.getElementById("vsum_" + v.id);
+      if (!el) return;
+      var c = vehicleCost(state, v);
+      var usedBy = state.drivers.filter(function (d) { return d.vehicleId === v.id; }).map(function (d) { return esc(d.name); });
+      el.innerHTML = (v.mode === "buy" ? "Prix avec taxes " + $m0(c.total) + " · mensualité " + $m0(c.pay) + " (" + c.term + " mois) · " : "Location " + $m0(c.pay) + "/mois · ") +
+        "coût total " + $m0(c.month) + "/mois · " + (usedBy.length ? "utilisé par " + usedBy.join(", ") : "pas encore donné à un chauffeur");
+    });
+    // keep vehicle names in driver dropdowns current
+    document.querySelectorAll('select[data-k="vehicleId"]').forEach(function (el) {
+      if (document.activeElement === el) return;
+      var d = findIn(state.drivers, el.getAttribute("data-id"));
+      if (d) el.innerHTML = vehOptions(d.vehicleId, true);
+    });
+    // term pills
+    document.querySelectorAll("[data-vterm]").forEach(function (b) {
+      var v = findIn(state.vehicles, b.getAttribute("data-vterm"));
+      if (v) b.classList.toggle("active", termOf(v) === Number(b.getAttribute("data-t")));
+    });
+    var total = R.expenses;
+    var el = document.getElementById("expTotal");
+    if (el) el.innerHTML = $m(total) + " par mois · " + $m0(total * 12) + " par année";
   }
 
   // ---------- forms ----------
-  function fieldHtml(f, id, attrs) {
-    var ctrl;
+  function fieldHtml(f, idp, attrs, obj) {
+    var id = idp + "_" + f.key, ctrl;
     if (f.type === "text") ctrl = '<input type="text" id="' + id + '" ' + attrs + ">";
     else if (f.type === "textarea") ctrl = '<textarea id="' + id + '" ' + attrs + "></textarea>";
+    else if (f.type === "check") ctrl = '<input type="checkbox" id="' + id + '" ' + attrs + ">";
     else if (f.type === "select") ctrl = '<select id="' + id + '" ' + attrs + ">" + f.options.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>";
+    else if (f.type === "vehicle") ctrl = '<select id="' + id + '" ' + attrs + ">" + vehOptions(obj.vehicleId, true) + "</select>";
+    else if (f.type === "term") {
+      return '<div class="field wide"><label for="' + id + '">Durée du prêt</label><div class="row" style="flex-wrap:wrap">' +
+        '<div class="pills">' + TERMS.map(function (t) { return '<button type="button" data-vterm="' + esc(obj.id) + '" data-t="' + t + '">' + t + " mois</button>"; }).join("") + "</div>" +
+        '<input type="number" inputmode="numeric" id="' + id + '" ' + attrs + ' step="1" min="1" max="120" style="max-width:110px"><span class="unit">mois (n\'importe quelle durée)</span></div></div>';
+    }
     else ctrl = '<input type="number" inputmode="decimal" id="' + id + '" ' + attrs + ' step="' + (f.step || 1) + '" min="0">';
     return '<div class="field' + (f.wide ? " wide" : "") + '"><label for="' + id + '">' + f.label + '</label><div class="row">' + ctrl + (f.unit ? '<span class="unit">' + f.unit + "</span>" : "") + "</div>" + (f.note ? '<div class="note">' + f.note + "</div>" : "") + "</div>";
   }
-  function buildForms() {
-    document.getElementById("forms").innerHTML = FIELDS.map(function (g) {
-      return '<div class="card"><h2>' + g.group + '</h2><div class="form">' + g.items.map(function (f) {
-        return fieldHtml(f, "in_" + f.key, 'data-key="' + f.key + '"');
-      }).join("") + "</div></div>";
+  function cardHead(title, coll, id, extra) {
+    return '<div class="vhead"><h2 style="margin:0">' + title + '</h2><div style="display:flex;gap:6px;flex-wrap:wrap">' + (extra || "") +
+      '<button class="btn small ghost" type="button" data-dup="' + coll + '" data-id="' + esc(id) + '">Dupliquer</button>' +
+      '<button class="btn small danger" type="button" data-del="' + coll + '" data-id="' + esc(id) + '">Supprimer</button></div></div>';
+  }
+  function buildCompanyForms() {
+    document.getElementById("companyForms").innerHTML = COMPANY_FIELDS.map(function (g) {
+      return '<div class="card"><h2>' + g.group + '</h2><div class="form">' + g.items.map(function (f) { return fieldHtml(f, "c", 'data-key="' + f.key + '"', state); }).join("") + "</div></div>";
+    }).join("");
+  }
+  function buildDriverForms() {
+    var el = document.getElementById("driverList");
+    if (!state.drivers.length) { el.innerHTML = '<div class="card empty">Aucun chauffeur. Clique sur « + Ajouter un chauffeur ».</div>'; return; }
+    el.innerHTML = state.drivers.map(function (d, i) {
+      var did = esc(d.id);
+      return '<div class="card" id="dcard_' + did + '">' + cardHead("Chauffeur " + (i + 1), "drivers", d.id) +
+        '<div class="form">' + DRIVER_FIELDS.map(function (f) { return fieldHtml(f, "d_" + did, 'data-coll="drivers" data-id="' + did + '" data-k="' + f.key + '"', d); }).join("") + "</div>" +
+        '<div class="vsum" id="dsum_' + did + '"></div></div>';
     }).join("");
   }
   function buildVehicleForms() {
     document.getElementById("vehicleList").innerHTML = state.vehicles.map(function (v) {
-      var fields = VFIELDS.common1.concat(v.mode === "buy" ? VFIELDS.buy : VFIELDS.lease, VFIELDS.common2);
       var vid = esc(v.id);
-      return '<div class="card vcard" id="vcard_' + vid + '">' +
-        '<div class="vhead"><h2 style="margin:0">' + (v.mode === "buy" ? "Achat" : "Location") + '</h2><div style="display:flex;gap:6px;flex-wrap:wrap">' +
-        '<button class="btn small" type="button" data-vselect="' + vid + '">Utiliser ce véhicule</button>' +
-        '<button class="btn small ghost" type="button" data-vdup="' + vid + '">Dupliquer</button>' +
-        '<button class="btn small danger" type="button" data-vdel="' + vid + '">Supprimer</button></div></div>' +
-        '<div class="form">' + fields.map(function (f) {
-          return fieldHtml(f, "v_" + vid + "_" + f.key, 'data-vid="' + vid + '" data-vkey="' + f.key + '"');
-        }).join("") + "</div>" +
+      var fields = VFIELDS.head.concat(v.mode === "buy" ? VFIELDS.buy : VFIELDS.lease, VFIELDS.tail);
+      return '<div class="card" id="vcard_' + vid + '">' + cardHead(v.mode === "buy" ? "Achat" : "Location", "vehicles", v.id) +
+        '<div class="form">' + fields.map(function (f) { return fieldHtml(f, "v_" + vid, 'data-coll="vehicles" data-id="' + vid + '" data-k="' + f.key + '"', v); }).join("") + "</div>" +
         '<div class="vsum" id="vsum_' + vid + '"></div></div>';
     }).join("");
   }
+  function buildExpenseForms() {
+    var el = document.getElementById("expenseList");
+    var rows = state.expenses.map(function (e) {
+      var eid = esc(e.id);
+      return '<div class="form" style="align-items:end;margin-bottom:10px">' +
+        fieldHtml({ key: "name", label: "Dépense", type: "text" }, "e_" + eid, 'data-coll="expenses" data-id="' + eid + '" data-k="name"', e) +
+        fieldHtml({ key: "monthly", label: "Montant", unit: "$/mois", step: 1 }, "e_" + eid, 'data-coll="expenses" data-id="' + eid + '" data-k="monthly"', e) +
+        '<div class="field"><button class="btn small danger" type="button" data-del="expenses" data-id="' + eid + '">Supprimer</button></div></div>';
+    }).join("");
+    el.innerHTML = (rows || '<div class="empty">Aucune autre dépense pour l\'instant.</div>') + '<div class="vsum">Total : <b id="expTotal"></b></div>';
+  }
+  function buildAll() { buildCompanyForms(); buildDriverForms(); buildVehicleForms(); buildExpenseForms(); render(); }
+
   function syncInputs() {
     document.querySelectorAll("[data-key]").forEach(function (el) {
-      if (document.activeElement === el) return;
-      el.value = state[el.getAttribute("data-key")];
+      if (document.activeElement !== el) el.value = state[el.getAttribute("data-key")];
     });
-    document.querySelectorAll("[data-vkey]").forEach(function (el) {
+    document.querySelectorAll("[data-coll]").forEach(function (el) {
       if (document.activeElement === el) return;
-      var v = getVehicle(el.getAttribute("data-vid"));
-      if (v) el.value = v[el.getAttribute("data-vkey")];
+      var o = findIn(state[el.getAttribute("data-coll")], el.getAttribute("data-id"));
+      if (!o) return;
+      var k = el.getAttribute("data-k");
+      if (el.type === "checkbox") el.checked = !!o[k];
+      else if (k !== "vehicleId") el.value = o[k] === undefined ? "" : o[k];
     });
   }
   function parseNum(raw) { var x = parseFloat(String(raw).replace(",", ".")); return isFinite(x) ? x : null; }
 
   // ---------- events ----------
-  function onFormInput(e) {
-    var el = e.target, key = el.getAttribute("data-key"), vkey = el.getAttribute("data-vkey");
+  function onEdit(e) {
+    var el = e.target, key = el.getAttribute("data-key"), coll = el.getAttribute("data-coll");
     if (key) {
       if (typeof DEFAULTS[key] === "string") state[key] = el.value;
       else { var x = parseNum(el.value); if (x === null) return; state[key] = x; }
-    } else if (vkey) {
-      var v = getVehicle(el.getAttribute("data-vid"));
-      if (!v) return;
-      if (vkey === "name" || vkey === "size" || vkey === "notes") v[vkey] = el.value;
-      else { var y = parseNum(el.value); if (y === null) return; v[vkey] = y; }
+    } else if (coll) {
+      var o = findIn(state[coll], el.getAttribute("data-id"));
+      if (!o) return;
+      var k = el.getAttribute("data-k");
+      if (el.type === "checkbox") o[k] = el.checked;
+      else if (TEXT_KEYS[k]) o[k] = el.value;
+      else {
+        var y = parseNum(el.value); if (y === null) return;
+        if (k === "term") { y = Math.round(y); if (y < 1 || y > 120) return; }
+        o[k] = y;
+      }
     } else return;
     save();
     render();
   }
   document.addEventListener("input", function (e) {
-    if (e.target.id === "fleetCustomInput") {
-      var k = parseInt(e.target.value, 10);
-      if (k >= 1) { state.fleetCustom = k; save(); render(); }
-      return;
-    }
-    onFormInput(e);
+    if (e.target.id === "growthCount") { var g = parseInt(e.target.value, 10); if (g >= 1) { state.growthCount = g; save(); render(); } return; }
+    if (e.target.tagName !== "SELECT" && e.target.type !== "checkbox") onEdit(e);
   });
   document.addEventListener("change", function (e) {
-    if (e.target.classList.contains("vehSelect")) { state.vehicleId = e.target.value; save(); render(); return; }
-    onFormInput(e);
+    var id = e.target.id;
+    if (id === "focusDriver") { state.focusDriverId = e.target.value; save(); render(); return; }
+    if (id === "financeVehicle") { state.financeVehicleId = e.target.value; save(); render(); return; }
+    if (id === "growthTemplate") { state.growthTemplateId = e.target.value; save(); render(); return; }
+    onEdit(e);
   });
+
+  function newVehicle(mode) {
+    return mode === "buy"
+      ? { id: uid("v"), name: "Nouveau véhicule", mode: "buy", price: 20000, down: 0, rate: 8, term: 60, saaqYear: 363.3, insurance: 200, maintenance: 250, reserve: 100, monthly: 0, size: "", notes: "" }
+      : { id: uid("v"), name: "Nouvelle location", mode: "lease", price: 0, down: 0, rate: 0, term: 0, saaqYear: 0, insurance: 500, maintenance: 0, reserve: 0, monthly: 1500, size: "", notes: "" };
+  }
+  function newDriver() {
+    var base = state.drivers[state.drivers.length - 1];
+    return { id: uid("d"), name: "Chauffeur " + (state.drivers.length + 1), isMe: false,
+      pay: base ? base.pay : 350, routes: base ? base.routes : 21, fuelPerDay: base ? base.fuelPerDay : 40, fuelPaidBy: base ? base.fuelPaidBy : "driver",
+      vehicleId: state.vehicles[0] ? state.vehicles[0].id : "" };
+  }
+  function focusCard(id) {
+    var card = document.getElementById(id);
+    if (card) { card.scrollIntoView({ behavior: "smooth", block: "start" }); var inp = card.querySelector('input[type="text"]'); if (inp) inp.select(); }
+  }
+  function showTab(name) {
+    document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === name); });
+    document.querySelectorAll("main section").forEach(function (s) { s.classList.toggle("active", s.id === name); });
+    window.scrollTo(0, 0);
+  }
+
   document.addEventListener("click", function (e) {
     var t;
-    if ((t = e.target.closest("[data-term]"))) { state.term = Number(t.getAttribute("data-term")); save(); render(); return; }
-    if ((t = e.target.closest("[data-role]"))) { state.role = t.getAttribute("data-role"); save(); render(); return; }
-    if ((t = e.target.closest("[data-pick]"))) {
-      state.vehicleId = t.getAttribute("data-pick");
-      if (t.getAttribute("data-pickterm")) state.term = Number(t.getAttribute("data-pickterm"));
-      save(); render(); return;
-    }
-    if ((t = e.target.closest("[data-vselect]"))) { state.vehicleId = t.getAttribute("data-vselect"); save(); render(); return; }
-    if ((t = e.target.closest("[data-add]"))) {
-      var mode = t.getAttribute("data-add");
-      var nv = mode === "buy"
-        ? { id: "v" + Date.now(), name: "Nouveau véhicule", mode: "buy", price: 20000, down: 0, rate: 8, saaqYear: 363.3, insurance: 200, maintenance: 250, reserve: 100, monthly: 0, size: "", notes: "" }
-        : { id: "v" + Date.now(), name: "Nouvelle location", mode: "lease", price: 0, down: 0, rate: 0, saaqYear: 0, insurance: 500, maintenance: 0, reserve: 0, monthly: 1500, size: "", notes: "" };
-      state.vehicles.push(nv);
-      save(); buildVehicleForms(); render();
-      var card = document.getElementById("vcard_" + nv.id);
-      if (card) { card.scrollIntoView({ behavior: "smooth", block: "start" }); var inp = card.querySelector("input"); if (inp) inp.select(); }
+    if ((t = e.target.closest("[data-view]"))) { state.view = t.getAttribute("data-view"); save(); render(); return; }
+    if ((t = e.target.closest("[data-vterm]"))) {
+      var vv = findIn(state.vehicles, t.getAttribute("data-vterm"));
+      if (vv) { vv.term = Number(t.getAttribute("data-t")); save(); render(); }
       return;
     }
-    if ((t = e.target.closest("[data-vdup]"))) {
-      var src = getVehicle(t.getAttribute("data-vdup"));
-      var cp = clone(src); cp.id = "v" + Date.now(); cp.name = src.name + " (copie)";
-      state.vehicles.splice(state.vehicles.indexOf(src) + 1, 0, cp);
-      save(); buildVehicleForms(); render(); return;
+    if ((t = e.target.closest("[data-pick]"))) {
+      var d = findIn(state.drivers, state.focusDriverId);
+      if (d) {
+        var pickId = t.getAttribute("data-pick");
+        var src = findIn(state.vehicles, pickId);
+        if (src && sharedWithOthers(pickId, d.id)) { var cpv = clone(src); cpv.id = uid("v"); cpv.name = src.name + " (" + d.name + ")"; state.vehicles.push(cpv); pickId = cpv.id; buildVehicleForms(); }
+        d.vehicleId = pickId;
+        var pv = findIn(state.vehicles, d.vehicleId);
+        if (pv && t.getAttribute("data-pickterm")) pv.term = Number(t.getAttribute("data-pickterm"));
+        save(); buildDriverForms(); render();
+      }
+      return;
     }
-    if ((t = e.target.closest("[data-vdel]"))) {
-      if (state.vehicles.length <= 1) { ask("Il faut garder au moins un véhicule.", "OK", null, true); return; }
-      var dv = getVehicle(t.getAttribute("data-vdel"));
-      ask("Supprimer « " + dv.name + " » ?", "Supprimer", function () {
-        state.vehicles.splice(state.vehicles.indexOf(dv), 1);
-        if (state.vehicleId === dv.id) state.vehicleId = state.vehicles[0].id;
-        save(); buildVehicleForms(); render();
+    if ((t = e.target.closest("[data-goto]"))) { showTab(t.getAttribute("data-goto")); return; }
+    if ((t = e.target.closest("[data-add]"))) {
+      var what = t.getAttribute("data-add");
+      if (what === "driver") { var nd = newDriver(); state.drivers.push(nd); save(); buildDriverForms(); render(); focusCard("dcard_" + nd.id); }
+      else if (what === "expense") { state.expenses.push({ id: uid("e"), name: "Nouvelle dépense", monthly: 0 }); save(); buildExpenseForms(); render(); }
+      else { var nv = newVehicle(what); state.vehicles.push(nv); save(); buildVehicleForms(); buildDriverForms(); render(); focusCard("vcard_" + nv.id); }
+      return;
+    }
+    if ((t = e.target.closest("[data-dup]"))) {
+      var coll = t.getAttribute("data-dup"), src = findIn(state[coll], t.getAttribute("data-id"));
+      if (!src) return;
+      var cp = clone(src); cp.id = uid(coll === "drivers" ? "d" : "v"); cp.name = src.name + " (copie)";
+      if (coll === "drivers") cp.isMe = false;
+      state[coll].splice(state[coll].indexOf(src) + 1, 0, cp);
+      save(); buildDriverForms(); buildVehicleForms(); render(); return;
+    }
+    if ((t = e.target.closest("[data-del]"))) {
+      var dc = t.getAttribute("data-del"), item = findIn(state[dc], t.getAttribute("data-id"));
+      if (!item) return;
+      if (dc === "vehicles" && state.vehicles.length <= 1) { ask("Il faut garder au moins un véhicule.", "OK", null, true); return; }
+      var usedBy = dc === "vehicles" ? state.drivers.filter(function (x) { return x.vehicleId === item.id; }).length : 0;
+      ask("Supprimer « " + (item.name || "sans nom") + " » ?" + (usedBy ? " Ce camion est utilisé par " + usedBy + " chauffeur(s), qui n'auront plus de camion." : ""), "Supprimer", function () {
+        state[dc].splice(state[dc].indexOf(item), 1);
+        if (dc === "vehicles") state.drivers.forEach(function (x) { if (x.vehicleId === item.id) x.vehicleId = ""; });
+        state = normalize(state);
+        save(); buildAll();
       });
       return;
     }
-    if ((t = e.target.closest("[data-tab]"))) {
-      document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("active", b === t); });
-      document.querySelectorAll("main section").forEach(function (s) { s.classList.toggle("active", s.id === t.getAttribute("data-tab")); });
-      window.scrollTo(0, 0);
-    }
+    if ((t = e.target.closest("[data-tab]"))) showTab(t.getAttribute("data-tab"));
   });
+
   var framed = true;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
-  if (framed) document.getElementById("btnPrint").style.display = "none"; // printing is blocked inside claude.ai
+  if (framed) document.getElementById("btnPrint").style.display = "none";
   document.getElementById("btnPrint").addEventListener("click", function () { try { window.print(); } catch (e) { /* blocked */ } });
   document.getElementById("btnReset").addEventListener("click", function () {
-    ask("Remettre toutes les valeurs du plan financier d'origine ? Les véhicules ajoutés seront supprimés.", "Remettre", function () {
-      state = clone(DEFAULTS);
-      save(); buildVehicleForms(); render();
+    ask("Remettre toutes les valeurs du plan financier d'origine ? Les chauffeurs, véhicules et dépenses ajoutés seront supprimés.", "Remettre", function () {
+      state = normalize(clone(DEFAULTS));
+      save(); buildAll();
     });
   });
   document.getElementById("modalNo").addEventListener("click", closeModal);
@@ -1080,10 +1146,7 @@
     navigator.serviceWorker.register("sw.js").catch(function () { /* offline mode unavailable */ });
   }
 
-  buildPickers();
-  buildForms();
-  buildVehicleForms();
-  render();
+  buildAll();
   startSync();
 })();
 </script>
