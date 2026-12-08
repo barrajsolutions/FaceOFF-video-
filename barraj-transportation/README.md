@@ -1,17 +1,21 @@
 # Barraj Transportation — Plan financier
 
 Interactive version of the financial plan "Barraj Transportation - Plan financier.xlsx"
-(parcel delivery for Intelcom in Québec, Ford Transit 150 Cargo Van 2017).
+(parcel delivery for Intelcom in Québec). Open `index.html` in any browser. No install or internet needed.
+Everything you change is saved in the browser on that device.
 
-Open `index.html` in any browser. No install or internet needed.
+## Choices (top of the main pages)
+- **Je suis**: Chauffeur et propriétaire / Barraj seulement (hired driver) / Chauffeur seulement.
+- **Véhicule**: any vehicle from the Véhicules tab, bought or leased.
+- **Durée du prêt**: 24, 36, 48, 60 or 72 months (bought vehicles only).
 
-- **Tableau de bord**: key figures, rented vs. bought truck, where the revenue goes.
-- **Hypothèses**: edit any value (revenue per route, driver pay, price, rate, insurance…).
-  Every table updates, and the values are saved in the browser on that device.
-- **Camion et financement**: purchase price with GST/QST, 24/36/60-month loans, amortization schedule.
-- **Dépenses**: operating costs per vehicle, total cost per loan term, U-Lease costs.
-- **Profit**: driver profit, Barraj profit, owner-driver total, profit per vehicle, break-even.
-- **Flotte**: costs and profit for 1, 3, 5, 10 or a custom number of vehicles.
-- **Notes**: taxes, depreciation, recommendation, Intelcom and U-Lease notes.
+## Tabs
+- **Tableau de bord**: your income for the chosen role, who earns what, where the revenue goes, top 5 options.
+- **Véhicules**: add, edit, duplicate or delete vehicles (purchase price, down payment, rate, SAAQ,
+  insurance, maintenance, reserve — or monthly lease).
+- **Toutes les possibilités**: every vehicle × every loan term ranked for your role, a what-if grid
+  (routes per month × price per route) and cost-risk scenarios.
+- **Hypothèses**: revenue per route, days worked, driver pay, fuel (and who pays it), GST/QST.
+- **Financement**, **Dépenses**, **Profit**, **Flotte**, **Notes**: detailed tables for the chosen vehicle.
 
-"Valeurs par défaut" restores the spreadsheet's original numbers.
+"Valeurs par défaut" restores the spreadsheet's original numbers (and removes added vehicles).
