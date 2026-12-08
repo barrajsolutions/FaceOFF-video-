@@ -54,6 +54,10 @@ header{padding:12px 14px 8px;border-bottom:1px solid var(--line)}
 #dline b{color:#7627bb}#dline a{color:var(--blue);cursor:pointer;text-decoration:underline}
 .wpin{background:#202124;color:#fff;border:2px solid #fff;border-radius:8px;padding:2px 7px;font-weight:700;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.45);white-space:nowrap;cursor:pointer}
 .dist td.r{font-variant-numeric:tabular-nums}.dist tr.tot td{font-weight:700;border-top:2px solid var(--line)}
+.pay{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.pay .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pay input{width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:18px;font-size:16px}
+.pay select{padding:7px 10px;border:1px solid var(--line);border-radius:18px;font-size:16px;background:#fff}
+.paytot{font-size:20px;font-weight:700;color:#188038;margin-top:8px}
 .exports{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
 /* markers */
 .pin{border-radius:12px;color:#fff;font-weight:700;font-size:11.5px;line-height:17px;padding:1px 6px;white-space:nowrap;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);cursor:pointer}
@@ -145,7 +149,7 @@ header{padding:12px 14px 8px;border-bottom:1px solid var(--line)}
 <script>
 /*CORE-START*/
 // ---------- Manifest parsing (Intelcom driver manifest) ----------
-const COL = { codeMax: 125, trackMax: 245, seqMax: 278, addrMax: 578 };
+const COL = { codeMax: 125, trackMax: 245, seqMax: 278, addrMax: 578, dimMax: 705 };
 async function parseManifest(pdfjs, doc, onProgress) {
   const routes = new Map();
   let lastRoute = null;
@@ -186,7 +190,7 @@ async function parseManifest(pdfjs, doc, onProgress) {
     const body = items.filter(i => !HDR.test(i.s) && !(heads.length && i.y < heads[0].y && !lastRoute)).sort((a, b) => a.y - b.y || a.x - b.x);
     const isCode = i => i.x < COL.codeMax && /^[A-Z]{0,5}\d{6,}$/.test(i.s.split(/\s+/)[0]);
     const starts = body.filter(isCode);
-    const recs = starts.map(s => ({ y: s.y, route: routeAt(s.y), code: s.s.split(/\s+/)[0], track: [], seq: [], addr: [] }));
+    const recs = starts.map(s => ({ y: s.y, route: routeAt(s.y), code: s.s.split(/\s+/)[0], track: [], seq: [], addr: [], dim: [] }));
     for (const it of body) {
       if (starts.includes(it)) continue;
       let r = null;
@@ -197,19 +201,32 @@ async function parseManifest(pdfjs, doc, onProgress) {
       else if (it.x < COL.trackMax) r.track.push(it);
       else if (it.x < COL.seqMax) r.seq.push(it);
       else if (it.x < COL.addrMax) r.addr.push(it);
+      else if (it.x < COL.dimMax) r.dim.push(it);
     }
     if (heads.length) lastRoute = heads[heads.length - 1].name;
     for (const r of recs) {
       const seq = parseInt(r.seq.map(i => i.s).join(''), 10);
       const address = r.addr.map(i => i.s).join(' ').replace(/\s+/g, ' ').trim();
       if (!r.route) continue;
-      getR(r.route).records.push({ code: r.code, tracking: r.track.map(i => i.s).join(''), seq: isNaN(seq) ? null : seq, address, page: pn });
+      getR(r.route).records.push({ code: r.code, tracking: r.track.map(i => i.s).join(''), seq: isNaN(seq) ? null : seq, address, page: pn, ...parseDims(r.dim.map(i => i.s).join(' ')) });
     }
     if (onProgress && (pn % 10 === 0 || pn === doc.numPages)) onProgress(pn, doc.numPages);
   }
   return [...routes.values()];
 }
 
+// ---------- Package size and estimated weight ----------
+// The manifest gives size only. Estimated weight uses the courier volumetric formula: L x W x H (cm) / 5000 = kg.
+function parseDims(t) {
+  const m = String(t).replace(/\s+/g, ' ').match(/([\d.]+)\s*(CM|IN)\s*X\s*([\d.]+)\s*(CM|IN)\s*X\s*([\d.]+)\s*(CM|IN)?/i);
+  if (!m) return { dims: '', volCm3: null, estKg: null };
+  const f = /IN/i.test(m[2]) ? 2.54 : 1;
+  const L = +m[1] * f, W = +m[3] * f, H = +m[5] * f;
+  const vol = L * W * H;
+  const dims = `${Math.round(L)} × ${Math.round(W)} × ${Math.round(H)} cm`;
+  if (vol <= 20) return { dims: 'size not given', volCm3: null, estKg: null }; // 1 x 1 x 1 placeholder
+  return { dims, volCm3: vol, estKg: vol / 5000 };
+}
 // ---------- Address normalisation ----------
 const SYN = { st: 'saint', ste: 'sainte', street: 'rue', str: 'rue', av: 'avenue', ave: 'avenue', boul: 'boulevard', blvd: 'boulevard', bd: 'boulevard',
   ch: 'chemin', rte: 'route', '1re': '1', '1ere': '1', premiere: '1', ere: '1', '1er': '1', premier: '1', '2e': '2', '2eme': '2', deuxieme: '2',
@@ -364,7 +381,7 @@ function buildStops(records, geo) {
         zone, lat: g.lat, lon: g.lon, official: g.official, method: g.method, seqs: [], packages: [], units: new Set(), flags: new Set(), notes: new Set() });
     }
     const s = stops.get(key);
-    s.seqs.push(r.seq); s.packages.push({ seq: r.seq, tracking: r.tracking, code: r.code, manifest: r.address, unit: g.unit });
+    s.seqs.push(r.seq); s.packages.push({ seq: r.seq, tracking: r.tracking, code: r.code, manifest: r.address, unit: g.unit, dims: r.dims || '', estKg: r.estKg ?? null });
     if (g.unit) s.units.add(g.unit);
     if (g.method !== 'exact') s.flags.add(`Seq ${r.seq}: ${g.note}`);
     if (g.typeDiffers) s.notes.add(`Manifest street type differs; official name: ${g.official.split(',')[0]}`);
@@ -432,7 +449,7 @@ async function pool(arr, n, fn) {
   let i = 0; const run = async () => { while (i < arr.length) { const k = i++; await fn(arr[k], k); } };
   await Promise.all(Array.from({ length: Math.min(n, arr.length) }, run));
 }
-if (typeof module !== 'undefined') module.exports = { parseManifest, splitAddress, geocodeAddress, buildStops, analyse, snapStops, drivingRoute, pool, toks, seqLabel };
+if (typeof module !== 'undefined') module.exports = { parseDims, parseManifest, splitAddress, geocodeAddress, buildStops, analyse, snapStops, drivingRoute, pool, toks, seqLabel };
 /*CORE-END*/
 
 </script>
@@ -626,7 +643,7 @@ async function showMap() {
   if (DEPOT && !depotLegValid()) updateDepotLeg(); refreshDistances();
   const issues = STATE.unresolved.length + S.filter(s => s.flags.length).length;
   $('icount').textContent = issues ? `(${issues})` : '';
-  renderZones(); renderList(''); renderAnalysis(A); renderIssues();
+  renderZones(); renderList(''); renderAnalysis(A); wirePay(); renderIssues();
   if (map) { map.remove(); map = null; markers = {}; }
   let style;
   try { style = googleize(await (await fetch('https://tiles.openfreemap.org/styles/liberty')).json()); }
@@ -664,7 +681,7 @@ function popupHtml(s) {
   <div style="margin:5px 0">Stop <b>#${s.stop}</b> / ${STATE.stops.length} · Order <b>${esc(s.label)}</b> · <b>${s.packages.length}</b> pkg${s.packages.length > 1 ? 's' : ''}</div>
   ${s.units.length ? `<div>Units: <b>${s.units.map(esc).join(', ')}</b></div>` : ''}
   ${s.flags.map(f => `<div class="flag">⚠ ${esc(f)}</div>`).join('')}${s.notes.map(f => `<div style="font-size:12px;color:#5f6368">ℹ ${esc(f)}</div>`).join('')}
-  <table>${s.packages.map(p => `<tr><td><b>${p.seq}</b></td><td>${esc(p.tracking)}${p.unit ? ' · unit ' + esc(p.unit) : ''}</td></tr>`).join('')}</table>
+  <table>${s.packages.map(p => `<tr><td><b>${p.seq}</b></td><td>${esc(p.tracking)}${p.unit ? ' · unit ' + esc(p.unit) : ''}${p.dims ? `<br><span style="color:#5f6368">${esc(p.dims)}${p.estKg != null ? ' · ~' + p.estKg.toFixed(1) + ' kg' : ''}</span>` : ''}</td></tr>`).join('')}</table>
   <div class="links"><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">Navigate (Google)</a><a target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=${s.lat},${s.lon}&q=${q}">Apple Maps</a></div></div>`;
 }
 function addMarkers() {
@@ -730,6 +747,7 @@ function renderAnalysis(A) {
   const roadLegs = STATE.drive ? STATE.drive.legs : null;
   const legs = A.legs.map((l, i) => ({ ...l, road: roadLegs ? roadLegs[i] : null })).sort((a, b) => (b.road ?? b.km) - (a.road ?? a.km)).slice(0, 8);
   $('anbody').innerHTML = `
+  <h3>Pay for this route</h3>${payHtml()}
   <h3>Distances (driving, OpenStreetMap roads)</h3>${distTable()}
   <p style="font-size:12px;color:#5f6368">Route = from the first delivery to the last, in manifest order. The trip back to the warehouse is not counted. For comparison, the straight-line length of the route is ${A.straightKm.toFixed(1)} km.</p>
   <h3>Packages vs stops</h3>${tbl([['Packages', A.packages], ['Placed on map', A.located], ['Physical stops (buildings)', A.stops], ['Stops with 2+ packages', A.shared], ['Packages at shared stops', A.sharedPk], ['Stops if each unit counted', A.unitLevel]], ['', ''])}
@@ -834,8 +852,10 @@ function refreshDistances() {
   $('k5').textContent = leg && route != null ? (leg.km + route).toFixed(1) : '–';
   $('dline').innerHTML = leg ? `Warehouse → 1st stop: <b>${leg.km.toFixed(1)} km</b> · Route: <b>${route != null ? route.toFixed(1) : '–'} km</b> · Total: <b>${route != null ? (leg.km + route).toFixed(1) : '–'} km</b>`
     : DEPOT ? 'Calculating the trip from the warehouse…' : `Add your warehouse to count the trip to the first stop. <a id="dset">Set warehouse</a>`;
+  const P = payInfo(); $('dline').innerHTML += `<br>Pay: <b>${money(P.amount)}</b> <span style="color:#5f6368">(${PAY.basis === 'package' ? P.units + ' packages' : PAY.basis === 'stop' ? P.units + ' stops' : P.units.toFixed(0) + ' ' + PAY.basis + ' est.'} × ${money(PAY.rate)})</span> · <a id="payset">change</a>`;
+  const ps = $('payset'); if (ps) ps.onclick = () => { document.querySelector('.tabs button[data-t=analysis]').click(); if (phone()) openFull(); setTimeout(() => $('payRate') && $('payRate').focus(), 300); };
   const ds = $('dset'); if (ds) ds.onclick = () => { document.querySelector('.tabs button[data-t=analysis]').click(); if (phone()) openFull(); setTimeout(() => $('depotIn2') && $('depotIn2').focus(), 300); };
-  if (STATE.analysis) renderAnalysis(STATE.analysis);
+  if (STATE.analysis) { renderAnalysis(STATE.analysis); wirePay(); }
 }
 function drawDepot() {
   if (!map) return;
@@ -857,11 +877,41 @@ function drawDepot() {
   if (map.isStyleLoaded() && map.getSource('sat')) draw(); else map.once('load', draw);
 }
 depotForm($('depotStart'), 'depotIn1');
+// ---------- pay ($ per package / stop / estimated kg / lb) ----------
+let PAY = Object.assign({ rate: 1.89, basis: 'package' }, store.get('rm_pay') || {});
+const BASIS = { package: 'per package', stop: 'per stop', kg: 'per kg (estimated)', lb: 'per lb (estimated)' };
+function weightInfo() {
+  const pk = STATE.stops.flatMap(s => s.packages);
+  const known = pk.filter(p => p.estKg != null);
+  const kg = known.reduce((a, p) => a + p.estKg, 0);
+  return { kg, lb: kg * 2.20462, known: known.length, unknown: pk.length - known.length };
+}
+function payInfo() {
+  const w = weightInfo();
+  const pkgs = STATE.stops.reduce((a, s) => a + s.packages.length, 0);
+  const units = { package: pkgs, stop: STATE.stops.length, kg: w.kg, lb: w.lb }[PAY.basis];
+  return { units, amount: units * PAY.rate, w, pkgs };
+}
+const money = v => v.toLocaleString('en-CA', { style: 'currency', currency: 'CAD' });
+function payHtml() {
+  const P = payInfo(), w = P.w;
+  const unitTxt = { package: `${P.units} packages`, stop: `${P.units} stops`, kg: `${P.units.toFixed(1)} kg (estimated)`, lb: `${P.units.toFixed(1)} lb (estimated)` }[PAY.basis];
+  return `<div class="pay"><div class="row"><label for="payRate">$</label><input id="payRate" type="number" step="0.01" min="0" inputmode="decimal" value="${PAY.rate}">
+   <select id="payBasis">${Object.entries(BASIS).map(([k, v]) => `<option value="${k}" ${PAY.basis === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+   <div class="paytot">${money(P.amount)}</div><div style="font-size:12.5px;color:#5f6368">${unitTxt} × ${money(PAY.rate)}</div></div>
+   <table><tr><td>Estimated total weight</td><td class="r">${w.kg.toFixed(1)} kg · ${w.lb.toFixed(1)} lb</td></tr><tr><td>Packages with a size</td><td class="r">${w.known} of ${w.known + w.unknown}</td></tr></table>
+   <p style="font-size:12px;color:#5f6368">The manifest has no real weights, only package sizes. The estimate uses the courier size formula (length × width × height in cm ÷ 5000 = kg). ${w.unknown} packages have no real size ("1 × 1 × 1" or blank) and count as 0 kg. "Per package" and "per stop" use exact counts.</p>`;
+}
+function wirePay() {
+  const r = $('payRate'), b = $('payBasis'); if (!r) return;
+  const upd = () => { const v = parseFloat(r.value); if (!isNaN(v) && v >= 0) PAY.rate = v; PAY.basis = b.value; store.set('rm_pay', PAY); refreshDistances(); };
+  r.onchange = upd; b.onchange = upd;
+}
 // ---------- exports ----------
 function download(name, text, type) { const b = new Blob([text], { type }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
 const csvq = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
 $('exStops').onclick = () => download(`${STATE.name}_stops.csv`, '﻿' + [['Stop', 'Seq', 'Packages', 'Address', 'Municipality', 'Postal', 'Units', 'Area', 'Latitude', 'Longitude', 'Official register', 'Tracking', 'Verify']].concat(STATE.stops.map(s => [s.stop, s.label, s.packages.length, s.address, s.municipality, s.postal, s.units.join('; '), s.zone, s.lat.toFixed(7), s.lon.toFixed(7), s.official, s.packages.map(p => p.tracking).join('; '), s.flags.join(' | ')])).map(r => r.map(csvq).join(',')).join('\n'), 'text/csv');
-$('exPk').onclick = () => { const rows = []; STATE.stops.forEach(s => s.packages.forEach(p => rows.push([p.seq, s.stop, p.tracking, p.code, p.manifest, s.address, p.unit, s.municipality, s.lat.toFixed(7), s.lon.toFixed(7)]))); STATE.unresolved.forEach(u => rows.push([u.seq, '', u.tracking, u.code, u.address, 'NOT FOUND', '', '', '', ''])); rows.sort((a, b) => a[0] - b[0]); download(`${STATE.name}_packages.csv`, '﻿' + [['Seq', 'Stop', 'Tracking', 'Code', 'Manifest address', 'Address', 'Unit', 'Municipality', 'Latitude', 'Longitude']].concat(rows).map(r => r.map(csvq).join(',')).join('\n'), 'text/csv'); };
+$('exPk').onclick = () => { const rows = []; STATE.stops.forEach(s => s.packages.forEach(p => rows.push([p.seq, s.stop, p.tracking, p.code, p.manifest, s.address, p.unit, s.municipality, s.lat.toFixed(7), s.lon.toFixed(7), p.dims || '', p.estKg != null ? p.estKg.toFixed(2) : '']))); STATE.unresolved.forEach(u => rows.push([u.seq, '', u.tracking, u.code, u.address, 'NOT FOUND', '', '', '', ''])); rows.sort((a, b) => a[0] - b[0]); download(`${STATE.name}_packages.csv`, '﻿' + [['Seq', 'Stop', 'Tracking', 'Code', 'Manifest address', 'Address', 'Unit', 'Municipality', 'Latitude', 'Longitude', 'Size', 'Estimated kg']].concat(rows).map(r => r.map(csvq).join(',')).join('\n'), 'text/csv'); };
 $('exKml').onclick = () => {
   const x = s => String(s ?? '').replace(/[<>&]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]));
   const abgr = h => 'ff' + h.slice(5, 7) + h.slice(3, 5) + h.slice(1, 3);
