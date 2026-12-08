@@ -19,3 +19,10 @@ Everything you change is saved in the browser on that device.
 - **Financement**, **Dépenses**, **Profit**, **Flotte**, **Notes**: detailed tables for the chosen vehicle.
 
 "Valeurs par défaut" restores the spreadsheet's original numbers (and removes added vehicles).
+
+## Install as an app
+The app is installable (manifest, icons, offline support). Once it is served over HTTPS
+(for example GitHub Pages at `https://barrajsolutions.github.io/FaceOFF-video-/barraj-transportation/`):
+- **iPhone/iPad (Safari)**: Share → *Sur l'écran d'accueil* / *Add to Home Screen*.
+- **Android (Chrome)**: menu ⋮ → *Installer l'application* / *Add to Home screen*.
+- **Computer (Chrome/Edge)**: install icon in the address bar, or menu → *Install Barraj*.
