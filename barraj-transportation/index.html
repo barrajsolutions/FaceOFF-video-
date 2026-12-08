@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barraj Transportation — Plan financier</title>
+<meta name="claude:search" content="Financial planning app for a parcel delivery company: compare delivery vans to buy or lease, loan terms, operating costs and profit. Pick a role (owner-driver, company only, driver only) and see every scenario ranked, with what-if tables. Clean blue business dashboard with tables, in French.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f4c81">
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
@@ -87,6 +88,12 @@
   .bar { display: flex; height: 26px; border-radius: 6px; overflow: hidden; margin: 10px 0 6px; }
   .bar span { display: block; height: 100%; }
   .heat td.cell { font-weight: 600; }
+  .status { font-size: 12px; opacity: .85; margin-top: 2px; }
+  .modal { position: fixed; inset: 0; background: rgba(15,25,40,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+  .modal.open { display: flex; }
+  .modal .box { background: #fff; border-radius: 12px; padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .modal .box p { margin: 0 0 16px; }
+  .modal .box .btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 30px; }
   @media print {
     header .actions, nav, .picker, .btn { display: none !important; }
@@ -101,6 +108,7 @@
     <div>
       <h1 id="hdrName">Barraj Transportation</h1>
       <div class="sub" id="hdrSub"></div>
+      <div class="status" id="syncStatus">Enregistré sur cet appareil</div>
     </div>
     <div class="actions">
       <button id="btnPrint" type="button">Imprimer</button>
@@ -251,6 +259,7 @@
     <div class="card"><h2>Intelcom et location</h2><ul class="notes" id="noteIntelcom"></ul></div>
   </section>
 
+  <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><p id="modalMsg"></p><div class="btns"><button class="btn ghost" type="button" id="modalNo">Annuler</button><button class="btn" type="button" id="modalYes">OK</button></div></div></div>
   <footer>Chiffres indicatifs. Les montants marqués ≈ ou ? sont à valider avec un courtier, un comptable, le prêteur et Intelcom.</footer>
 </main>
 
@@ -367,6 +376,9 @@
         if (old.term) s.term = old.term;
       }
     }
+    return normalize(s);
+  }
+  function normalize(s) {
     var out = clone(DEFAULTS);
     Object.keys(DEFAULTS).forEach(function (k) { if (s[k] !== undefined && s[k] !== null && s[k] !== "") out[k] = s[k]; });
     if (!Array.isArray(out.vehicles) || !out.vehicles.length) out.vehicles = clone(DEFAULT_VEHICLES);
@@ -375,7 +387,88 @@
     if (!getVehicle(out.vehicleId, out)) out.vehicleId = out.vehicles[0].id;
     return out;
   }
-  function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
+  function saveLocal() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable */ } }
+  function save() { saveLocal(); queueRemote(); }
+
+  // ---------- sync to the viewer's Claude account (when hosted on claude.ai) ----------
+  var remote = { doc: null, ready: false, writing: false, pending: false, timer: null, lastWrite: 0 };
+  function setStatus(t) { var el = document.getElementById("syncStatus"); if (el) el.textContent = t; }
+  function queueRemote() {
+    if (!remote.doc) return;
+    remote.pending = true;
+    if (!remote.ready) return;
+    clearTimeout(remote.timer);
+    setStatus("Enregistrement…");
+    remote.timer = setTimeout(flushRemote, 700);
+  }
+  function flushRemote() {
+    remote.timer = null;
+    if (remote.writing || !remote.pending) return;
+    remote.writing = true;
+    remote.pending = false;
+    var data = clone(state);
+    data.savedAt = Date.now();
+    remote.lastWrite = data.savedAt;
+    Promise.resolve().then(function () { return remote.doc.set(data); }).then(function () {
+      setStatus("Enregistré dans ton compte Claude");
+    }, function () {
+      setStatus("Non synchronisé — enregistré sur cet appareil");
+    }).then(function () {
+      remote.writing = false;
+      if (remote.pending) queueRemote();
+    });
+  }
+  function startSync() {
+    if (!(window.claude && typeof window.claude.use === "function")) return;
+    setStatus("Connexion à ton compte…");
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db || !user) { setStatus("Enregistré sur cet appareil"); return; }
+      return Promise.resolve(user.id()).then(function (id) {
+        if (!id) { setStatus("Enregistré sur cet appareil"); return; }
+        remote.doc = db.collection("data/users/" + id).doc("plan");
+        var slow = setTimeout(function () { if (!remote.ready) setStatus("Connexion lente — enregistré sur cet appareil"); }, 10000);
+        remote.doc.onSnapshot(function (snap) {
+          var cached = snap.metadata && snap.metadata.fromCache;
+          if (!snap.exists && cached) return; // not an answer yet
+          var first = !remote.ready;
+          if (first) { remote.ready = true; clearTimeout(slow); }
+          if (snap.exists) {
+            var d = snap.data();
+            var mine = d && d.savedAt === remote.lastWrite;
+            var busy = remote.writing || remote.timer;
+            if (!mine && !busy && !(cached && !first)) {
+              remote.pending = false;
+              state = normalize(d);
+              saveLocal();
+              buildVehicleForms();
+              render();
+            }
+            if (first) setStatus("Enregistré dans ton compte Claude");
+          } else if (first) {
+            // nothing stored yet: keep what this device has, save it once the person changes something
+            setStatus(remote.pending ? "Enregistrement…" : "Enregistré dans ton compte Claude");
+            if (remote.pending) queueRemote();
+          }
+        }, function () {
+          clearTimeout(slow);
+          setStatus("Non synchronisé — enregistré sur cet appareil");
+        });
+      });
+    }).catch(function () { setStatus("Enregistré sur cet appareil"); });
+  }
+
+  // ---------- in-page dialog (pop-ups are blocked inside claude.ai) ----------
+  var modalYes = null;
+  function ask(msg, yesLabel, onYes, okOnly) {
+    document.getElementById("modalMsg").textContent = msg;
+    document.getElementById("modalYes").textContent = yesLabel || "OK";
+    document.getElementById("modalNo").style.display = okOnly ? "none" : "";
+    modalYes = onYes || null;
+    document.getElementById("modal").classList.add("open");
+    document.getElementById("modalYes").focus();
+  }
+  function closeModal() { document.getElementById("modal").classList.remove("open"); modalYes = null; }
   function getVehicle(id, s) { s = s || state; for (var i = 0; i < s.vehicles.length; i++) if (s.vehicles[i].id === id) return s.vehicles[i]; return null; }
 
   // ---------- formatting ----------
@@ -945,12 +1038,14 @@
       save(); buildVehicleForms(); render(); return;
     }
     if ((t = e.target.closest("[data-vdel]"))) {
-      if (state.vehicles.length <= 1) { alert("Il faut garder au moins un véhicule."); return; }
+      if (state.vehicles.length <= 1) { ask("Il faut garder au moins un véhicule.", "OK", null, true); return; }
       var dv = getVehicle(t.getAttribute("data-vdel"));
-      if (!confirm("Supprimer « " + dv.name + " » ?")) return;
-      state.vehicles.splice(state.vehicles.indexOf(dv), 1);
-      if (state.vehicleId === dv.id) state.vehicleId = state.vehicles[0].id;
-      save(); buildVehicleForms(); render(); return;
+      ask("Supprimer « " + dv.name + " » ?", "Supprimer", function () {
+        state.vehicles.splice(state.vehicles.indexOf(dv), 1);
+        if (state.vehicleId === dv.id) state.vehicleId = state.vehicles[0].id;
+        save(); buildVehicleForms(); render();
+      });
+      return;
     }
     if ((t = e.target.closest("[data-tab]"))) {
       document.querySelectorAll("nav button").forEach(function (b) { b.classList.toggle("active", b === t); });
@@ -958,14 +1053,22 @@
       window.scrollTo(0, 0);
     }
   });
-  document.getElementById("btnPrint").addEventListener("click", function () { window.print(); });
+  var framed = true;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) document.getElementById("btnPrint").style.display = "none"; // printing is blocked inside claude.ai
+  document.getElementById("btnPrint").addEventListener("click", function () { try { window.print(); } catch (e) { /* blocked */ } });
   document.getElementById("btnReset").addEventListener("click", function () {
-    if (!confirm("Remettre toutes les valeurs du plan financier d'origine ? Les véhicules ajoutés seront supprimés.")) return;
-    state = clone(DEFAULTS);
-    save(); buildVehicleForms(); render();
+    ask("Remettre toutes les valeurs du plan financier d'origine ? Les véhicules ajoutés seront supprimés.", "Remettre", function () {
+      state = clone(DEFAULTS);
+      save(); buildVehicleForms(); render();
+    });
   });
+  document.getElementById("modalNo").addEventListener("click", closeModal);
+  document.getElementById("modalYes").addEventListener("click", function () { var f = modalYes; closeModal(); if (f) f(); });
+  document.getElementById("modal").addEventListener("click", function (e) { if (e.target.id === "modal") closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  if ("serviceWorker" in navigator && location.protocol !== "file:" && !framed) {
     navigator.serviceWorker.register("sw.js").catch(function () { /* offline mode unavailable */ });
   }
 
@@ -973,6 +1076,7 @@
   buildForms();
   buildVehicleForms();
   render();
+  startSync();
 })();
 </script>
 </body>
