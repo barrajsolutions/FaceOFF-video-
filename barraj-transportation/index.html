@@ -94,6 +94,14 @@
   .modal .box { background: #fff; border-radius: 12px; padding: 20px; max-width: 420px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
   .modal .box p { margin: 0 0 16px; }
   .modal .box .btns { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+  @media (max-width: 600px) {
+    main { padding: 14px; }
+    .picker .lbl { min-width: 0; width: 100%; }
+    .picker select { min-width: 0; width: 100%; }
+    .pills button { padding: 6px 12px; }
+    .kpi .value { font-size: 22px; }
+    header { padding: 14px 14px 0; }
+  }
   footer { text-align: center; color: var(--muted); font-size: 12px; padding: 10px 0 30px; }
   @media print {
     header .actions, nav, .picker, .btn { display: none !important; }
