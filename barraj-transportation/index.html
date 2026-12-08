@@ -248,7 +248,7 @@
   </section>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><p id="modalMsg"></p><div class="btns"><button class="btn ghost" type="button" id="modalNo">Annuler</button><button class="btn" type="button" id="modalYes">OK</button></div></div></div>
-  <footer>Chiffres indicatifs. Les montants marqués ≈ ou ? sont à valider avec un courtier, un comptable, le prêteur et Intelcom.</footer>
+  <footer>Version 3.1 (8 déc. 2026) · Chiffres indicatifs. Les montants marqués ≈ ou ? sont à valider avec un courtier, un comptable, le prêteur et Intelcom.</footer>
 </main>
 
 <script>
@@ -1143,7 +1143,7 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
   if ("serviceWorker" in navigator && location.protocol !== "file:" && !framed) {
-    navigator.serviceWorker.register("sw.js").catch(function () { /* offline mode unavailable */ });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (reg) { reg.update(); }).catch(function () { /* offline mode unavailable */ });
   }
 
   buildAll();
