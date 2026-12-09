@@ -1,6 +1,6 @@
 // Offline support for the Barraj Transportation app.
 // Network first (so updates show up right away), cached copy when offline.
-var CACHE = "barraj-v6";
+var CACHE = "barraj-v7";
 var FILES = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {

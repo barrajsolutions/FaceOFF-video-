@@ -128,6 +128,7 @@
     <button data-tab="drivers">Chauffeurs</button>
     <button data-tab="vehicles">Véhicules</button>
     <button data-tab="company">Entreprise</button>
+    <button data-tab="payments">Paies reçues</button>
     <button data-tab="all">Toutes les possibilités</button>
     <button data-tab="finance">Financement</button>
     <button data-tab="growth">Croissance</button>
@@ -140,6 +141,7 @@
   <section id="dash" class="active">
     <div class="views viewSlot"></div>
     <div class="kpis" id="kpis"></div>
+    <div class="card" id="dashPay" style="display:none"></div>
     <div class="grid2">
       <div class="card" id="meCard"><h2 id="meTitle"></h2><table id="meTable"></table></div>
       <div class="card"><h2>Résultat de l'entreprise (par mois)</h2><table id="plTable"></table></div>
@@ -180,6 +182,21 @@
       <p class="legend">Exemples : comptable, téléphone, assurance responsabilité, permis, logiciel. Elles sont déduites du profit de l'entreprise.</p>
       <div id="expenseList"></div>
     </div>
+  </section>
+
+  <!-- Paies reçues -->
+  <section id="payments">
+    <div class="card">
+      <h2>Paies reçues d'<span class="clientName"></span> : le réel comparé au plan</h2>
+      <p class="legend">Entre chaque facture (« Total invoice ») pour voir combien tu reçois vraiment par route, et le comparer au plan.</p>
+      <div class="kpis" id="payKpis"></div>
+      <table id="payTable"></table>
+      <div class="vhead" style="margin-top:12px;justify-content:flex-start">
+        <button class="btn" type="button" data-add="payment">+ Ajouter une paie</button>
+        <button class="btn ghost" type="button" id="btnUseAvg">Utiliser la moyenne réelle comme revenu par route</button>
+      </div>
+    </div>
+    <div id="paymentList"></div>
   </section>
 
   <!-- Toutes les possibilités -->
@@ -248,7 +265,7 @@
   </section>
 
   <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><p id="modalMsg"></p><div class="btns"><button class="btn ghost" type="button" id="modalNo">Annuler</button><button class="btn" type="button" id="modalYes">OK</button></div></div></div>
-  <footer>Version 3.1 (8 déc. 2026) · Chiffres indicatifs. Les montants marqués ≈ ou ? sont à valider avec un courtier, un comptable, le prêteur et Intelcom.</footer>
+  <footer>Version 3.2 (9 déc. 2026) · Chiffres indicatifs. Les montants marqués ≈ ou ? sont à valider avec un courtier, un comptable, le prêteur et Intelcom.</footer>
 </main>
 
 <script>
@@ -290,7 +307,8 @@
     drivers: [
       { id: "d1", name: "Mohamad Albarraj", isMe: true, pay: 350, routes: 21, fuelPerDay: 40, fuelPaidBy: "driver", vehicleId: "ford2017" }
     ],
-    expenses: []
+    expenses: [],
+    payments: []
   };
 
   var COMPANY_FIELDS = [
@@ -345,7 +363,19 @@
       { key: "notes", label: "Notes", type: "textarea", wide: true }
     ]
   };
-  var TEXT_KEYS = { name: 1, size: 1, notes: 1, fuelPaidBy: 1, vehicleId: 1 };
+  var TEXT_KEYS = { name: 1, size: 1, notes: 1, fuelPaidBy: 1, vehicleId: 1, week: 1, from: 1, to: 1, driverId: 1 };
+  var PAY_FIELDS = [
+    { key: "week", label: "Semaine (référence)", type: "text", note: "Ex. 2026-47" },
+    { key: "driverId", label: "Chauffeur", type: "driver" },
+    { key: "from", label: "Du", type: "date" },
+    { key: "to", label: "Au", type: "date" },
+    { key: "routes", label: "Jours travaillés (routes)", unit: "routes", step: 1 },
+    { key: "parcels", label: "Colis livrés", unit: "colis", step: 1 },
+    { key: "amount", label: "Montant (Amount)", unit: "$", step: 0.01 },
+    { key: "fsc", label: "Surcharge carburant (FSC)", unit: "$", step: 0.01 },
+    { key: "extra", label: "Montant additionnel", unit: "$", step: 0.01 },
+    { key: "fees", label: "Frais retenus (Manual fees)", unit: "$", step: 0.01, note: "Entre le montant sans le signe moins. Ex. 17,41" }
+  ];
 
   // ---------- state ----------
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -387,6 +417,7 @@
     if (!Array.isArray(out.drivers)) out.drivers = [];
     out.drivers.forEach(function (d) { if (!d.id) d.id = uid("d"); if (d.vehicleId && !findIn(out.vehicles, d.vehicleId)) d.vehicleId = ""; d.isMe = !!d.isMe; });
     if (!Array.isArray(out.expenses)) out.expenses = [];
+    if (!Array.isArray(out.payments)) out.payments = [];
     if (out.view !== "company") out.view = "me";
     if (!findIn(out.drivers, out.focusDriverId)) out.focusDriverId = out.drivers.length ? out.drivers[0].id : "";
     if (!findIn(out.drivers, out.growthTemplateId)) out.growthTemplateId = out.drivers.length ? out.drivers[0].id : "";
@@ -718,6 +749,7 @@
     renderFinance();
     renderGrowth();
     renderNotes(R, client, cname);
+    renderPayments(R);
     renderSummaries(R);
     syncInputs();
   }
@@ -918,6 +950,42 @@
     ]);
   }
 
+  function renderPayments(R) {
+    document.querySelectorAll(".clientName").forEach(function (el) { el.textContent = state.client || "Intelcom"; });
+    var ps = state.payments.slice().sort(function (a, b) { return String(a.from || a.week).localeCompare(String(b.from || b.week)); });
+    var tot = 0, routes = 0, parcels = 0, base = 0, fsc = 0, fees = 0;
+    ps.forEach(function (p) { tot += payTotal(p); routes += num(p, "routes"); parcels += num(p, "parcels"); base += num(p, "amount"); fsc += num(p, "fsc"); fees += num(p, "fees"); });
+    var avg = routes ? tot / routes : 0;
+    var plan = R.rev;
+    var diff = avg - plan;
+    var k = [
+      { l: "Total reçu", v: $m(tot), h: ps.length + " paie" + (ps.length > 1 ? "s" : "") },
+      { l: "Routes (jours) payées", v: num1.format(routes), h: parcels ? num1.format(parcels) + " colis · " + num1.format(routes ? parcels / routes : 0) + " par route" : "" },
+      { l: "Moyenne réelle par route", v: routes ? $m(avg) : "—", h: "frais déduits", main: true },
+      { l: "Écart avec le plan (" + $m(plan) + ")", v: routes ? signed(diff) : "—", h: routes ? "par route · " + signed(diff * 21, true) + " par mois si 21 routes" : "" }
+    ];
+    document.getElementById("payKpis").innerHTML = k.map(function (x) {
+      return '<div class="kpi' + (x.main ? " main" : "") + '"><div class="label">' + x.l + '</div><div class="value">' + x.v + '</div><div class="hint">' + x.h + "</div></div>";
+    }).join("");
+    if (!ps.length) document.getElementById("payTable").innerHTML = "";
+    else table("payTable", [L("Semaine"), L("Période"), "Routes", "Colis", "Montant", "FSC", "Frais", "Total reçu", "Par route"], ps.map(function (p) {
+      var t = payTotal(p), r = num(p, "routes");
+      return [L(esc(p.week || "—")), L(esc((p.from || "") + (p.to ? " → " + p.to : ""))), num1.format(r), num1.format(num(p, "parcels")), $m(num(p, "amount")), $m(num(p, "fsc")), $m(-num(p, "fees")), "<b>" + $m(t) + "</b>", r ? $m(t / r) : "—"];
+    }).concat([{ cls: "total", cells: ["Total", "", num1.format(routes), num1.format(parcels), $m(base), $m(fsc), $m(-fees), $m(tot), routes ? $m(avg) : "—"] }]));
+    var dp = document.getElementById("dashPay");
+    if (ps.length && routes) {
+      dp.style.display = "";
+      dp.innerHTML = '<div class="vhead"><h2 style="margin:0">Paies reçues : ' + $m(tot) + " pour " + num1.format(routes) + " routes</h2>" +
+        '<button class="btn small ghost" type="button" data-goto="payments">Voir ou ajouter</button></div>' +
+        '<p class="legend" style="margin:0">Moyenne réelle : <b>' + $m(avg) + "</b> par route, contre " + $m(plan) + " dans le plan (" + signed(diff) + " par route).</p>";
+    } else dp.style.display = "none";
+    state.payments.forEach(function (p) {
+      var el = document.getElementById("psum_" + p.id);
+      var r = num(p, "routes");
+      if (el) el.innerHTML = "Total reçu : <b>" + $m(payTotal(p)) + "</b>" + (r ? " · " + $m(payTotal(p) / r) + " par route" : "") + (num(p, "amount") ? " · FSC " + num1.format(num(p, "fsc") / num(p, "amount") * 100) + " %" : "");
+    });
+  }
+
   function renderSummaries(R) {
     R.drivers.forEach(function (x) {
       var el = document.getElementById("dsum_" + x.d.id);
@@ -954,6 +1022,8 @@
     else if (f.type === "textarea") ctrl = '<textarea id="' + id + '" ' + attrs + "></textarea>";
     else if (f.type === "check") ctrl = '<input type="checkbox" id="' + id + '" ' + attrs + ">";
     else if (f.type === "select") ctrl = '<select id="' + id + '" ' + attrs + ">" + f.options.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + "</option>"; }).join("") + "</select>";
+    else if (f.type === "date") ctrl = '<input type="date" id="' + id + '" ' + attrs + ">";
+    else if (f.type === "driver") ctrl = '<select id="' + id + '" ' + attrs + ">" + '<option value="">—</option>' + driverOptions(obj.driverId) + "</select>";
     else if (f.type === "vehicle") ctrl = '<select id="' + id + '" ' + attrs + ">" + vehOptions(obj.vehicleId, true) + "</select>";
     else if (f.type === "term") {
       return '<div class="field wide"><label for="' + id + '">Durée du prêt</label><div class="row" style="flex-wrap:wrap">' +
@@ -1003,7 +1073,18 @@
     }).join("");
     el.innerHTML = (rows || '<div class="empty">Aucune autre dépense pour l\'instant.</div>') + '<div class="vsum">Total : <b id="expTotal"></b></div>';
   }
-  function buildAll() { buildCompanyForms(); buildDriverForms(); buildVehicleForms(); buildExpenseForms(); render(); }
+  function payTotal(p) { return num(p, "amount") + num(p, "fsc") + num(p, "extra") - num(p, "fees"); }
+  function buildPaymentForms() {
+    var el = document.getElementById("paymentList");
+    if (!state.payments.length) { el.innerHTML = '<div class="card empty">Aucune paie pour l\'instant. Clique sur « + Ajouter une paie ».</div>'; return; }
+    el.innerHTML = state.payments.map(function (p) {
+      var pid = esc(p.id);
+      return '<div class="card" id="pcard_' + pid + '">' + cardHead("Paie " + esc(p.week || ""), "payments", p.id) +
+        '<div class="form">' + PAY_FIELDS.map(function (f) { return fieldHtml(f, "p_" + pid, 'data-coll="payments" data-id="' + pid + '" data-k="' + f.key + '"', p); }).join("") + "</div>" +
+        '<div class="vsum" id="psum_' + pid + '"></div></div>';
+    }).join("");
+  }
+  function buildAll() { buildCompanyForms(); buildDriverForms(); buildVehicleForms(); buildExpenseForms(); buildPaymentForms(); render(); }
 
   function syncInputs() {
     document.querySelectorAll("[data-key]").forEach(function (el) {
@@ -1099,6 +1180,11 @@
     if ((t = e.target.closest("[data-add]"))) {
       var what = t.getAttribute("data-add");
       if (what === "driver") { var nd = newDriver(); state.drivers.push(nd); save(); buildDriverForms(); render(); focusCard("dcard_" + nd.id); }
+      else if (what === "payment") {
+        var me = state.drivers.filter(function (x) { return x.isMe; })[0] || state.drivers[0];
+        var np = { id: uid("p"), week: "", driverId: me ? me.id : "", from: "", to: "", routes: 0, parcels: 0, amount: 0, fsc: 0, extra: 0, fees: 0 };
+        state.payments.push(np); save(); buildPaymentForms(); render(); focusCard("pcard_" + np.id);
+      }
       else if (what === "expense") { state.expenses.push({ id: uid("e"), name: "Nouvelle dépense", monthly: 0 }); save(); buildExpenseForms(); render(); }
       else { var nv = newVehicle(what); state.vehicles.push(nv); save(); buildVehicleForms(); buildDriverForms(); render(); focusCard("vcard_" + nv.id); }
       return;
@@ -1116,7 +1202,7 @@
       if (!item) return;
       if (dc === "vehicles" && state.vehicles.length <= 1) { ask("Il faut garder au moins un véhicule.", "OK", null, true); return; }
       var usedBy = dc === "vehicles" ? state.drivers.filter(function (x) { return x.vehicleId === item.id; }).length : 0;
-      ask("Supprimer « " + (item.name || "sans nom") + " » ?" + (usedBy ? " Ce camion est utilisé par " + usedBy + " chauffeur(s), qui n'auront plus de camion." : ""), "Supprimer", function () {
+      ask("Supprimer « " + (item.name || (item.week ? "paie " + item.week : "") || "sans nom") + " » ?" + (usedBy ? " Ce camion est utilisé par " + usedBy + " chauffeur(s), qui n'auront plus de camion." : ""), "Supprimer", function () {
         state[dc].splice(state[dc].indexOf(item), 1);
         if (dc === "vehicles") state.drivers.forEach(function (x) { if (x.vehicleId === item.id) x.vehicleId = ""; });
         state = normalize(state);
@@ -1135,6 +1221,15 @@
     ask("Remettre toutes les valeurs du plan financier d'origine ? Les chauffeurs, véhicules et dépenses ajoutés seront supprimés.", "Remettre", function () {
       state = normalize(clone(DEFAULTS));
       save(); buildAll();
+    });
+  });
+  document.getElementById("btnUseAvg").addEventListener("click", function () {
+    var tot = 0, routes = 0;
+    state.payments.forEach(function (p) { tot += payTotal(p); routes += num(p, "routes"); });
+    if (!routes) { ask("Entre au moins une paie avec le nombre de routes.", "OK", null, true); return; }
+    var avg = Math.round(tot / routes * 100) / 100;
+    ask("Remplacer le revenu par route du plan (" + $m(n("revenuePerRoute")) + ") par la moyenne réelle (" + $m(avg) + ") ?", "Remplacer", function () {
+      state.revenuePerRoute = avg; save(); render();
     });
   });
   document.getElementById("modalNo").addEventListener("click", closeModal);
