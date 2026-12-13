@@ -108,7 +108,12 @@ button:disabled{opacity:.4;cursor:default}
 .dayline{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#1b3d5c,#e8b65a 30%,#f6d98d 50%,#e08a4a 75%,#1b3d5c);margin:34px 0 28px;direction:ltr}
 .dayline .m{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--night)}
 .dayline .t:nth-child(even){top:-22px}.dayline .t{position:absolute;top:14px;transform:translateX(-50%);font-size:10px;color:var(--mute);white-space:nowrap}
-.compass{width:180px;height:180px;margin:0 auto;display:block}
+.compass{width:min(260px,72vw);height:auto;margin:0 auto;display:block;overflow:visible}
+#dial{transform-origin:110px 110px;will-change:transform}
+.qwrap{position:relative;padding:6px 0}
+.qhint{text-align:center;font-weight:700;margin:4px 0 12px;min-height:1.7em}
+.qcard.on .qwrap{filter:drop-shadow(0 0 18px #d2a44799)}
+.qcard.on .qhint{color:var(--goldk)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 th{color:var(--goldk);font-weight:700}td{direction:ltr}td:first-child{direction:rtl;text-align:start}
 tr.today td{background:light-dark(#f3e6c5,#183b34);font-weight:700}
@@ -233,7 +238,12 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
  <div class="card night mt" id="pNow"></div>
  <div class="card mt"><div class="pgrid" id="pList"></div><div class="dayline" id="dayline"></div></div>
  <div class="grid mt">
-  <div class="card"><h3>القبلة</h3><svg class="compass" id="compass" viewBox="0 0 200 200"></svg><p class="mid" style="text-align:center" id="qibla"></p><p class="mute" style="text-align:center">الزاوية من الشمال الجغرافي، باتجاه عقارب الساعة. وجّه تلفونك عالشمال واتبع السهم.</p></div>
+  <div class="card qcard"><h3>القبلة</h3>
+   <div class="qwrap" id="qwrap"><svg class="compass" id="compass" viewBox="0 0 220 220"></svg></div>
+   <p class="mid" style="text-align:center" id="qibla"></p>
+   <p class="qhint" id="qhint">الزاوية من الشمال، باتجاه عقارب الساعة.</p>
+   <div style="text-align:center"><button class="pri" id="qLive">شغّل البوصلة الحيّة</button></div>
+   <p class="mute" style="text-align:center" id="qNote">حطّ التلفون مسطّح بإيدك، وبعّده عن المغناطيس والحديد.</p></div>
   <div class="card"><h3>الليل والسنن</h3><div class="g3" id="night"></div><p class="mute">الثلث الأخير من الليل هو أفضل وقت لقيام الليل والدعاء. الضحى بيبلّش بعد الشروق بربع ساعة تقريباً.</p></div>
  </div>
  <div class="card mt">
@@ -540,12 +550,9 @@ async function renderPrayers(chipOnly){
   const t0=pt.fajr.getTime()-3600e3,t1=pt.isha.getTime()+3600e3,pc=t=>((t-t0)/(t1-t0)*100).toFixed(2);
   $('#dayline').innerHTML=PN.map(([k,n])=>`<span class="t" style="left:${pc(pt[k].getTime())}%">${n}</span>`).join('')+(now>t0&&now<t1?`<span class="m" style="left:calc(${pc(now)}% - 2px)" title="هلق"></span>`:'');
   // qibla
-  const q=A.Qibla(new A.Coordinates(city[1],city[2]));
-  $('#qibla').textContent=`${arNum(Math.round(q))}°`;
-  let tk='';for(let i=0;i<72;i++){const a=i*5,l=i%18===0?14:i%2===0?7:4;tk+=`<line x1="100" y1="${8}" x2="100" y2="${8+l}" transform="rotate(${a} 100 100)"/>`}
-  $('#compass').innerHTML=`<circle cx="100" cy="100" r="94" fill="var(--card2)" stroke="var(--gold)" stroke-width="2"/><g stroke="var(--mute)" stroke-width="1.4">${tk}</g>
-   <text x="100" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">N</text><text x="166" y="106" text-anchor="middle" font-size="13" fill="var(--mute)">E</text><text x="100" y="172" text-anchor="middle" font-size="13" fill="var(--mute)">S</text><text x="34" y="106" text-anchor="middle" font-size="13" fill="var(--mute)">W</text>
-   <g transform="rotate(${q.toFixed(1)} 100 100)"><path d="M100 26l9 74h-18z" fill="#d2a447"/><path d="M100 174l-9-74h18z" fill="var(--line)"/><rect x="92" y="14" width="16" height="16" rx="2" fill="#111" stroke="#d2a447" stroke-width="2"/></g><circle cx="100" cy="100" r="6" fill="var(--night)" stroke="#d2a447" stroke-width="2"/>`;
+  QB=A.Qibla(new A.Coordinates(city[1],city[2]));
+  $('#qibla').textContent=`${arNum(Math.round(QB))}°`;
+  drawCompass();
   // night
   const st=new A.SunnahTimes(pt);
   const duha=new Date(pt.sunrise.getTime()+15*60e3);
@@ -556,6 +563,62 @@ async function renderPrayers(chipOnly){
   for(let i=0;i<7;i++){const d=ymdIn(tz,now+i*DAY),p=times(city,d);rows+=`<tr${i===0?' class="today"':''}><td>${df.format(new Date(utc(d.year,d.month,d.day)))}</td>${PN.map(([k])=>`<td>${tf.format(p[k])}</td>`).join('')}</tr>`}
   $('#pWeek').innerHTML=`<thead><tr><th>اليوم</th>${PN.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
 }
+
+
+/* ---------- Qibla compass (live) ---------- */
+let QB=0,head=null,shown=0,live=false,gotEvt=false,faced=false,raf=0;
+function drawCompass(){
+  let tk='';for(let i=0;i<72;i++){const a=i*5,l=i%18===0?14:i%2===0?8:4;tk+=`<line x1="110" y1="12" x2="110" y2="${12+l}" transform="rotate(${a} 110 110)"/>`}
+  const lab=[['N',0,'var(--ink)',17],['E',90,'var(--mute)',13],['S',180,'var(--mute)',13],['W',270,'var(--mute)',13]].map(([t,a,c,f])=>`<text x="110" y="${46}" text-anchor="middle" font-size="${f}" font-weight="700" fill="${c}" transform="rotate(${a} 110 110)">${t}</text>`).join('');
+  $('#compass').innerHTML=`<circle cx="110" cy="110" r="104" fill="var(--card2)" stroke="var(--gold)" stroke-width="2"/>
+   <g id="dial"><g stroke="var(--mute)" stroke-width="1.4">${tk}</g>${lab}
+    <g transform="rotate(${QB.toFixed(1)} 110 110)"><path d="M110 34l10 76h-20z" fill="#d2a447"/><path d="M110 186l-10-76h20z" fill="var(--line)"/>
+     <g transform="translate(110 20)"><rect x="-11" y="-11" width="22" height="22" rx="2" fill="#111" stroke="#d2a447" stroke-width="2"/><path d="M-11 -4h22" stroke="#d2a447" stroke-width="2"/></g></g></g>
+   <path d="M110 -6l8 12h-16z" fill="var(--goldk)"/>
+   <circle cx="110" cy="110" r="7" fill="var(--night)" stroke="#d2a447" stroke-width="2"/>`;
+  applyDial();
+}
+const norm360=a=>((a%360)+360)%360;
+const sdiff=(a,b)=>((a-b+540)%360)-180;
+function applyDial(){const d=$('#dial');if(d)d.style.transform=`rotate(${(-shown).toFixed(2)}deg)`}
+function onOri(e){
+  let h=null;
+  if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;
+  else if(e.absolute&&typeof e.alpha==='number')h=360-e.alpha;
+  else if(typeof e.alpha==='number'&&e.type==='deviceorientationabsolute')h=360-e.alpha;
+  if(h==null||isNaN(h))return;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  head=norm360(h+so);gotEvt=true;
+}
+function loop(){
+  if(head!=null){const d=sdiff(head,shown);shown=norm360(shown+d*0.15);applyDial();
+    const off=sdiff(QB,shown),ok=Math.abs(off)<4;
+    $('#qhint').textContent=ok?'✓ إنت مواجه القبلة':`لفّ ${off>0?'يمين':'شمال'} ${arNum(Math.round(Math.abs(off)))}°`;
+    $('.qcard').classList.toggle('on',ok);
+    if(ok&&!faced){faced=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}else if(Math.abs(off)>10)faced=false;
+  }
+  raf=requestAnimationFrame(loop);
+}
+async function startLive(){
+  if(live){stopLive();return}
+  let denied=false;
+  try{
+    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')denied=true;
+    }
+  }catch(e){denied=true}
+  live=true;gotEvt=false;$('#qLive').textContent='وقّف البوصلة';
+  addEventListener('deviceorientationabsolute',onOri);addEventListener('deviceorientation',onOri);
+  cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
+  $('#qNote').textContent='حرّك التلفون بشكل 8 مرّة أو مرتين لتتظبط البوصلة.';
+  setTimeout(()=>{if(live&&!gotEvt){stopLive();$('#qNote').textContent=(denied?'التلفون ما سمح بقراءة البوصلة. ':'')+'ما عم توصل قراءات البوصلة من التلفون هون. البوصلة الحيّة بتحتاج تفتح التطبيق مباشرة بالمتصفح (Safari أو Chrome)، لأن صفحة Claude ما بتسمح بحساسات الحركة. لهلّق استعمل الزاوية المكتوبة فوق.'}},2500);
+}
+function stopLive(){
+  live=false;removeEventListener('deviceorientationabsolute',onOri);removeEventListener('deviceorientation',onOri);
+  cancelAnimationFrame(raf);head=null;$('#qLive').textContent='شغّل البوصلة الحيّة';$('.qcard').classList.remove('on');
+  shown=0;applyDial();$('#qhint').textContent='الزاوية من الشمال، باتجاه عقارب الساعة.';
+}
+$('#qLive').addEventListener('click',startLive);
 
 /* ---------- Quran ---------- */
 const LANGS=[['en','English'],['fr','Français'],['es','Español'],['tr','Türkçe']];
