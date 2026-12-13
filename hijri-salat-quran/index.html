@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عمرك بالهجري، مواقيت الصلاة والقرآن</title>
+<meta name="claude:search" content="An Arabic app with three tabs: a Hijri age calculator that turns a birth date into an age in Islamic (Umm al-Qura) years, months and days; prayer times for any city in any country with a countdown to the next prayer; and a full Quran reader with Arabic text and English, French, Spanish and Turkish translations. Dark green and gold, right-to-left layout.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0b1714);--card:light-dark(#fff,#12231f);--ink:light-dark(#14201d,#ece6d6);--mute:light-dark(#5d6a66,#9aa8a3);--deep:#0f3b33;--gold:#c79a3b;--gold2:light-dark(#8a6418,#e2bf72);--line:light-dark(#e6dfcf,#24372f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--deep);color:#f6efdc;padding:22px 16px 0;background-image:radial-gradient(circle at 12% 0,#1d5a4d 0,transparent 55%)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:700 clamp(26px,5vw,40px)/1.15 "Amiri",serif;margin:0}
+header p{margin:6px 0 16px;color:#cfdccf;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;color:#e9e2cc;text-decoration:none;padding:12px 10px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}
+main{padding:22px 16px 60px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input,select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+button.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 160px}
+.big{font:700 clamp(40px,9vw,76px)/1 "Amiri",serif;color:var(--gold2)}
+.hero{background:var(--deep);color:#f6efdc;border:0}
+.hero .mute{color:#c3d1c8}.hero .big{color:#e8c77d}
+.mute{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:14px}
+.stat b{display:block;font-size:22px;color:var(--gold2)}
+.hero .stat b{color:#e8c77d}
+.bars div{margin:8px 0}.bars i{display:block;height:12px;border-radius:6px;background:var(--gold)}
+.bars i.g{background:#4d8a7a}
+.prayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
+.pr{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--card)}
+.pr b{display:block;font-size:24px;direction:ltr}
+.pr.now{background:var(--deep);color:#fff;border-color:var(--gold)}
+.pr.now b{color:#e8c77d}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+td{direction:ltr}td:first-child{direction:rtl}
+.scroll{overflow-x:auto}
+.qbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.qbar select{flex:1 1 220px;width:auto}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs label{display:flex;align-items:center;gap:6px;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);cursor:pointer;min-height:40px}
+.langs input{width:auto;min-height:0}
+.shead{text-align:center;padding:26px 10px 10px}
+.shead h2{font:700 38px/1.2 "Amiri",serif;margin:0;color:var(--gold2)}
+.basm{font:400 30px/2 "Amiri",serif;text-align:center}
+.ayah{padding:16px 4px;border-bottom:1px solid var(--line)}
+.ar{font:400 calc(var(--qs,28px))/2.1 "Amiri",serif}
+.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border:2px solid var(--gold);border-radius:50%;font-size:14px;margin:0 6px;font-family:"Noto Kufi Arabic";vertical-align:middle}
+.tr{margin-top:8px;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}
+.tr small{display:inline-block;font-size:12px;color:var(--gold2);font-weight:700;margin-inline-end:6px;min-width:22px}
+.tr[dir=ltr]{text-align:left}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.res a{display:block;padding:10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.res a:hover{background:var(--line)}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+@media(min-width:900px){.qbar{position:sticky}}
+@media(max-width:420px){nav a{font-size:14px;padding:12px 8px}}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>عمرك بالهجري · مواقيت الصلاة · القرآن الكريم</h1>
+<p>احسب عمرك بالتقويم الهجري، شوف أوقات الصلاة بأي مدينة بالعالم، واقرأ القرآن كامل مع ترجمة بأربع لغات.</p>
+<nav id="nav">
+<a href="#age">عمرك بالهجري</a>
+<a href="#salat">مواقيت الصلاة</a>
+<a href="#quran">القرآن الكريم</a>
+</nav>
+</div></header>
+<main class="wrap">
+
+<section id="v-age">
+<div class="grid">
+<div class="card">
+<label for="bd">تاريخ ميلادك (ميلادي)</label>
+<input type="date" id="bd" max="">
+<p class="mute">التقويم المستعمل: أم القرى (المعتمد بالسعودية). الشهر الهجري ٢٩ أو ٣٠ يوم، لهيك السنة الهجرية أقصر بـ ١١ يوم تقريباً من الميلادية.</p>
+</div>
+<div class="card hero" id="ageOut"><p class="mute">دخّل تاريخ ميلادك لتشوف عمرك بالهجري.</p></div>
+</div>
+<div class="grid" style="margin-top:16px" id="ageMore"></div>
+</section>
+
+<section id="v-salat" hidden>
+<div class="card">
+<div class="row">
+<div><label for="country">البلد</label><select id="country"></select></div>
+<div><label for="city">المدينة</label><select id="city"></select></div>
+<div><label for="method">طريقة الحساب</label><select id="method"></select></div>
+<div><label for="madhab">العصر</label><select id="madhab"><option value="Shafi">الجمهور (شافعي، مالكي، حنبلي)</option><option value="Hanafi">حنفي</option></select></div>
+</div>
+</div>
+<div class="card hero" style="margin-top:16px" id="pNow"></div>
+<div class="prayers" id="pList"></div>
+<div class="card" style="margin-top:16px">
+<h3 style="margin:0 0 8px">الأسبوع الجاي</h3>
+<div class="scroll"><table id="pWeek"></table></div>
+<p class="mute">الأوقات محسوبة على جهازك من إحداثيات المدينة. ممكن تختلف دقيقة أو دقيقتين عن تقويم الجامع أو دار الفتوى ببلدك.</p>
+</div>
+</section>
+
+<section id="v-quran" hidden>
+<div id="qLoad" class="card"><p>عم يتحمّل القرآن الكريم… <span id="qBytes"></span></p><div class="prog"><i id="qProg"></i></div></div>
+<div id="qApp" hidden>
+<div class="qbar">
+<select id="surah" aria-label="السورة"></select>
+<div class="langs" id="langs"></div>
+<button id="fsMinus" aria-label="تصغير الخط">ا-</button><button id="fsPlus" aria-label="تكبير الخط">ا+</button>
+</div>
+<div class="row" style="margin-top:12px"><div><label for="q">ابحث بالقرآن (عربي أو باللغة المختارة)</label><input id="q" type="search" placeholder="مثلاً: الصبر، mercy, miséricorde"></div></div>
+<div class="res card" id="qRes" hidden></div>
+<div id="sView"></div>
+<div class="pager"><button id="prevS">→ السورة السابقة</button><button id="nextS">السورة التالية ←</button></div>
+</div>
+</section>
+</main>
+
+<script src="adhan.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('hsq:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hsq:'+k,JSON.stringify(v))}catch(e){}}};
+const arNum=n=>new Intl.NumberFormat('ar-EG').format(n);
+
+/* ---------- routing ---------- */
+const views=['age','salat','quran'];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'age';
+  views.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
+  if(v==='quran')loadQuran();
+  if(v==='salat')renderPrayers();
+}
+addEventListener('hashchange',route);
+
+/* ---------- Hijri ---------- */
+const HM=['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوّال','ذو القعدة','ذو الحجة'];
+const hfmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
+const DAY=864e5;
+const utc=(y,m,d)=>Date.UTC(y,m-1,d,12);
+function hijri(t){const p={};for(const x of hfmt.formatToParts(new Date(t)))p[x.type]=x.value;return{y:parseInt(p.year),m:+p.month,d:+p.day}}
+function todayUTC(){const n=new Date();return utc(n.getFullYear(),n.getMonth()+1,n.getDate())}
+const arY=n=>new Intl.NumberFormat("ar-EG",{useGrouping:false}).format(n);
+const hstr=h=>`${arNum(h.d)} ${HM[h.m-1]} ${arY(h.y)} هـ`;
+function hijriAge(bt,tt){
+  const b=hijri(bt),t=hijri(tt);
+  let y=t.y-b.y,m=t.m-b.m,d=t.d-b.d;
+  if(d<0){m--;const first=tt-(t.d-1)*DAY;d+=hijri(first-DAY).d}
+  if(m<0){y--;m+=12}
+  return{y,m,d,b,t};
+}
+function gregAge(bt,tt){
+  const b=new Date(bt),t=new Date(tt);
+  let y=t.getUTCFullYear()-b.getUTCFullYear(),m=t.getUTCMonth()-b.getUTCMonth(),d=t.getUTCDate()-b.getUTCDate();
+  if(d<0){m--;d+=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),0)).getUTCDate()}
+  if(m<0){y--;m+=12}
+  return{y,m,d};
+}
+function nextHijriBday(b,tt){
+  for(let i=0;i<=360;i++){const h=hijri(tt+i*DAY);if(h.m===b.m&&h.d===b.d)return i}
+  for(let i=0;i<=360;i++){const h=hijri(tt+i*DAY);if(h.m===b.m&&h.d===29&&hijri(tt+(i+1)*DAY).m!==b.m)return i}
+  return null;
+}
+const gfmt=new Intl.DateTimeFormat('ar',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function renderAge(){
+  const v=$('#bd').value;store.set('bd',v);
+  if(!v)return;
+  const [Y,M,D]=v.split('-').map(Number),bt=utc(Y,M,D),tt=todayUTC();
+  if(bt>tt){$('#ageOut').innerHTML='<p>التاريخ بالمستقبل! اختار تاريخ صحيح.</p>';$('#ageMore').innerHTML='';return}
+  const a=hijriAge(bt,tt),g=gregAge(bt,tt),days=Math.round((tt-bt)/DAY),nb=nextHijriBday(a.b,tt);
+  const hy=days/354.367,gy=days/365.2425;
+  $('#ageOut').innerHTML=`<p class="mute">عمرك بالهجري</p>
+   <div class="big">${arNum(a.y)} سنة</div>
+   <p style="font-size:20px;margin:8px 0 0">و ${arNum(a.m)} شهر و ${arNum(a.d)} يوم</p>
+   <div class="stats">
+    <div class="stat"><span class="mute">بالميلادي</span><b>${arNum(g.y)} سنة</b><span class="mute">${arNum(g.m)} شهر و ${arNum(g.d)} يوم</span></div>
+    <div class="stat"><span class="mute">الفرق</span><b>+${arNum(a.y-g.y)} سنة</b><span class="mute">أكبر بالهجري</span></div>
+    <div class="stat"><span class="mute">أيام عشتها</span><b>${arNum(days)}</b><span class="mute">يوم</span></div>
+   </div>`;
+  const bd=new Date(bt);
+  const nbDate=nb!=null?new Date(tt+nb*DAY):null;
+  const ramadans=(()=>{let c=0;for(let y=a.b.y;y<=a.t.y;y++){const ok=(y>a.b.y||a.b.m<=9)&&(y<a.t.y||a.t.m>=9);if(ok)c++}return c})();
+  $('#ageMore').innerHTML=`
+   <div class="card"><h3 style="margin-top:0">تاريخ ميلادك بالهجري</h3>
+    <p style="font:700 28px/1.3 Amiri,serif;color:var(--gold2);margin:0">${hstr(a.b)}</p>
+    <p class="mute">${gfmt.format(bd)}</p>
+    <p>اليوم: <b>${hstr(a.t)}</b></p></div>
+   <div class="card"><h3 style="margin-top:0">عيد ميلادك الهجري الجاي</h3>
+    ${nb===0?'<p class="big" style="font-size:34px">اليوم! كل عام وأنت بخير 🎉</p>':nbDate?`<p style="font:700 28px/1.3 Amiri,serif;color:var(--gold2);margin:0">بعد ${arNum(nb)} يوم</p><p class="mute">${gfmt.format(nbDate)} · رح تكمّل ${arNum(a.y+1)} سنة هجرية</p>`:''}
+    <p>مرّ عليك تقريباً <b>${arNum(ramadans)}</b> رمضان.</p></div>
+   <div class="card bars"><h3 style="margin-top:0">ليش العمر الهجري أكبر؟</h3>
+    <div>هجري: ${hy.toFixed(2)} سنة<i style="width:100%"></i></div>
+    <div>ميلادي: ${gy.toFixed(2)} سنة<i class="g" style="width:${(gy/hy*100).toFixed(1)}%"></i></div>
+    <p class="mute">السنة الهجرية ٣٥٤ يوم تقريباً، والميلادية ٣٦٥ يوم. كل ٣٣ سنة ميلادية تقريباً = ٣٤ سنة هجرية.</p></div>`;
+}
+$('#bd').max=new Date(todayUTC()).toISOString().slice(0,10);
+$('#bd').value=store.get('bd','');
+$('#bd').addEventListener('input',renderAge);
+renderAge();
+
+/* ---------- Prayer times ---------- */
+let CITIES=null;
+const A=window.adhan;
+const METHODS=[['MuslimWorldLeague','رابطة العالم الإسلامي'],['Egyptian','الهيئة المصرية العامة للمساحة'],['Karachi','جامعة العلوم الإسلامية، كراتشي'],['UmmAlQura','أم القرى، مكة'],['Dubai','دبي'],['Qatar','قطر'],['Kuwait','الكويت'],['MoonsightingCommittee','لجنة رؤية الهلال'],['NorthAmerica','أمريكا الشمالية (ISNA)'],['Singapore','سنغافورة / ماليزيا / إندونيسيا'],['Turkey','تركيا (ديانت)'],['Tehran','طهران']];
+const BYC={US:'NorthAmerica',CA:'NorthAmerica',SA:'UmmAlQura',YE:'UmmAlQura',AE:'Dubai',OM:'Dubai',BH:'Dubai',QA:'Qatar',KW:'Kuwait',EG:'Egyptian',LB:'Egyptian',SY:'Egyptian',IQ:'Egyptian',PS:'Egyptian',JO:'Egyptian',SD:'Egyptian',LY:'Egyptian',MA:'Egyptian',PK:'Karachi',IN:'Karachi',BD:'Karachi',AF:'Karachi',TR:'Turkey',IR:'Tehran',SG:'Singapore',MY:'Singapore',ID:'Singapore',BN:'Singapore',GB:'MoonsightingCommittee'};
+const PN=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+const regionAr=(()=>{try{const d=new Intl.DisplayNames(['ar'],{type:'region'});return c=>{try{return d.of(c)}catch(e){return null}}}catch(e){return()=>null}})();
+$('#method').innerHTML=METHODS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+
+async function initCities(){
+  if(CITIES)return;
+  CITIES=await (await fetch('data/cities.json')).json();
+  CITIES.forEach(c=>c.ar=regionAr(c[0])||c[1]);
+  CITIES.sort((a,b)=>a.ar.localeCompare(b.ar,'ar'));
+  $('#country').innerHTML=CITIES.map((c,i)=>`<option value="${esc(c[0])}">${esc(c.ar)}</option>`).join('');
+  let s=store.get('place',null);
+  if(!s){const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;const hit=CITIES.find(c=>c[2].some(x=>x[3]===tz));s={c:hit?hit[0]:'LB',i:hit?hit[2].findIndex(x=>x[3]===tz):0}}
+  $('#country').value=s.c;fillCities(s.i);
+  $('#method').value=store.get('method',null)||BYC[s.c]||'MuslimWorldLeague';
+  $('#madhab').value=store.get('madhab','Shafi');
+}
+function fillCities(i=0){
+  const c=CITIES.find(x=>x[0]===$('#country').value);
+  $('#city').innerHTML=c[2].map((x,j)=>`<option value="${j}">${esc(x[0])}</option>`).join('');
+  $('#city').value=Math.max(0,i);
+}
+$('#country').addEventListener('change',()=>{fillCities(0);store.set('method',null);$('#method').value=BYC[$('#country').value]||'MuslimWorldLeague';savePlace();renderPrayers()});
+$('#city').addEventListener('change',()=>{savePlace();renderPrayers()});
+$('#method').addEventListener('change',()=>{store.set('method',$('#method').value);renderPrayers()});
+$('#madhab').addEventListener('change',()=>{store.set('madhab',$('#madhab').value);renderPrayers()});
+function savePlace(){store.set('place',{c:$('#country').value,i:+$('#city').value})}
+
+function ymdIn(tz,t){const p={};for(const x of new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(t)))p[x.type]=+x.value;return p}
+function params(coords){
+  const p=A.CalculationMethod[$('#method').value]();
+  p.madhab=A.Madhab[$('#madhab').value];
+  if(A.HighLatitudeRule&&A.HighLatitudeRule.recommended)p.highLatitudeRule=A.HighLatitudeRule.recommended(coords);
+  return p;
+}
+function times(city,ymd){const co=new A.Coordinates(city[1],city[2]);return new A.PrayerTimes(co,new Date(ymd.year,ymd.month-1,ymd.day),params(co))}
+let tick=null;
+async function renderPrayers(){
+  if(!A){$('#pNow').innerHTML='<p>ما قدرنا نحمّل مكتبة الحساب.</p>';return}
+  await initCities();
+  const c=CITIES.find(x=>x[0]===$('#country').value),city=c[2][+$('#city').value||0],tz=city[3];
+  const tf=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false});
+  const now=Date.now(),td=ymdIn(tz,now),pt=times(city,td);
+  let next=PN.find(([k])=>k!=='sunrise'&&pt[k].getTime()>now),nextT;
+  if(next)nextT=pt[next[0]].getTime();
+  else{const tm=ymdIn(tz,now+DAY),p2=times(city,tm);next=PN[0];nextT=p2.fajr.getTime()}
+  let cur=null;for(const [k] of PN)if(k!=='sunrise'&&pt[k].getTime()<=now)cur=k;
+  $('#pList').innerHTML=PN.map(([k,n])=>`<div class="pr${k===cur?' now':''}"><span>${n}</span><b>${tf.format(pt[k])}</b></div>`).join('');
+  const hd=hijri(utc(td.year,td.month,td.day));
+  const draw=()=>{
+    const s=Math.max(0,Math.round((nextT-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
+    $('#pNow').innerHTML=`<p class="mute">${esc(city[0])} · ${esc(c.ar)} · الساعة هلق ${tf.format(new Date())} · ${hstr(hd)}</p>
+     <div class="row" style="align-items:center"><div><p style="margin:0">الصلاة الجاية</p><div class="big">${next[1]}</div></div>
+     <div><p style="margin:0" class="mute">باقي</p><div class="big" style="direction:ltr;text-align:right">${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}</div></div></div>`;
+    if(s===0)renderPrayers();
+  };
+  clearInterval(tick);draw();tick=setInterval(()=>{if(!$('#v-salat').hidden)draw()},1000);
+  const df=new Intl.DateTimeFormat('ar',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
+  let rows='';
+  for(let i=0;i<7;i++){const d=ymdIn(tz,now+i*DAY),p=times(city,d);rows+=`<tr><td>${df.format(new Date(utc(d.year,d.month,d.day)))}</td>${PN.map(([k])=>`<td>${tf.format(p[k])}</td>`).join('')}</tr>`}
+  $('#pWeek').innerHTML=`<thead><tr><th>اليوم</th>${PN.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ---------- Quran ---------- */
+const LANGS=[['en','English','ltr'],['fr','Français','ltr'],['es','Español','ltr'],['tr','Türkçe','ltr']];
+let Q=null;const T={};let qLoading=null;
+let sel=store.get('langs',['en','fr']),cur=store.get('surah',1),qs=store.get('qs',28);
+async function getJSON(url,onp){
+  const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+  const rd=r.body.getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onp&&onp(n)}
+  const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+  return JSON.parse(new TextDecoder().decode(all));
+}
+function loadQuran(){
+  if(qLoading)return qLoading;
+  qLoading=(async()=>{
+    try{
+      Q=await getJSON('data/ar.json',n=>{$('#qBytes').textContent=(n/1048576).toFixed(1)+' MB';$('#qProg').style.width=Math.min(100,n/13525)+'%'});
+      await Promise.all(sel.map(loadLang));
+      $('#qLoad').hidden=true;$('#qApp').hidden=false;
+      $('#surah').innerHTML=Q.meta.map(m=>`<option value="${m[0]}">${arNum(m[0])}. سورة ${esc(m[1])} · ${esc(m[2])} (${arNum(m[4])} آية)</option>`).join('');
+      $('#langs').innerHTML='<label><input type="checkbox" checked disabled> العربية</label>'+LANGS.map(([k,n])=>`<label><input type="checkbox" value="${k}"${sel.includes(k)?' checked':''}> ${n}</label>`).join('');
+      showSurah(cur,false);
+    }catch(e){$('#qLoad').innerHTML='<p>ما قدرنا نحمّل القرآن. جرّب مرة تانية.</p>';qLoading=null}
+  })();
+  return qLoading;
+}
+async function loadLang(k){if(!T[k])T[k]=await getJSON(`data/${k}.json`)}
+const BASM='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+function showSurah(n,scroll=true,ayah=0){
+  n=Math.min(114,Math.max(1,n));cur=n;store.set('surah',n);$('#surah').value=n;
+  const m=Q.meta[n-1],vs=Q.v[n-1];
+  let h=`<div class="shead"><h2>سورة ${esc(m[1])}</h2><p class="mute">${esc(m[2])} · ${m[3]==='m'?'مكية':'مدنية'} · ${arNum(m[4])} آية<br>${sel.map(k=>T[k]?esc(T[k].names[n-1]):'').filter(Boolean).join(' · ')}</p></div>`;
+  if(n!==1&&n!==9)h+=`<div class="basm">${BASM}</div>`;
+  h+=vs.map((t,i)=>`<div class="ayah" id="a${i+1}"><div class="ar" style="--qs:${qs}px">${esc(t)} <span class="num">${arNum(i+1)}</span></div>${sel.map(k=>T[k]?`<div class="tr" dir="ltr" lang="${k}"><small>${k.toUpperCase()}</small>${esc(T[k].v[n-1][i])}</div>`:'').join('')}</div>`).join('');
+  $('#sView').innerHTML=h;
+  $('#prevS').disabled=n===1;$('#nextS').disabled=n===114;
+  if(ayah)document.getElementById('a'+ayah)?.scrollIntoView();
+  else if(scroll)$('#sView').scrollIntoView();
+}
+$('#surah').addEventListener('change',e=>showSurah(+e.target.value));
+$('#prevS').addEventListener('click',()=>showSurah(cur-1));
+$('#nextS').addEventListener('click',()=>showSurah(cur+1));
+$('#langs').addEventListener('change',async e=>{
+  const k=e.target.value;if(!k)return;
+  sel=e.target.checked?[...sel,k]:sel.filter(x=>x!==k);
+  sel=LANGS.map(l=>l[0]).filter(x=>sel.includes(x));store.set('langs',sel);
+  if(e.target.checked){e.target.disabled=true;try{await loadLang(k)}catch(err){}e.target.disabled=false}
+  showSurah(cur,false);
+});
+const setQs=d=>{qs=Math.min(48,Math.max(18,qs+d));store.set('qs',qs);document.querySelectorAll('.ar').forEach(x=>x.style.setProperty('--qs',qs+'px'))};
+$('#fsMinus').addEventListener('click',()=>setQs(-2));$('#fsPlus').addEventListener('click',()=>setQs(2));
+const norm=s=>s.normalize('NFKD').replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[̀-ͯ]/g,'').toLowerCase();
+let NQ=null,qt=null;
+$('#q').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(search,250)});
+function search(){
+  const raw=$('#q').value.trim(),box=$('#qRes');
+  if(raw.length<2){box.hidden=true;return}
+  const q=norm(raw);if(!NQ)NQ=Q.v.map(s=>s.map(norm));
+  const out=[];
+  for(let s=0;s<114&&out.length<60;s++)for(let i=0;i<Q.v[s].length&&out.length<60;i++){
+    let txt=null;
+    if(NQ[s][i].includes(q))txt=Q.v[s][i];
+    else for(const k of sel){const t=T[k]&&T[k].v[s][i];if(t&&norm(t).includes(q)){txt=t;break}}
+    if(txt)out.push([s+1,i+1,txt]);
+  }
+  box.hidden=false;
+  box.innerHTML=out.length?`<p class="mute">${arNum(out.length)}${out.length===60?'+':''} نتيجة</p>`+out.map(([s,a,t])=>`<a href="#quran" data-s="${s}" data-a="${a}"><b>${esc(Q.meta[s-1][1])} ${arNum(a)}</b> — ${esc(t.length>160?t.slice(0,160)+'…':t)}</a>`).join(''):'<p class="mute">ما في نتائج.</p>';
+}
+$('#qRes').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('#qRes').hidden=true;showSurah(+a.dataset.s,false,+a.dataset.a)});
+
+route();
+}
+</script>
+</body>
+</html>
