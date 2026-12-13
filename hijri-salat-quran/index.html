@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نور · عمرك بالهجري، الصلاة والقرآن</title>
-<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, and the full Quran with English, French, Spanish and Turkish translations. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
+<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world, found by typing a city or country name, with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, and the full Quran with English, French, Spanish and Turkish translations. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
 <meta name="theme-color" content="#0a2622">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -141,6 +141,12 @@ tr.today td{background:light-dark(#f3e6c5,#183b34);font-weight:700}
 .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
 .skel{color:var(--mute)}
 @media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}.twinkle{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}}
+.srch{position:relative;margin-bottom:14px}
+.pres{position:absolute;inset-inline:0;top:100%;margin-top:6px;z-index:30;max-height:340px;overflow-y:auto;background:var(--card);border:1px solid var(--gold);border-radius:16px;box-shadow:0 18px 40px -16px #0006;padding:6px}
+.pres button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;border:0;border-radius:12px;background:none;text-align:start;padding:10px 12px;min-height:48px}
+.pres button:hover,.pres button.on{background:light-dark(#f6ead0,#183b34)}
+.pres button span{color:var(--mute);font-size:13px}
+.pres p{margin:8px 12px;color:var(--mute);font-size:14px}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
 </style>
 </head>
@@ -214,6 +220,9 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
 <!-- SALAT -->
 <section id="v-salat" hidden>
  <div class="card">
+  <div class="srch"><label for="pq">ابحث عن مدينة أو بلد</label>
+   <input id="pq" type="search" autocomplete="off" placeholder="مثلاً: بيروت · Montréal · السعودية · Paris" role="combobox" aria-expanded="false" aria-controls="pRes">
+   <div class="pres" id="pRes" role="listbox" hidden></div></div>
   <div class="row">
    <div><label for="country">البلد</label><select id="country"></select></div>
    <div><label for="city">المدينة</label><select id="city"></select></div>
@@ -443,6 +452,57 @@ $('#city').addEventListener('change',()=>{savePlace();renderPrayers()});
 $('#method').addEventListener('change',()=>{store.set('method',$('#method').value);renderPrayers()});
 $('#madhab').addEventListener('change',()=>{store.set('madhab',$('#madhab').value);renderPrayers()});
 function savePlace(){store.set('place',{c:$('#country').value,i:+$('#city').value})}
+/* place search */
+const AL={'بيروت':['LB','Beirut'],'طرابلس':['LB','Trablous'],'صيدا':['LB','Saida'],'صور':['LB','Sour (Tyre)'],'بعلبك':['LB','Baalbek'],'زحلة':['LB','Zahlé'],'النبطية':['LB','Nabatieh'],'جونيه':['LB','Jounieh'],'جبيل':['LB','Jbeil (Byblos)'],'حلبا':['LB','Halba (Akkar)'],'عكار':['LB','Halba (Akkar)'],
+'مكة':['SA','Makkah'],'مكه':['SA','Makkah'],'mecca':['SA','Makkah'],'المدينة':['SA','Medina'],'المدينة المنورة':['SA','Medina'],'الرياض':['SA','Riyadh'],'جدة':['SA','Jeddah'],'الدمام':['SA','Ad Damman'],'الطائف':['SA','At Taif'],
+'دبي':['AE','Dubai'],'أبوظبي':['AE','Abu Dhabi'],'ابو ظبي':['AE','Abu Dhabi'],'الدوحة':['QA','Doha'],'الكويت':['KW','Kuwait'],'المنامة':['BH','Manama'],'مسقط':['OM','Muscat'],'صنعاء':['YE','Sanaa'],'عدن':['YE','Aden'],
+'القاهرة':['EG','Cairo'],'الإسكندرية':['EG','Alexandria'],'الاسكندرية':['EG','Alexandria'],'دمشق':['SY','Damascus'],'الشام':['SY','Damascus'],'حلب':['SY','Aleppo'],'حمص':['SY','Hims'],'حماة':['SY','Hamah'],'اللاذقية':['SY','Al Ladhiqiyah'],
+'عمان':['JO','Amman'],'عمّان':['JO','Amman'],'بغداد':['IQ','Baghdad'],'البصرة':['IQ','Basra'],'الموصل':['IQ','Mosul'],'أربيل':['IQ','Irbil'],'اربيل':['IQ','Irbil'],'erbil':['IQ','Irbil'],'النجف':['IQ','An Najaf'],'كربلاء':['IQ','Karbala'],
+'القدس':['PS','Al-Quds (Jerusalem)'],'غزة':['PS','Gaza'],'اسطنبول':['TR','Istanbul'],'إسطنبول':['TR','Istanbul'],'أنقرة':['TR','Ankara'],'طهران':['IR','Tehran'],'كراتشي':['PK','Karachi'],'لاهور':['PK','Lahore'],
+'الدار البيضاء':['MA','Casablanca'],'الرباط':['MA','Rabat'],'الجزائر':['DZ','Algiers'],'تونس':['TN','Tunis'],'طرابلس ليبيا':['LY','Tripoli'],'الخرطوم':['SD','Khartoum'],
+'مونتريال':['CA','Montréal'],'montreal':['CA','Montréal'],'تورنتو':['CA','Toronto'],'تورونتو':['CA','Toronto'],'أوتاوا':['CA','Ottawa'],'اوتاوا':['CA','Ottawa'],'كيبك':['CA','Québec'],'quebec':['CA','Québec'],'فانكوفر':['CA','Vancouver'],'كالغاري':['CA','Calgary'],'ادمنتون':['CA','Edmonton'],'وندسور':['CA','Windsor'],
+'باريس':['FR','Paris'],'مرسيليا':['FR','Marseille'],'ليون':['FR','Lyon'],'لندن':['GB','London'],'برلين':['DE','Berlin'],'نيويورك':['US','New York'],'ديترويت':['US','Detroit'],'ديربورن':['US','Detroit'],'dearborn':['US','Detroit'],'سيدني':['AU','Sydney'],'ملبورن':['AU','Melbourne']};
+const pn=s=>String(s).normalize('NFKD').replace(/[̀-ًͯ-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase().trim();
+const ALN=Object.entries(AL).map(([k,v])=>[pn(k),v]);
+let pHits=[],pOn=-1;
+function placeSearch(){
+  const raw=$('#pq').value,q=pn(raw),box=$('#pRes');
+  if(!CITIES||q.length<2){box.hidden=true;$('#pq').setAttribute('aria-expanded','false');return}
+  const seen=new Set(),hits=[];
+  const add=(iso,i,score,why)=>{const k=iso+':'+i;if(seen.has(k))return;seen.add(k);hits.push({iso,i,score,why})};
+  for(const [k,[iso,name]] of ALN)if(k.startsWith(q)||(q.length>2&&k.includes(q))){const c=CITIES.find(x=>x[0]===iso);if(!c)continue;const i=c[2].findIndex(x=>x[0]===name);if(i>=0)add(iso,i,k===q?0:1)}
+  for(const c of CITIES){
+    const cn=[pn(c[1]),pn(c.ar)],cm=cn.some(n=>n.startsWith(q))?2:cn.some(n=>n.includes(q))?4:-1;
+    c[2].forEach((x,i)=>{const n=pn(x[0]);if(n===q)add(c[0],i,0);else if(n.startsWith(q))add(c[0],i,2);else if(q.length>2&&n.includes(q))add(c[0],i,5)});
+    if(cm>=0)c[2].slice(0,6).forEach((x,i)=>add(c[0],i,cm+i*.01,'country'));
+  }
+  hits.sort((a,b)=>a.score-b.score);pHits=hits.slice(0,25);pOn=pHits.length?0:-1;
+  box.hidden=false;$('#pq').setAttribute('aria-expanded','true');
+  drawHits();
+}
+function drawHits(){
+  const box=$('#pRes');
+  box.innerHTML=pHits.length?pHits.map((h,j)=>{const c=CITIES.find(x=>x[0]===h.iso),x=c[2][h.i];return `<button type="button" role="option" data-j="${j}"${j===pOn?' class="on" aria-selected="true"':''}><b>${esc(x[0])}</b><span>${esc(c.ar)}</span></button>`}).join(''):'<p>ما لقينا هالمكان. جرّب اسم المدينة بالإنكليزي، أو اختار أقرب مدينة إلها من القائمة.</p>';
+}
+function pickHit(j){
+  const h=pHits[j];if(!h)return;
+  const changed=$('#country').value!==h.iso;
+  $('#country').value=h.iso;fillCities(h.i);
+  if(changed){store.set('method',null);$('#method').value=BYC[h.iso]||'MuslimWorldLeague'}
+  savePlace();$('#pq').value='';$('#pRes').hidden=true;$('#pq').setAttribute('aria-expanded','false');renderPrayers();
+  $('#pNow').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+$('#pq').addEventListener('input',async()=>{await initCities();placeSearch()});
+$('#pq').addEventListener('keydown',e=>{
+  if($('#pRes').hidden||!pHits.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pOn=(pOn+(e.key==='ArrowDown'?1:-1)+pHits.length)%pHits.length;drawHits();$('#pRes .on')?.scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();pickHit(Math.max(0,pOn))}
+  else if(e.key==='Escape'){$('#pRes').hidden=true}
+});
+$('#pRes').addEventListener('mousedown',e=>e.preventDefault());
+$('#pRes').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickHit(+b.dataset.j)});
+$('#pq').addEventListener('blur',()=>setTimeout(()=>{$('#pRes').hidden=true},150));
+
 
 function ymdIn(tz,t){const p={};for(const x of new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(t)))p[x.type]=+x.value;return p}
 function params(coords){
