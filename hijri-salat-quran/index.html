@@ -152,6 +152,8 @@ tr.today td{background:light-dark(#f3e6c5,#183b34);font-weight:700}
 .pres button:hover,.pres button.on{background:light-dark(#f6ead0,#183b34)}
 .pres button span{color:var(--mute);font-size:13px}
 .pres p{margin:8px 12px;color:var(--mute);font-size:14px}
+.btnl{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:14px;background:var(--night);color:#f3d58e;border:1px solid #d2a44777;text-decoration:none;font-weight:500}
+.qcard.pulse #qLive{animation:pl 1.2s ease-in-out 4}@keyframes pl{50%{box-shadow:0 0 0 10px #d2a44755}}
 /* tasbih */
 .tcard{text-align:center}
 .dchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
@@ -270,7 +272,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
    <div class="qwrap" id="qwrap"><svg class="compass" id="compass" viewBox="0 0 220 220"></svg></div>
    <p class="mid" style="text-align:center" id="qibla"></p>
    <p class="qhint" id="qhint">الزاوية من الشمال، باتجاه عقارب الساعة.</p>
-   <div style="text-align:center"><button class="pri" id="qLive">شغّل البوصلة الحيّة</button></div>
+   <div style="text-align:center"><button class="pri" id="qLive">شغّل البوصلة الحيّة</button><a class="btnl" id="qOpen" target="_blank" rel="noopener" hidden>شغّل البوصلة الحيّة ↗</a></div>
    <p class="mute" style="text-align:center" id="qNote">حطّ التلفون مسطّح بإيدك، وبعّده عن المغناطيس والحديد.</p></div>
   <div class="card"><h3>الليل والسنن</h3><div class="g3" id="night"></div><p class="mute">الثلث الأخير من الليل هو أفضل وقت لقيام الليل والدعاء. الضحى بيبلّش بعد الشروق بربع ساعة تقريباً.</p></div>
  </div>
@@ -342,6 +344,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('hsq:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hsq:'+k,JSON.stringify(v))}catch(e){}}};
 const arNum=n=>new Intl.NumberFormat('ar-EG').format(n);
+const PAGES='https://barrajsolutions.github.io/FaceOFF-video-/hijri-salat-quran/';
+const inFrame=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+try{const u=new URLSearchParams(location.search),c=u.get('c');if(c&&/^[A-Z]{2}$/.test(c)){store.set('place',{c,i:Math.max(0,parseInt(u.get('i'))||0)});const m=u.get('m');store.set('method',/^[A-Za-z]+$/.test(m||'')?m:null);const md=u.get('h');if(md==='Hanafi'||md==='Shafi')store.set('madhab',md)}}catch(e){}
 const arY=n=>new Intl.NumberFormat('ar-EG',{useGrouping:false}).format(n);
 const DAY=864e5;
 const utc=(y,m,d)=>Date.UTC(y,m-1,d,12);
@@ -372,11 +377,11 @@ header();
 /* ---------- routing ---------- */
 const views=['home','age','salat','quran','tasbih'];
 function route(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  const hh=location.hash.slice(1),v=hh==='qibla'?'salat':views.includes(hh)?hh:'home';
   views.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
   if(v==='quran')loadQuran();
-  if(v==='salat')renderPrayers();else if(v!=='home')renderPrayers(true);
+  if(v==='salat')renderPrayers().then(()=>{if(hh==='qibla')goQibla()});else if(v!=='home')renderPrayers(true);
   if(v==='home')renderHome();
   if(v==='tasbih')renderTasbih();
 }
@@ -608,6 +613,8 @@ async function renderPrayers(chipOnly){
   QB=A.Qibla(new A.Coordinates(city[1],city[2]));
   $('#qibla').textContent=`${arNum(Math.round(QB))}°`;
   drawCompass();
+  if(inFrame){$('#qLive').hidden=true;const o=$('#qOpen');o.hidden=false;o.href=PAGES+'?'+new URLSearchParams({c:$('#country').value,i:$('#city').value,m:$('#method').value,h:$('#madhab').value})+'#qibla';
+    $('#qNote').textContent='بتنفتح البوصلة بالمتصفح (Safari أو Chrome)، لأن صفحة Claude ما بتسمح بحساسات التلفون. مدينتك بتنتقل معها.'}
   // night
   const st=new A.SunnahTimes(pt);
   const duha=new Date(pt.sunrise.getTime()+15*60e3);
@@ -674,6 +681,13 @@ function stopLive(){
   shown=0;applyDial();$('#qhint').textContent='الزاوية من الشمال، باتجاه عقارب الساعة.';
 }
 $('#qLive').addEventListener('click',startLive);
+function goQibla(){
+  const c=$('.qcard');c.scrollIntoView({block:'center'});
+  if(inFrame)return;
+  const needsTap=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'&&/iP(hone|ad|od)/.test(navigator.userAgent);
+  if(needsTap){c.classList.add('pulse');$('#qNote').textContent='اكبس عالزر وبعدين "Allow" لتشتغل البوصلة.'}
+  else if(!live)startLive();
+}
 
 
 /* ---------- Tasbih ---------- */
