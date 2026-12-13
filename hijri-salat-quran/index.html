@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نور · عمرك بالهجري، الصلاة والقرآن</title>
-<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world, found by typing a city or country name, with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, and the full Quran with English, French, Spanish and Turkish translations. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
+<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world, found by typing a city or country name, with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, the full Quran with English, French, Spanish and Turkish translations, and an electronic tasbih counter (masbaha) with daily and weekly dhikr statistics. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
 <meta name="theme-color" content="#0a2622">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -152,6 +152,33 @@ tr.today td{background:light-dark(#f3e6c5,#183b34);font-weight:700}
 .pres button:hover,.pres button.on{background:light-dark(#f6ead0,#183b34)}
 .pres button span{color:var(--mute);font-size:13px}
 .pres p{margin:8px 12px;color:var(--mute);font-size:14px}
+/* tasbih */
+.tcard{text-align:center}
+.dchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.dchips button{flex:none;scroll-snap-align:start;border-radius:999px;font:700 17px/1.3 "Amiri",serif;padding:8px 16px;background:#ffffff12;border-color:#d2a44755;color:#f4ead2}
+.dchips button[aria-selected=true]{background:#f3d58e;color:#0a2622;border-color:#f3d58e}
+#tCustom button{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.bead{position:relative;display:block;width:min(300px,78vw);aspect-ratio:1;margin:14px auto 6px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 50% 38%,#1f5a4d,#0a2622 70%);box-shadow:inset 0 -10px 30px #0008,0 14px 40px -10px #000a,0 0 0 1px #d2a44755;color:#f4ead2;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bead svg{position:absolute;inset:0;width:100%;height:100%}
+#bRing{transition:stroke-dasharray .15s}
+.bead .bin{position:absolute;inset:16%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.bz{font:700 clamp(20px,5vw,26px)/1.3 "Amiri",serif;color:#f3d58e}
+.bn{font:700 clamp(64px,18vw,92px)/1 "Amiri",serif;font-variant-numeric:tabular-nums}
+.bt{font-size:13px;color:#b8cbc1}
+.bead:active{transform:scale(.97)}
+.bead.pop{animation:pop .5s}
+@keyframes pop{40%{box-shadow:inset 0 -10px 30px #0008,0 0 0 10px #f3d58e66,0 0 50px #f3d58e88}}
+.tmsg{min-height:1.7em;margin:4px 0 10px;color:#e6c27a;font-weight:700}
+.trow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center}
+.trow button{background:#ffffff12;border-color:#d2a44755;color:#f4ead2}
+.tsel{display:flex;align-items:center;gap:8px;margin:0;color:#c4d6cc}.tsel select{width:auto;min-height:44px;background:#ffffff12;color:#f4ead2;border-color:#d2a44755}.tsel option{color:#111}
+.tchk{display:flex;align-items:center;gap:8px;margin:0;color:#c4d6cc;min-height:44px}.tchk input{width:22px;min-height:22px;accent-color:#d2a447}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:190px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.week i{display:block;width:70%;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,#f0d48c,var(--gold))}
+.week .td i{background:linear-gradient(180deg,#5fa898,var(--sea))}
+.week b{color:var(--ink);font-size:13px}
+.bars .b span{float:inline-end;color:var(--goldk);font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
 </style>
 </head>
@@ -185,6 +212,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
  <a href="#age"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>عمرك</a>
  <a href="#salat"><svg viewBox="0 0 24 24"><path d="M4 21V12q0-5 8-8 8 3 8 8v9zM12 4V1M2 21h20M10 21v-4a2 2 0 0 1 4 0v4"/></svg>الصلاة</a>
  <a href="#quran"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.4 12 6zM12 6v14.5"/></svg>القرآن</a>
+ <a href="#tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.6"/><circle cx="17.7" cy="6.3" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="17.7" cy="17.7" r="1.6"/><circle cx="6.3" cy="6.3" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="6.3" cy="17.7" r="1.6"/><path d="M12 19v3M10.5 22h3"/></svg>المسبحة</a>
 </nav></div>
 
 <main class="wrap">
@@ -278,6 +306,32 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
   </div>
  </div>
 </section>
+
+<!-- TASBIH -->
+<section id="v-tasbih" hidden>
+ <div class="card night tcard">
+  <div class="dchips" id="dchips" role="tablist" aria-label="الذكر"></div>
+  <button class="bead" id="bead" aria-label="سبّح، كبسة وحدة"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="108" fill="none" stroke="#ffffff1c" stroke-width="10"/><circle id="bRing" cx="120" cy="120" r="108" fill="none" stroke="#f3d58e" stroke-width="10" stroke-linecap="round" transform="rotate(-90 120 120)" stroke-dasharray="0 679"/></svg>
+   <span class="bin"><span class="bz" id="bZekr"></span><span class="bn" id="bNum">٠</span><span class="bt" id="bTgt"></span></span></button>
+  <p class="tmsg" id="tMsg">اكبس عالدايرة لتسبّح</p>
+  <div class="trow">
+   <button id="tUndo" aria-label="رجّع واحد">↶ رجّع ١</button>
+   <button id="tReset">صفّر الدورة</button>
+   <label class="tsel">العدد<select id="tTgt"><option value="33">٣٣</option><option value="34">٣٤</option><option value="99">٩٩</option><option value="100">١٠٠</option><option value="1000">١٠٠٠</option><option value="0">بلا حد</option></select></label>
+   <label class="tchk"><input type="checkbox" id="tAuto"> انتقل للذكر اللي بعده لما يخلص</label>
+  </div>
+ </div>
+ <div class="grid mt">
+  <div class="card"><h3>اليوم</h3><div class="g3" id="tToday"></div><div class="bars" id="tTodayBars"></div></div>
+  <div class="card"><h3>آخر ٧ أيام</h3><div class="week" id="tWeek"></div></div>
+ </div>
+ <div class="card mt"><h3>الإحصاءات الكلّية</h3><div class="g3" id="tTotals"></div>
+  <div class="scroll mt"><table id="tTable"></table></div>
+  <p class="mute" id="tSync">الأرقام محفوظة على هالجهاز.</p></div>
+ <div class="card mt"><h3>زيد ذكر</h3>
+  <div class="row"><div><label for="tNew">نص الذكر</label><input id="tNew" maxlength="60" placeholder="مثلاً: سبحان الله العظيم"></div><div style="flex:0 0 auto"><button class="pri" id="tAdd">زيد</button></div></div>
+  <div class="dchips mt" id="tCustom"></div></div>
+</section>
 </main>
 <footer class="wrap">نور · الحساب كلّه على جهازك، وما في أي بيانات بتطلع منه.</footer>
 
@@ -316,14 +370,15 @@ setInterval(()=>{const n=new Date();$('#clock').textContent=n.toLocaleTimeString
 header();
 
 /* ---------- routing ---------- */
-const views=['home','age','salat','quran'];
+const views=['home','age','salat','quran','tasbih'];
 function route(){
   const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
   views.forEach(x=>$('#v-'+x).hidden=x!==v);
   document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
   if(v==='quran')loadQuran();
-  if(v==='salat')renderPrayers();
+  if(v==='salat')renderPrayers();else if(v!=='home')renderPrayers(true);
   if(v==='home')renderHome();
+  if(v==='tasbih')renderTasbih();
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
@@ -619,6 +674,102 @@ function stopLive(){
   shown=0;applyDial();$('#qhint').textContent='الزاوية من الشمال، باتجاه عقارب الساعة.';
 }
 $('#qLive').addEventListener('click',startLive);
+
+
+/* ---------- Tasbih ---------- */
+const DZ=[['bism','بسم الله',33],['subhan','سبحان الله',33],['hamd','الحمد لله',33],['akbar','الله أكبر',34],['tahlil','لا إله إلا الله',100],['istighfar','أستغفر الله',100],['salawat','اللهم صلِّ على سيدنا محمد',100],['hawqala','لا حول ولا قوة إلا بالله',33],['bihamdih','سبحان الله وبحمده',100]];
+const dkey=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let TS=store.get('tasbih',null)||{days:{},custom:[],cur:'subhan',round:{},tgt:{},auto:false};
+const allZ=()=>DZ.concat(TS.custom.map(c=>[c.id,c.t,33]));
+const zName=id=>(allZ().find(z=>z[0]===id)||[0,'ذكر'])[1];
+const tgtOf=id=>TS.tgt[id]!=null?TS.tgt[id]:(allZ().find(z=>z[0]===id)||[0,0,33])[2];
+let dirty=new Set(),syncT=null,DB=null,UID=null;
+function saveTS(){store.set('tasbih',TS);if(DB&&UID){clearTimeout(syncT);syncT=setTimeout(pushDB,1500)}}
+async function pushDB(){
+  const ds=[...dirty];dirty.clear();
+  try{for(const k of ds)await DB.doc(`data/users/${UID}/t-${k}`).set({c:TS.days[k]||{}});}catch(e){ds.forEach(k=>dirty.add(k))}
+}
+async function pushPrefs(){if(!DB||!UID)return;try{await DB.doc(`data/users/${UID}/tasbih-prefs`).set({custom:TS.custom})}catch(e){}}
+(async()=>{
+  try{
+    if(!window.claude||!claude.use)return;
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const snap=await db.collection(`data/users/${id}`).get();
+    let changed=false;
+    for(const d of snap.docs){
+      const did=d.id||(d.ref&&d.ref.id)||'',v=d.data()||{};
+      if(did.startsWith('t-')){const k=did.slice(2),loc=TS.days[k]||(TS.days[k]={});for(const [z,n] of Object.entries(v.c||{})){if(typeof n==='number'&&n>(loc[z]||0)){loc[z]=n;changed=true}}for(const z of Object.keys(loc))if((loc[z]||0)>((v.c||{})[z]||0))dirty.add(k)}
+      else if(did==='tasbih-prefs'&&Array.isArray(v.custom)){for(const c of v.custom)if(c&&c.id&&typeof c.t==='string'&&!TS.custom.some(x=>x.id===c.id)){TS.custom.push({id:String(c.id),t:c.t.slice(0,60)});changed=true}}
+    }
+    for(const k of Object.keys(TS.days))if(!snap.docs.some(d=>(d.id||'')==='t-'+k))dirty.add(k);
+    DB=db;UID=id;store.set('tasbih',TS);
+    if(dirty.size)pushDB();
+    if(TS.custom.length)pushPrefs();
+    $('#tSync').textContent='الأرقام محفوظة بحسابك على Claude، وبتلاقيها على أي جهاز بتفتح منه التطبيق.';
+    if(changed&&!$('#v-tasbih').hidden)renderTasbih();
+  }catch(e){}
+})();
+function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function tap(){
+  const z=TS.cur,k=dkey(Date.now()),day=TS.days[k]||(TS.days[k]={});
+  day[z]=(day[z]||0)+1;TS.round[z]=(TS.round[z]||0)+1;dirty.add(k);
+  const t=tgtOf(z),r=TS.round[z];
+  if(t&&r>=t){
+    vib([80,60,80]);const b=$('#bead');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+    $('#tMsg').textContent=`ما شاء الله! خلّصت ${arNum(t)} «${zName(z)}»`;
+    TS.round[z]=0;
+    if(TS.auto){const L=allZ(),i=L.findIndex(x=>x[0]===z);TS.cur=L[(i+1)%L.length][0];setTimeout(()=>{$('#tMsg').textContent=`هلّق: ${zName(TS.cur)}`},900)}
+  }else{vib(12);$('#tMsg').textContent=' '}
+  saveTS();drawBead();drawStats();
+}
+function drawBead(){
+  const z=TS.cur,t=tgtOf(z),r=TS.round[z]||0,C=2*Math.PI*108;
+  $('#bZekr').textContent=zName(z);
+  $('#bNum').textContent=arNum(r);
+  const today=(TS.days[dkey(Date.now())]||{})[z]||0;
+  $('#bTgt').textContent=(t?`من ${arNum(t)} · `:'')+`اليوم ${arNum(today)}`;
+  $('#bRing').setAttribute('stroke-dasharray',`${t?(C*Math.min(1,r/t)).toFixed(1):0} ${C.toFixed(1)}`);
+  $('#tTgt').value=String(t);$('#tAuto').checked=!!TS.auto;
+  document.querySelectorAll('#dchips button').forEach(b=>b.setAttribute('aria-selected',b.dataset.z===z));
+}
+function drawChips(){
+  $('#dchips').innerHTML=allZ().map(z=>`<button role="tab" data-z="${esc(z[0])}" aria-selected="${z[0]===TS.cur}">${esc(z[1])}</button>`).join('');
+  $('#tCustom').innerHTML=TS.custom.length?TS.custom.map(c=>`<button data-del="${esc(c.id)}" aria-label="احذف ${esc(c.t)}">${esc(c.t)} ✕</button>`).join(''):'<p class="mute" style="margin:0">ما زدت أذكار بعد.</p>';
+}
+function sumDay(k){return Object.values(TS.days[k]||{}).reduce((a,b)=>a+b,0)}
+function drawStats(){
+  const now=Date.now(),k=dkey(now),day=TS.days[k]||{},L=allZ();
+  const tot=sumDay(k);
+  // today per dhikr
+  const rows=L.map(z=>[z,day[z[0]]||0]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...rows.map(r=>r[1]));
+  const keys=Object.keys(TS.days).sort();
+  let all=0,week=0,month=0,best=0,bestK='';const per={};
+  const ym=k.slice(0,7);const wk=new Set([...Array(7)].map((_,i)=>dkey(now-i*DAY)));
+  for(const d of keys){const s=sumDay(d);all+=s;if(wk.has(d))week+=s;if(d.startsWith(ym))month+=s;if(s>best){best=s;bestK=d}for(const [z,n] of Object.entries(TS.days[d]))per[z]=(per[z]||0)+n}
+  let streak=0;for(let i=sumDay(k)>0?0:1;;i++){if(sumDay(dkey(now-i*DAY))>0)streak++;else break;if(i>4000)break}
+  $('#tToday').innerHTML=`<div class="stat"><span class="mute">تسبيحات اليوم</span><b>${arNum(tot)}</b></div><div class="stat"><span class="mute">أيام ورا بعض</span><b>${arNum(streak)}</b></div>`;
+  $('#tTodayBars').innerHTML=rows.length?rows.map(([z,n])=>`<div class="b">${esc(z[1])}<span>${arNum(n)}</span><i style="width:${(n/mx*100).toFixed(1)}%"></i></div>`).join(''):'<p class="mute">بعدك ما سبّحت اليوم. اكبس عالدايرة لتبلّش.</p>';
+  const days=[...Array(7)].map((_,i)=>now-(6-i)*DAY),vals=days.map(t=>sumDay(dkey(t))),wm=Math.max(1,...vals);
+  const wf=new Intl.DateTimeFormat('ar',{weekday:'short'});
+  $('#tWeek').innerHTML=days.map((t,i)=>`<div class="${i===6?'td':''}"><b>${vals[i]?arNum(vals[i]):''}</b><i style="height:${(vals[i]/wm*80).toFixed(1)}%"></i>${wf.format(new Date(t))}</div>`).join('');
+  const bf=bestK?new Intl.DateTimeFormat('ar',{day:'numeric',month:'short'}).format(new Date(bestK+'T12:00')):'';
+  $('#tTotals').innerHTML=[['هالأسبوع',week],['هالشهر',month],['من الأول',all],['أحسن يوم',best,bf]].map(([n,v,x])=>`<div class="stat"><span class="mute">${n}</span><b>${arNum(v)}</b>${x?`<span class="mute">${x}</span>`:''}</div>`).join('');
+  const pr=L.map(z=>[z,day[z[0]]||0,per[z[0]]||0]).filter(r=>r[2]>0).sort((a,b)=>b[2]-a[2]);
+  $('#tTable').innerHTML=pr.length?`<thead><tr><th>الذكر</th><th>اليوم</th><th>من الأول</th></tr></thead><tbody>${pr.map(([z,a,b])=>`<tr><td>${esc(z[1])}</td><td>${arNum(a)}</td><td>${arNum(b)}</td></tr>`).join('')}</tbody>`:'';
+}
+function renderTasbih(){drawChips();drawBead();drawStats()}
+$('#bead').addEventListener('click',tap);
+$('#dchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TS.cur=b.dataset.z;$('#tMsg').textContent=' ';saveTS();drawBead()});
+$('#tUndo').addEventListener('click',()=>{const z=TS.cur,k=dkey(Date.now()),d=TS.days[k];if(!d||!d[z]||!(TS.round[z]>0))return;d[z]--;TS.round[z]--;dirty.add(k);saveTS();drawBead();drawStats()});
+$('#tReset').addEventListener('click',()=>{TS.round[TS.cur]=0;$('#tMsg').textContent='صفّرنا الدورة، والإحصاءات ما تغيّرت.';saveTS();drawBead()});
+$('#tTgt').addEventListener('change',e=>{TS.tgt[TS.cur]=+e.target.value;saveTS();drawBead()});
+$('#tAuto').addEventListener('change',e=>{TS.auto=e.target.checked;saveTS()});
+$('#tAdd').addEventListener('click',()=>{const t=$('#tNew').value.trim();if(!t)return;const id='c'+Date.now().toString(36);TS.custom.push({id,t:t.slice(0,60)});TS.cur=id;$('#tNew').value='';saveTS();pushPrefs();renderTasbih()});
+$('#tNew').addEventListener('keydown',e=>{if(e.key==='Enter')$('#tAdd').click()});
+$('#tCustom').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;TS.custom=TS.custom.filter(c=>c.id!==id);if(TS.cur===id)TS.cur='subhan';saveTS();pushPrefs();renderTasbih()});
+document.addEventListener('keydown',e=>{if($('#v-tasbih').hidden)return;if((e.key===' '||e.key==='Enter')&&!['INPUT','SELECT','BUTTON','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();tap()}});
 
 /* ---------- Quran ---------- */
 const LANGS=[['en','English'],['fr','Français'],['es','Español'],['tr','Türkçe']];
