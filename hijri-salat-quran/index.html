@@ -2,131 +2,265 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عمرك بالهجري، مواقيت الصلاة والقرآن</title>
-<meta name="claude:search" content="An Arabic app with three tabs: a Hijri age calculator that turns a birth date into an age in Islamic (Umm al-Qura) years, months and days; prayer times for any city in any country with a countdown to the next prayer; and a full Quran reader with Arabic text and English, French, Spanish and Turkish translations. Dark green and gold, right-to-left layout.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نور · عمرك بالهجري، الصلاة والقرآن</title>
+<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, and the full Quran with English, French, Spanish and Turkish translations. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
+<meta name="theme-color" content="#0a2622">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نور">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Noto+Kufi+Arabic:wght@400;500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#0b1714);--card:light-dark(#fff,#12231f);--ink:light-dark(#14201d,#ece6d6);--mute:light-dark(#5d6a66,#9aa8a3);--deep:#0f3b33;--gold:#c79a3b;--gold2:light-dark(#8a6418,#e2bf72);--line:light-dark(#e6dfcf,#24372f)}
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f0e2,#071a17);--card:light-dark(#fffdf8,#0e2622);--card2:light-dark(#fbf5e8,#12302b);
+--ink:light-dark(#1a2421,#efe7d4);--mute:light-dark(#66706b,#9fb0aa);--line:light-dark(#e7dcc4,#1f3d37);
+--night:#0a2622;--night2:#123a33;--gold:#d2a447;--goldk:light-dark(#94691a,#e6c27a);--sea:#2f7d6d;
+--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23c3962f' stroke-width='1' stroke-opacity='.22'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='9'/%3E%3Cpath d='M0 0l18 18M72 0L54 18M0 72l18-18M72 72L54 54M36 0v10.5M36 72V61.5M0 36h10.5M72 36H61.5'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--deep);color:#f6efdc;padding:22px 16px 0;background-image:radial-gradient(circle at 12% 0,#1d5a4d 0,transparent 55%)}
-.wrap{max-width:1100px;margin:0 auto}
-h1{font:700 clamp(26px,5vw,40px)/1.15 "Amiri",serif;margin:0}
-header p{margin:6px 0 16px;color:#cfdccf;font-size:14px}
-nav{display:flex;gap:6px;overflow-x:auto}
-nav a{flex:1 0 auto;text-align:center;color:#e9e2cc;text-decoration:none;padding:12px 10px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px}
-nav a[aria-current]{background:var(--bg);color:var(--ink)}
-main{padding:22px 16px 60px}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg) var(--pat);color:var(--ink);font:16px/1.7 "Noto Kufi Arabic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+h2,h3{font-family:"Amiri",serif;line-height:1.2}
+h3{font-size:24px;margin:0 0 10px}
+a{color:var(--goldk)}
+/* header */
+header{position:relative;color:#f5ecd6;background:linear-gradient(180deg,#05130f 0%,#0a2622 55%,#134238 100%);padding-top:env(safe-area-inset-top);overflow:hidden}
+header .sky{position:absolute;inset:0;pointer-events:none}
+.htop{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font:700 30px/1 "Amiri",serif;color:#f3dfa7}
+.brand svg{width:38px;height:38px}
+.clock{font:500 14px/1.4 "Noto Kufi Arabic";text-align:left;color:#cfe0d6;direction:ltr}
+.hhero{position:relative;padding:22px 0 120px}
+.hhero .hd{font:700 clamp(34px,7vw,58px)/1.05 "Amiri",serif;margin:0;color:#fff4d6;text-shadow:0 2px 24px #000a}
+.hhero .gd{margin:8px 0 0;color:#bcd2c7;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:8px 16px;border-radius:999px;background:#ffffff14;border:1px solid #d2a44766;backdrop-filter:blur(6px);font-size:15px}
+.chip b{color:#f3d58e;font-size:17px;direction:ltr}
+.skyline{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:120px;display:block}
+/* nav */
+nav{display:flex;gap:4px;justify-content:center}
+nav a{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 0;max-width:150px;padding:10px 6px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:500;border-radius:14px}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current]{color:var(--goldk);background:light-dark(#f3e6c5,#183b34)}
+.tabbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+@media(max-width:760px){.tabbar{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}main{padding-bottom:110px!important}}
+main{padding:24px 0 70px}
 section[hidden]{display:none}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 1px 0 #0000000a,0 10px 30px -18px #3b2a0640}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.mt{margin-top:16px}
+.night{background:linear-gradient(150deg,#0a2622,#134238);color:#f4ead2;border:1px solid #d2a44755;position:relative;overflow:hidden}
+.night::after{content:"";position:absolute;inset:0;background:var(--pat);opacity:.6;pointer-events:none;mask:linear-gradient(90deg,#000,transparent 70%)}
+.night>*{position:relative;z-index:1}
+.night .mute{color:#b8cbc1}
+.mute{color:var(--mute);font-size:14px}
+.kicker{font-size:14px;color:var(--goldk);font-weight:700;margin:0 0 6px}
+.night .kicker{color:#e6c27a}
+.big{font:700 clamp(44px,10vw,84px)/1 "Amiri",serif;color:#f3d58e}
+.mid{font:700 30px/1.25 "Amiri",serif;color:var(--goldk);margin:0}
 label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 input,select,button{font:inherit;font-size:16px;color:inherit}
-input,select{width:100%;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-button.pri{background:var(--deep);color:#fff;border-color:var(--deep)}
+input,select{width:100%;min-height:48px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card2)}
+button{min-height:44px;padding:8px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+button.pri{background:var(--night);color:#f3d58e;border-color:#d2a44777}
+button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 160px}
-.big{font:700 clamp(40px,9vw,76px)/1 "Amiri",serif;color:var(--gold2)}
-.hero{background:var(--deep);color:#f6efdc;border:0}
-.hero .mute{color:#c3d1c8}.hero .big{color:#e8c77d}
-.mute{color:var(--mute);font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:14px}
-.stat b{display:block;font-size:22px;color:var(--gold2)}
-.hero .stat b{color:#e8c77d}
-.bars div{margin:8px 0}.bars i{display:block;height:12px;border-radius:6px;background:var(--gold)}
-.bars i.g{background:#4d8a7a}
-.prayers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
-.pr{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--card)}
-.pr b{display:block;font-size:24px;direction:ltr}
-.pr.now{background:var(--deep);color:#fff;border-color:var(--gold)}
-.pr.now b{color:#e8c77d}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
-td{direction:ltr}td:first-child{direction:rtl}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 170px}
+.stat{padding:12px 14px;border-radius:16px;background:#ffffff10;border:1px solid #d2a44733}
+.stat b{display:block;font:700 26px/1.2 "Amiri",serif;color:#f3d58e}
+.card:not(.night) .stat{background:var(--card2);border-color:var(--line)}.card:not(.night) .stat b{color:var(--goldk)}
+/* ayah of day */
+.aod .ar{font:400 clamp(26px,4.4vw,36px)/2 "Amiri Quran","Amiri",serif;margin:6px 0 10px;color:#fff6de}
+.aod .tr{font:italic 19px/1.6 "Crimson Pro",Georgia,serif;color:#d6e3db;text-align:left}
+.orn{display:flex;align-items:center;gap:10px;color:var(--gold);margin:10px 0}.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,currentColor,transparent)}
+/* occasions */
+.occ{display:grid;gap:8px}
+.oc{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.oc .d{width:54px;height:54px;display:grid;place-items:center;border-radius:14px;background:var(--night);color:#f3d58e;font:700 22px/1 "Amiri",serif;text-align:center}
+.oc .d small{display:block;font:400 10px/1 "Noto Kufi Arabic";color:#b8cbc1;margin-top:2px}
+.oc b{display:block;font-size:16px}.oc .n{font:700 22px/1 "Amiri";color:var(--goldk);text-align:center}.oc .n small{display:block;font:400 11px "Noto Kufi Arabic";color:var(--mute)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.cal .h{font-size:12px;color:var(--mute);padding:4px 0}
+.cal .c{border-radius:12px;padding:6px 2px;background:var(--card2);border:1px solid var(--line);line-height:1.15}
+.cal .c b{display:block;font:700 19px/1.1 "Amiri"}.cal .c small{font-size:10px;color:var(--mute)}
+.cal .c.w{background:light-dark(#f3e6c5,#1b3f37);border-color:var(--gold)}
+.cal .c.t{background:var(--night);color:#f3d58e;border-color:var(--gold)}.cal .c.t small{color:#b8cbc1}
+.cal .c.e{visibility:hidden}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-inline-end:5px;border:1px solid var(--gold)}
+/* age */
+.ring{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.ring svg{width:140px;height:140px}
+@media(max-width:420px){.ring{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.bars .b{margin:10px 0}.bars i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold),#f0d48c)}.bars i.g{background:linear-gradient(90deg,var(--sea),#5fa898)}
+/* prayers */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.pr{position:relative;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pr .ic{width:34px;height:34px;color:var(--goldk)}.pr .ic svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+.pr span{font-weight:500}.pr b{font:700 26px/1 "Amiri",serif;direction:ltr}
+.pr.now{background:var(--night);color:#f4ead2;border-color:var(--gold);box-shadow:0 0 0 3px #d2a44733}.pr.now b,.pr.now .ic{color:#f3d58e}
+.pr.past{opacity:.62}
+.dayline{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#1b3d5c,#e8b65a 30%,#f6d98d 50%,#e08a4a 75%,#1b3d5c);margin:34px 0 28px;direction:ltr}
+.dayline .m{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px var(--night)}
+.dayline .t:nth-child(even){top:-22px}.dayline .t{position:absolute;top:14px;transform:translateX(-50%);font-size:10px;color:var(--mute);white-space:nowrap}
+.compass{width:180px;height:180px;margin:0 auto;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{color:var(--goldk);font-weight:700}td{direction:ltr}td:first-child{direction:rtl;text-align:start}
+tr.today td{background:light-dark(#f3e6c5,#183b34);font-weight:700}
 .scroll{overflow-x:auto}
-.qbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;top:0;z-index:2;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
-.qbar select{flex:1 1 220px;width:auto}
+/* quran */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.sc{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:start;min-height:72px}
+.sc:hover{border-color:var(--gold)}
+.star{width:44px;height:44px;display:grid;place-items:center;font:700 14px/1 "Noto Kufi Arabic";color:var(--goldk);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23d2a447' stroke-width='1.6'%3E%3Crect x='9' y='9' width='26' height='26' rx='2'/%3E%3Crect x='9' y='9' width='26' height='26' rx='2' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.sc .nm{font:700 22px/1.1 "Amiri",serif}.sc .sub{font-size:12px;color:var(--mute)}.sc .lt{font:italic 15px/1.2 "Crimson Pro",serif;color:var(--mute);direction:ltr}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtools select{flex:1 1 220px;width:auto}
 .langs{display:flex;gap:6px;flex-wrap:wrap}
-.langs label{display:flex;align-items:center;gap:6px;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink);cursor:pointer;min-height:40px}
-.langs input{width:auto;min-height:0}
-.shead{text-align:center;padding:26px 10px 10px}
-.shead h2{font:700 38px/1.2 "Amiri",serif;margin:0;color:var(--gold2)}
-.basm{font:400 30px/2 "Amiri",serif;text-align:center}
-.ayah{padding:16px 4px;border-bottom:1px solid var(--line)}
-.ar{font:400 calc(var(--qs,28px))/2.1 "Amiri",serif}
-.num{display:inline-grid;place-items:center;min-width:34px;height:34px;border:2px solid var(--gold);border-radius:50%;font-size:14px;margin:0 6px;font-family:"Noto Kufi Arabic";vertical-align:middle}
-.tr{margin-top:8px;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}
-.tr small{display:inline-block;font-size:12px;color:var(--gold2);font-weight:700;margin-inline-end:6px;min-width:22px}
-.tr[dir=ltr]{text-align:left}
+.langs label{display:flex;align-items:center;gap:6px;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);cursor:pointer;min-height:42px;background:var(--card)}
+.langs label:has(input:checked){border-color:var(--gold);background:light-dark(#f6ead0,#183b34)}
+.langs input{width:auto;min-height:0;accent-color:#b88a2c}
+.frame{margin:18px 0 6px;padding:22px 14px;text-align:center;border-radius:22px;color:#f4ead2;background:var(--night) var(--pat);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px}
+.frame h2{font:700 clamp(34px,7vw,48px)/1.1 "Amiri",serif;margin:0;color:#f3d58e}
+.frame p{margin:6px 0 0;color:#c4d6cc;font-size:14px}
+.basm{font:400 clamp(28px,5vw,36px)/2 "Amiri Quran","Amiri",serif;text-align:center;color:var(--goldk);margin:10px 0}
+.ayah{padding:18px 6px;border-bottom:1px solid var(--line)}
+.ayah:target,.ayah.hl{background:light-dark(#f6ead0,#15352f);border-radius:14px}
+.ar{font:400 var(--qs,28px)/2.15 "Amiri Quran","Amiri",serif}
+.num{display:inline-grid;place-items:center;width:1.5em;height:1.5em;font:700 .5em/1 "Noto Kufi Arabic";color:var(--goldk);vertical-align:.15em;margin:0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23d2a447' stroke-width='2'%3E%3Crect x='9' y='9' width='26' height='26' rx='2'/%3E%3Crect x='9' y='9' width='26' height='26' rx='2' transform='rotate(45 22 22)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.tr{margin-top:8px;font:18px/1.55 "Crimson Pro",Georgia,serif;color:var(--ink);text-align:left}
+.tr small{display:inline-block;font:700 10px/1 system-ui;color:#fff;background:var(--sea);border-radius:5px;padding:3px 5px;margin-inline-end:8px;vertical-align:2px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
-.res a{display:block;padding:10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.res a:hover{background:var(--line)}
+.res a{display:block;padding:12px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.res a:hover{background:var(--card2)}
 .prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
-@media(min-width:900px){.qbar{position:sticky}}
-@media(max-width:420px){nav a{font-size:14px;padding:12px 8px}}
-@media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}}
+.skel{color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.prog i{transition:width .2s}.twinkle{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<h1>عمرك بالهجري · مواقيت الصلاة · القرآن الكريم</h1>
-<p>احسب عمرك بالتقويم الهجري، شوف أوقات الصلاة بأي مدينة بالعالم، واقرأ القرآن كامل مع ترجمة بأربع لغات.</p>
-<nav id="nav">
-<a href="#age">عمرك بالهجري</a>
-<a href="#salat">مواقيت الصلاة</a>
-<a href="#quran">القرآن الكريم</a>
-</nav>
-</div></header>
+<header>
+<svg class="sky" aria-hidden="true" id="stars" width="100%" height="100%"></svg>
+<div class="wrap">
+ <div class="htop">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><mask id="cm"><rect width="40" height="40" fill="#fff"/><circle cx="25" cy="15" r="13" fill="#000"/></mask></defs><circle cx="19" cy="20" r="15" fill="#f3d58e" mask="url(#cm)"/><path d="M30 8l1.2 2.6 2.8.3-2.1 1.9.6 2.8-2.5-1.4-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#f3d58e"/></svg>نور</div>
+  <div class="clock" id="clock"></div>
+ </div>
+ <div class="hhero">
+  <p class="hd" id="hToday">&nbsp;</p>
+  <p class="gd" id="gToday"></p>
+  <div class="chip" id="hChip">مواقيت الصلاة…</div>
+ </div>
+</div>
+<svg class="skyline" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <g fill="var(--bg)">
+  <path d="M0 120V92h60v-14h30v14h40V80q0-16 18-22 18 6 18 22v12h44V70h8l4-30 4 30h8v50zM260 120V84h36q0-20 26-28 26 8 26 28h36v36z"/>
+  <path d="M380 120V96h50V76q0-28 42-44 42 16 42 44v20h20V40l6-6 6 6v6h-4v74z"/>
+  <path d="M540 120V74q0-38 60-60 60 22 60 60v46zM597 14V2h6v12z"/>
+  <path d="M535 120V30l7-10 7 10v90zM651 120V30l7-10 7 10v90z"/>
+  <path d="M680 120V96h22V76q0-28 42-44 42 16 42 44v20h50v24zM770 120V86h40q0-18 24-26 24 8 24 26h40v34zM900 120V60h8l4-26 4 26h8v60zM930 120V94h46V82q0-14 16-20 16 6 16 20v12h52V78h28v42zM1090 120V88h110v32z"/>
+ </g>
+</svg>
+</header>
+
+<div class="tabbar"><nav class="wrap" id="nav">
+ <a href="#home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</a>
+ <a href="#age"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>عمرك</a>
+ <a href="#salat"><svg viewBox="0 0 24 24"><path d="M4 21V12q0-5 8-8 8 3 8 8v9zM12 4V1M2 21h20M10 21v-4a2 2 0 0 1 4 0v4"/></svg>الصلاة</a>
+ <a href="#quran"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.4 12 6zM12 6v14.5"/></svg>القرآن</a>
+</nav></div>
+
 <main class="wrap">
 
-<section id="v-age">
-<div class="grid">
-<div class="card">
-<label for="bd">تاريخ ميلادك (ميلادي)</label>
-<input type="date" id="bd" max="">
-<p class="mute">التقويم المستعمل: أم القرى (المعتمد بالسعودية). الشهر الهجري ٢٩ أو ٣٠ يوم، لهيك السنة الهجرية أقصر بـ ١١ يوم تقريباً من الميلادية.</p>
-</div>
-<div class="card hero" id="ageOut"><p class="mute">دخّل تاريخ ميلادك لتشوف عمرك بالهجري.</p></div>
-</div>
-<div class="grid" style="margin-top:16px" id="ageMore"></div>
+<!-- HOME -->
+<section id="v-home">
+ <div class="card night aod" id="aod"><p class="kicker">آية اليوم</p><p class="skel">عم تتحمّل…</p></div>
+ <div class="grid mt">
+  <div class="card"><h3>المناسبات الجاية</h3><div class="occ" id="occ"></div></div>
+  <div class="card"><h3 id="calT">الشهر الهجري</h3><div class="cal" id="cal"></div>
+   <div class="legend"><span><i style="background:var(--night)"></i>اليوم</span><span><i style="background:light-dark(#f3e6c5,#1b3f37)"></i>الأيام البيض (١٣–١٥)</span></div></div>
+ </div>
 </section>
 
+<!-- AGE -->
+<section id="v-age" hidden>
+ <div class="grid">
+  <div class="card">
+   <h3>احسب عمرك بالهجري</h3>
+   <label for="bd">تاريخ ميلادك (ميلادي)</label>
+   <input type="date" id="bd">
+   <p class="mute">الحساب على تقويم أم القرى. الشهر الهجري ٢٩ أو ٣٠ يوم، فالسنة الهجرية أقصر بحوالي ١١ يوم من الميلادية، ولهيك عمرك بالهجري دايماً أكبر.</p>
+  </div>
+  <div class="card night" id="ageOut"><p class="kicker">عمرك بالهجري</p><p>دخّل تاريخ ميلادك لتشوف النتيجة.</p></div>
+ </div>
+ <div class="grid mt" id="ageMore"></div>
+ <div class="card mt">
+  <h3>محوّل التاريخ: هجري ← ميلادي</h3>
+  <div class="row">
+   <div><label for="cD">اليوم</label><input id="cD" type="number" min="1" max="30" inputmode="numeric" value="1"></div>
+   <div><label for="cM">الشهر</label><select id="cM"></select></div>
+   <div><label for="cY">السنة (هـ)</label><input id="cY" type="number" min="1343" max="1500" inputmode="numeric"></div>
+  </div>
+  <p class="mid mt" id="cOut"></p>
+ </div>
+</section>
+
+<!-- SALAT -->
 <section id="v-salat" hidden>
-<div class="card">
-<div class="row">
-<div><label for="country">البلد</label><select id="country"></select></div>
-<div><label for="city">المدينة</label><select id="city"></select></div>
-<div><label for="method">طريقة الحساب</label><select id="method"></select></div>
-<div><label for="madhab">العصر</label><select id="madhab"><option value="Shafi">الجمهور (شافعي، مالكي، حنبلي)</option><option value="Hanafi">حنفي</option></select></div>
-</div>
-</div>
-<div class="card hero" style="margin-top:16px" id="pNow"></div>
-<div class="prayers" id="pList"></div>
-<div class="card" style="margin-top:16px">
-<h3 style="margin:0 0 8px">الأسبوع الجاي</h3>
-<div class="scroll"><table id="pWeek"></table></div>
-<p class="mute">الأوقات محسوبة على جهازك من إحداثيات المدينة. ممكن تختلف دقيقة أو دقيقتين عن تقويم الجامع أو دار الفتوى ببلدك.</p>
-</div>
+ <div class="card">
+  <div class="row">
+   <div><label for="country">البلد</label><select id="country"></select></div>
+   <div><label for="city">المدينة</label><select id="city"></select></div>
+   <div><label for="method">طريقة الحساب</label><select id="method"></select></div>
+   <div><label for="madhab">صلاة العصر</label><select id="madhab"><option value="Shafi">الجمهور (شافعي، مالكي، حنبلي)</option><option value="Hanafi">حنفي</option></select></div>
+  </div>
+ </div>
+ <div class="card night mt" id="pNow"></div>
+ <div class="card mt"><div class="pgrid" id="pList"></div><div class="dayline" id="dayline"></div></div>
+ <div class="grid mt">
+  <div class="card"><h3>القبلة</h3><svg class="compass" id="compass" viewBox="0 0 200 200"></svg><p class="mid" style="text-align:center" id="qibla"></p><p class="mute" style="text-align:center">الزاوية من الشمال الجغرافي، باتجاه عقارب الساعة. وجّه تلفونك عالشمال واتبع السهم.</p></div>
+  <div class="card"><h3>الليل والسنن</h3><div class="g3" id="night"></div><p class="mute">الثلث الأخير من الليل هو أفضل وقت لقيام الليل والدعاء. الضحى بيبلّش بعد الشروق بربع ساعة تقريباً.</p></div>
+ </div>
+ <div class="card mt">
+  <h3>الأسبوع الجاي</h3>
+  <div class="scroll"><table id="pWeek"></table></div>
+  <p class="mute">الأوقات محسوبة على جهازك من إحداثيات المدينة. ممكن تختلف دقيقة أو دقيقتين عن تقويم الجامع أو دار الفتوى ببلدك.</p>
+ </div>
 </section>
 
+<!-- QURAN -->
 <section id="v-quran" hidden>
-<div id="qLoad" class="card"><p>عم يتحمّل القرآن الكريم… <span id="qBytes"></span></p><div class="prog"><i id="qProg"></i></div></div>
-<div id="qApp" hidden>
-<div class="qbar">
-<select id="surah" aria-label="السورة"></select>
-<div class="langs" id="langs"></div>
-<button id="fsMinus" aria-label="تصغير الخط">ا-</button><button id="fsPlus" aria-label="تكبير الخط">ا+</button>
-</div>
-<div class="row" style="margin-top:12px"><div><label for="q">ابحث بالقرآن (عربي أو باللغة المختارة)</label><input id="q" type="search" placeholder="مثلاً: الصبر، mercy, miséricorde"></div></div>
-<div class="res card" id="qRes" hidden></div>
-<div id="sView"></div>
-<div class="pager"><button id="prevS">→ السورة السابقة</button><button id="nextS">السورة التالية ←</button></div>
-</div>
+ <div id="qLoad" class="card"><p>عم يتحمّل القرآن الكريم… <span id="qBytes"></span></p><div class="prog"><i id="qProg"></i></div></div>
+ <div id="qApp" hidden>
+  <div class="card">
+   <div class="qtools">
+    <select id="surah" aria-label="السورة"></select>
+    <button id="fsMinus" aria-label="تصغير الخط">ا−</button><button id="fsPlus" aria-label="تكبير الخط">ا+</button>
+   </div>
+   <p class="mute" style="margin:12px 0 6px">الترجمة:</p>
+   <div class="langs" id="langs"></div>
+   <div class="mt"><label for="q">ابحث بالقرآن</label><input id="q" type="search" placeholder="مثلاً: الصبر · mercy · miséricorde"></div>
+   <div class="res" id="qRes" hidden></div>
+  </div>
+  <div id="qIndex" class="mt">
+   <div class="card night" id="cont" hidden></div>
+   <div class="sgrid mt" id="sgrid"></div>
+  </div>
+  <div id="qRead" hidden>
+   <button id="toIndex" class="mt">→ فهرس السور</button>
+   <div id="sView"></div>
+   <div class="pager"><button id="prevS">→ السورة السابقة</button><button id="nextS">السورة التالية ←</button></div>
+  </div>
+ </div>
 </section>
 </main>
+<footer class="wrap">نور · الحساب كلّه على جهازك، وما في أي بيانات بتطلع منه.</footer>
 
 <script src="adhan.min.js"></script>
 <script>
@@ -135,27 +269,77 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('hsq:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('hsq:'+k,JSON.stringify(v))}catch(e){}}};
 const arNum=n=>new Intl.NumberFormat('ar-EG').format(n);
+const arY=n=>new Intl.NumberFormat('ar-EG',{useGrouping:false}).format(n);
+const DAY=864e5;
+const utc=(y,m,d)=>Date.UTC(y,m-1,d,12);
+function todayUTC(){const n=new Date();return utc(n.getFullYear(),n.getMonth()+1,n.getDate())}
 
-/* ---------- routing ---------- */
-const views=['age','salat','quran'];
-function route(){
-  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'age';
-  views.forEach(x=>$('#v-'+x).hidden=x!==v);
-  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
-  if(v==='quran')loadQuran();
-  if(v==='salat')renderPrayers();
-}
-addEventListener('hashchange',route);
+/* stars */
+{const s=$('#stars');let h='';for(let i=0;i<70;i++){const x=(Math.sin(i*12.9898)*43758.5453%1+1)%1*100,y=(Math.sin(i*78.233)*12345.678%1+1)%1*62,r=(i%5===0)?1.6:.8;h+=`<circle cx="${x}%" cy="${y}%" r="${r}" fill="#fff" opacity="${.3+(i%4)*.15}" ${i%6===0?'class="twinkle"':''}/>`}
+ s.innerHTML=h}
 
 /* ---------- Hijri ---------- */
 const HM=['محرّم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوّال','ذو القعدة','ذو الحجة'];
 const hfmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
-const DAY=864e5;
-const utc=(y,m,d)=>Date.UTC(y,m-1,d,12);
-function hijri(t){const p={};for(const x of hfmt.formatToParts(new Date(t)))p[x.type]=x.value;return{y:parseInt(p.year),m:+p.month,d:+p.day}}
-function todayUTC(){const n=new Date();return utc(n.getFullYear(),n.getMonth()+1,n.getDate())}
-const arY=n=>new Intl.NumberFormat("ar-EG",{useGrouping:false}).format(n);
+const hcache=new Map();
+function hijri(t){if(hcache.has(t))return hcache.get(t);const p={};for(const x of hfmt.formatToParts(new Date(t)))p[x.type]=x.value;const r={y:parseInt(p.year),m:+p.month,d:+p.day};hcache.set(t,r);return r}
 const hstr=h=>`${arNum(h.d)} ${HM[h.m-1]} ${arY(h.y)} هـ`;
+const gfmt=new Intl.DateTimeFormat('ar',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const gshort=new Intl.DateTimeFormat('ar',{timeZone:'UTC',day:'numeric',month:'short'});
+
+/* header */
+function header(){
+  const t=todayUTC(),h=hijri(t);
+  $('#hToday').textContent=hstr(h);
+  $('#gToday').textContent=gfmt.format(new Date(t));
+}
+setInterval(()=>{const n=new Date();$('#clock').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})},1000);
+header();
+
+/* ---------- routing ---------- */
+const views=['home','age','salat','quran'];
+function route(){
+  const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'home';
+  views.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('#nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+v));
+  if(v==='quran')loadQuran();
+  if(v==='salat')renderPrayers();
+  if(v==='home')renderHome();
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+/* ---------- Home ---------- */
+const OCC=[[1,1,'رأس السنة الهجرية'],[1,10,'يوم عاشوراء'],[3,12,'المولد النبوي الشريف'],[7,27,'الإسراء والمعراج'],[8,15,'ليلة النصف من شعبان'],[9,1,'أول رمضان المبارك'],[9,27,'ليلة القدر (المرجّحة)'],[10,1,'عيد الفطر السعيد'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى المبارك']];
+const DUR=['أول يوم','عيد','عيد'];
+function renderOcc(){
+  const t=todayUTC(),found=[];
+  for(let i=0;i<=380&&found.length<OCC.length;i++){const h=hijri(t+i*DAY);for(const o of OCC)if(o[0]===h.m&&o[1]===h.d&&!found.some(f=>f.o===o))found.push({o,i,t:t+i*DAY,h})}
+  found.sort((a,b)=>a.i-b.i);
+  $('#occ').innerHTML=found.slice(0,6).map(f=>`<div class="oc"><div class="d">${arNum(f.h.d)}<small>${HM[f.h.m-1]}</small></div><div><b>${f.o[2]}</b><span class="mute">${gfmt.format(new Date(f.t))}</span></div><div class="n">${f.i===0?'اليوم':arNum(f.i)}${f.i===0?'':'<small>يوم</small>'}</div></div>`).join('')+'<p class="mute" style="margin:4px 0 0">حسب تقويم أم القرى. بداية رمضان والأعياد بتتأكّد برؤية الهلال وممكن تفرق يوم.</p>';
+}
+function renderCal(){
+  const t=todayUTC(),h=hijri(t),first=t-(h.d-1)*DAY;
+  let n=0;while(hijri(first+n*DAY).m===h.m)n++;
+  $('#calT').textContent=`${HM[h.m-1]} ${arY(h.y)} هـ`;
+  const wd=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+  const off=(new Date(first).getUTCDay()+1)%7;
+  let c=wd.map(x=>`<div class="h">${x}</div>`).join('')+'<div class="c e"></div>'.repeat(off);
+  for(let i=0;i<n;i++){const g=new Date(first+i*DAY);c+=`<div class="c${i+1===h.d?' t':''}${i+1>=13&&i+1<=15?' w':''}"><b>${arNum(i+1)}</b><small>${gshort.format(g)}</small></div>`}
+  $('#cal').innerHTML=c;
+}
+function renderAod(){
+  if(!Q){loadQuran();return}
+  const t=todayUTC(),total=6236,idx=Math.floor(t/DAY)*7919%total;
+  let s=0,k=idx;while(k>=Q.v[s].length){k-=Q.v[s].length;s++}
+  const L=sel[0];
+  $('#aod').innerHTML=`<p class="kicker">آية اليوم</p><p class="ar">${esc(Q.v[s][k])} <span class="num" style="color:#f3d58e">${arNum(k+1)}</span></p>
+   ${L&&T[L]?`<div class="orn">✦</div><p class="tr" lang="${L}">${esc(T[L].v[s][k])}</p>`:''}
+   <p class="mute">سورة ${esc(Q.meta[s][1])} · الآية ${arNum(k+1)} · <a href="#quran" data-go="${s+1}:${k+1}" style="color:#f3d58e">اقرأ بالسياق</a></p>`;
+}
+$('#aod').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const [s,k]=a.dataset.go.split(':').map(Number);location.hash='quran';loadQuran().then(()=>showSurah(s,false,k))});
+function renderHome(){renderOcc();renderCal();loadQuran().then(renderAod);renderPrayers(true)}
+
+/* ---------- Age ---------- */
 function hijriAge(bt,tt){
   const b=hijri(bt),t=hijri(tt);
   let y=t.y-b.y,m=t.m-b.m,d=t.d-b.d;
@@ -175,63 +359,79 @@ function nextHijriBday(b,tt){
   for(let i=0;i<=360;i++){const h=hijri(tt+i*DAY);if(h.m===b.m&&h.d===29&&hijri(tt+(i+1)*DAY).m!==b.m)return i}
   return null;
 }
-const gfmt=new Intl.DateTimeFormat('ar',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function ring(frac){const r=58,c=2*Math.PI*r;return `<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="${r}" fill="none" stroke="#ffffff1f" stroke-width="10"/><circle cx="70" cy="70" r="${r}" fill="none" stroke="#f3d58e" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(c*frac).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 70 70)"/><text x="70" y="66" text-anchor="middle" fill="#f3d58e" font-family="Amiri" font-size="30" font-weight="700">${Math.round(frac*100)}٪</text><text x="70" y="90" text-anchor="middle" fill="#b8cbc1" font-size="11">من السنة</text></svg>`}
 function renderAge(){
   const v=$('#bd').value;store.set('bd',v);
   if(!v)return;
   const [Y,M,D]=v.split('-').map(Number),bt=utc(Y,M,D),tt=todayUTC();
-  if(bt>tt){$('#ageOut').innerHTML='<p>التاريخ بالمستقبل! اختار تاريخ صحيح.</p>';$('#ageMore').innerHTML='';return}
+  if(!Y||bt>tt){$('#ageOut').innerHTML='<p class="kicker">عمرك بالهجري</p><p>التاريخ بالمستقبل! اختار تاريخ صحيح.</p>';$('#ageMore').innerHTML='';return}
   const a=hijriAge(bt,tt),g=gregAge(bt,tt),days=Math.round((tt-bt)/DAY),nb=nextHijriBday(a.b,tt);
-  const hy=days/354.367,gy=days/365.2425;
-  $('#ageOut').innerHTML=`<p class="mute">عمرك بالهجري</p>
-   <div class="big">${arNum(a.y)} سنة</div>
-   <p style="font-size:20px;margin:8px 0 0">و ${arNum(a.m)} شهر و ${arNum(a.d)} يوم</p>
-   <div class="stats">
+  const hy=days/354.367,gy=days/365.2425,frac=nb==null?0:Math.max(0,Math.min(1,1-nb/354.4));
+  let ram=0;for(let y=a.b.y;y<=a.t.y;y++)if((y>a.b.y||a.b.m<=9)&&(y<a.t.y||a.t.m>=9))ram++;
+  const fridays=Math.floor((days+((new Date(bt).getUTCDay()+1)%7))/7);
+  $('#ageOut').innerHTML=`<p class="kicker">عمرك بالهجري</p>
+   <div class="ring"><div><div class="big">${arNum(a.y)} <span style="font-size:.45em">سنة</span></div>
+   <p style="font-size:19px;margin:8px 0 0">و ${arNum(a.m)} شهر و ${arNum(a.d)} يوم</p></div>${ring(frac)}</div>
+   <div class="g3 mt">
     <div class="stat"><span class="mute">بالميلادي</span><b>${arNum(g.y)} سنة</b><span class="mute">${arNum(g.m)} شهر و ${arNum(g.d)} يوم</span></div>
-    <div class="stat"><span class="mute">الفرق</span><b>+${arNum(a.y-g.y)} سنة</b><span class="mute">أكبر بالهجري</span></div>
     <div class="stat"><span class="mute">أيام عشتها</span><b>${arNum(days)}</b><span class="mute">يوم</span></div>
+    <div class="stat"><span class="mute">رمضانات</span><b>${arNum(ram)}</b><span class="mute">مرّوا عليك تقريباً</span></div>
    </div>`;
-  const bd=new Date(bt);
   const nbDate=nb!=null?new Date(tt+nb*DAY):null;
-  const ramadans=(()=>{let c=0;for(let y=a.b.y;y<=a.t.y;y++){const ok=(y>a.b.y||a.b.m<=9)&&(y<a.t.y||a.t.m>=9);if(ok)c++}return c})();
   $('#ageMore').innerHTML=`
-   <div class="card"><h3 style="margin-top:0">تاريخ ميلادك بالهجري</h3>
-    <p style="font:700 28px/1.3 Amiri,serif;color:var(--gold2);margin:0">${hstr(a.b)}</p>
-    <p class="mute">${gfmt.format(bd)}</p>
-    <p>اليوم: <b>${hstr(a.t)}</b></p></div>
-   <div class="card"><h3 style="margin-top:0">عيد ميلادك الهجري الجاي</h3>
-    ${nb===0?'<p class="big" style="font-size:34px">اليوم! كل عام وأنت بخير 🎉</p>':nbDate?`<p style="font:700 28px/1.3 Amiri,serif;color:var(--gold2);margin:0">بعد ${arNum(nb)} يوم</p><p class="mute">${gfmt.format(nbDate)} · رح تكمّل ${arNum(a.y+1)} سنة هجرية</p>`:''}
-    <p>مرّ عليك تقريباً <b>${arNum(ramadans)}</b> رمضان.</p></div>
-   <div class="card bars"><h3 style="margin-top:0">ليش العمر الهجري أكبر؟</h3>
-    <div>هجري: ${hy.toFixed(2)} سنة<i style="width:100%"></i></div>
-    <div>ميلادي: ${gy.toFixed(2)} سنة<i class="g" style="width:${(gy/hy*100).toFixed(1)}%"></i></div>
-    <p class="mute">السنة الهجرية ٣٥٤ يوم تقريباً، والميلادية ٣٦٥ يوم. كل ٣٣ سنة ميلادية تقريباً = ٣٤ سنة هجرية.</p></div>`;
+   <div class="card"><p class="kicker">ميلادك بالهجري</p>
+    <p class="mid">${hstr(a.b)}</p>
+    <p class="mute" style="margin:4px 0 14px">${gfmt.format(new Date(bt))}</p>
+    <p class="kicker">عيد ميلادك الهجري الجاي</p>
+    ${nb===0?'<p class="mid">اليوم! كل عام وإنت بخير</p>':nbDate?`<p class="mid">بعد ${arNum(nb)} يوم</p><p class="mute" style="margin:4px 0 0">${gfmt.format(nbDate)} · رح تكمّل ${arNum(a.y+1)} سنة هجرية</p>`:''}</div>
+   <div class="card bars"><p class="kicker">ليش العمر الهجري أكبر؟</p>
+    <div class="b">هجري: <b>${hy.toFixed(2)}</b> سنة<i style="width:100%"></i></div>
+    <div class="b">ميلادي: <b>${gy.toFixed(2)}</b> سنة<i class="g" style="width:${(gy/hy*100).toFixed(1)}%"></i></div>
+    <p class="mute">السنة الهجرية ٣٥٤ يوم والميلادية ٣٦٥. كل ٣٣ سنة ميلادية = ٣٤ سنة هجرية تقريباً.</p>
+    <div class="g3"><div class="stat"><span class="mute">جُمَع عشتها</span><b>${arNum(fridays)}</b></div><div class="stat"><span class="mute">أشهر هجرية</span><b>${arNum(a.y*12+a.m)}</b></div></div></div>`;
 }
 $('#bd').max=new Date(todayUTC()).toISOString().slice(0,10);
 $('#bd').value=store.get('bd','');
 $('#bd').addEventListener('input',renderAge);
 renderAge();
 
+/* converter */
+$('#cM').innerHTML=HM.map((m,i)=>`<option value="${i+1}">${i+1}. ${m}</option>`).join('');
+{const h=hijri(todayUTC());$('#cY').value=h.y;$('#cM').value=h.m;$('#cD').value=h.d}
+function convert(){
+  const d=+$('#cD').value,m=+$('#cM').value,y=+$('#cY').value;
+  if(!d||!y||d>30||y<1343||y>1500){$('#cOut').textContent='';return}
+  const est=Date.UTC(622,6,19,12)+((y-1)*354.367+(m-1)*29.53+(d-1))*DAY;
+  const base=Math.round((est-utc(1970,1,1))/DAY)*DAY+utc(1970,1,1);
+  for(let i=-45;i<=45;i++){const h=hijri(base+i*DAY);if(h.y===y&&h.m===m&&h.d===d){$('#cOut').textContent=gfmt.format(new Date(base+i*DAY));return}}
+  $('#cOut').textContent='هالتاريخ مش موجود (الشهر ٢٩ يوم بس).';
+}
+['cD','cM','cY'].forEach(id=>$('#'+id).addEventListener('input',convert));convert();
+
 /* ---------- Prayer times ---------- */
-let CITIES=null;
+let CITIES=null,cityP=null;
 const A=window.adhan;
 const METHODS=[['MuslimWorldLeague','رابطة العالم الإسلامي'],['Egyptian','الهيئة المصرية العامة للمساحة'],['Karachi','جامعة العلوم الإسلامية، كراتشي'],['UmmAlQura','أم القرى، مكة'],['Dubai','دبي'],['Qatar','قطر'],['Kuwait','الكويت'],['MoonsightingCommittee','لجنة رؤية الهلال'],['NorthAmerica','أمريكا الشمالية (ISNA)'],['Singapore','سنغافورة / ماليزيا / إندونيسيا'],['Turkey','تركيا (ديانت)'],['Tehran','طهران']];
 const BYC={US:'NorthAmerica',CA:'NorthAmerica',SA:'UmmAlQura',YE:'UmmAlQura',AE:'Dubai',OM:'Dubai',BH:'Dubai',QA:'Qatar',KW:'Kuwait',EG:'Egyptian',LB:'Egyptian',SY:'Egyptian',IQ:'Egyptian',PS:'Egyptian',JO:'Egyptian',SD:'Egyptian',LY:'Egyptian',MA:'Egyptian',PK:'Karachi',IN:'Karachi',BD:'Karachi',AF:'Karachi',TR:'Turkey',IR:'Tehran',SG:'Singapore',MY:'Singapore',ID:'Singapore',BN:'Singapore',GB:'MoonsightingCommittee'};
+const ICO={fajr:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 9V7M5.6 11.6 4.2 10.2M18.4 11.6l1.4-1.4"/>',sunrise:'<circle cx="12" cy="14" r="4"/><path d="M12 4v3M4 14H2M22 14h-2M5.6 7.6 7 9M18.4 7.6 17 9M3 20h18"/>',dhuhr:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',asr:'<circle cx="10" cy="10" r="4"/><path d="M10 2v2M2 10h2M4.3 4.3l1.4 1.4M15.7 4.3l-1.4 1.4M4 20h16M8 17h12"/>',maghrib:'<path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 4v4M9 6l3 3 3-3M5 20h14"/>',isha:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/>'};
 const PN=[['fajr','الفجر'],['sunrise','الشروق'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
 const regionAr=(()=>{try{const d=new Intl.DisplayNames(['ar'],{type:'region'});return c=>{try{return d.of(c)}catch(e){return null}}}catch(e){return()=>null}})();
 $('#method').innerHTML=METHODS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 
-async function initCities(){
-  if(CITIES)return;
+function initCities(){
+  if(cityP)return cityP;
+  cityP=(async()=>{
   CITIES=await (await fetch('data/cities.json')).json();
   CITIES.forEach(c=>c.ar=regionAr(c[0])||c[1]);
   CITIES.sort((a,b)=>a.ar.localeCompare(b.ar,'ar'));
-  $('#country').innerHTML=CITIES.map((c,i)=>`<option value="${esc(c[0])}">${esc(c.ar)}</option>`).join('');
+  $('#country').innerHTML=CITIES.map(c=>`<option value="${esc(c[0])}">${esc(c.ar)}</option>`).join('');
   let s=store.get('place',null);
   if(!s){const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;const hit=CITIES.find(c=>c[2].some(x=>x[3]===tz));s={c:hit?hit[0]:'LB',i:hit?hit[2].findIndex(x=>x[3]===tz):0}}
   $('#country').value=s.c;fillCities(s.i);
   $('#method').value=store.get('method',null)||BYC[s.c]||'MuslimWorldLeague';
   $('#madhab').value=store.get('madhab','Shafi');
+  })();
+  return cityP;
 }
 function fillCities(i=0){
   const c=CITIES.find(x=>x[0]===$('#country').value);
@@ -253,7 +453,7 @@ function params(coords){
 }
 function times(city,ymd){const co=new A.Coordinates(city[1],city[2]);return new A.PrayerTimes(co,new Date(ymd.year,ymd.month-1,ymd.day),params(co))}
 let tick=null;
-async function renderPrayers(){
+async function renderPrayers(chipOnly){
   if(!A){$('#pNow').innerHTML='<p>ما قدرنا نحمّل مكتبة الحساب.</p>';return}
   await initCities();
   const c=CITIES.find(x=>x[0]===$('#country').value),city=c[2][+$('#city').value||0],tz=city[3];
@@ -261,30 +461,49 @@ async function renderPrayers(){
   const now=Date.now(),td=ymdIn(tz,now),pt=times(city,td);
   let next=PN.find(([k])=>k!=='sunrise'&&pt[k].getTime()>now),nextT;
   if(next)nextT=pt[next[0]].getTime();
-  else{const tm=ymdIn(tz,now+DAY),p2=times(city,tm);next=PN[0];nextT=p2.fajr.getTime()}
+  else{const p2=times(city,ymdIn(tz,now+DAY));next=PN[0];nextT=p2.fajr.getTime()}
   let cur=null;for(const [k] of PN)if(k!=='sunrise'&&pt[k].getTime()<=now)cur=k;
-  $('#pList').innerHTML=PN.map(([k,n])=>`<div class="pr${k===cur?' now':''}"><span>${n}</span><b>${tf.format(pt[k])}</b></div>`).join('');
-  const hd=hijri(utc(td.year,td.month,td.day));
+  const left=()=>{const s=Math.max(0,Math.round((nextT-Date.now())/1000));return[Math.floor(s/3600),Math.floor(s%3600/60),s%60,s]};
+  const p2=n=>String(n).padStart(2,'0');
   const draw=()=>{
-    const s=Math.max(0,Math.round((nextT-Date.now())/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),ss=s%60;
-    $('#pNow').innerHTML=`<p class="mute">${esc(city[0])} · ${esc(c.ar)} · الساعة هلق ${tf.format(new Date())} · ${hstr(hd)}</p>
-     <div class="row" style="align-items:center"><div><p style="margin:0">الصلاة الجاية</p><div class="big">${next[1]}</div></div>
-     <div><p style="margin:0" class="mute">باقي</p><div class="big" style="direction:ltr;text-align:right">${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}</div></div></div>`;
-    if(s===0)renderPrayers();
+    const [h,m,ss,s]=left();
+    $('#hChip').innerHTML=`${next[1]} بـ${esc(city[0])} بعد <b>${p2(h)}:${p2(m)}</b>`;
+    if(!$('#v-salat').hidden)$('#pNow').innerHTML=`<p class="kicker">${esc(city[0])} · ${esc(c.ar)} · الساعة هونيك ${tf.format(new Date())}</p>
+     <div class="row" style="align-items:center"><div><p style="margin:0">الصلاة الجاية</p><div class="big">${next[1]}</div><p class="mute" style="margin:6px 0 0">الساعة ${tf.format(new Date(nextT))}</p></div>
+     <div><p style="margin:0" class="mute">باقي</p><div class="big" style="direction:ltr;text-align:right;font-variant-numeric:tabular-nums">${p2(h)}:${p2(m)}:${p2(ss)}</div></div></div>`;
+    if(s===0)setTimeout(()=>renderPrayers(),1500);
   };
-  clearInterval(tick);draw();tick=setInterval(()=>{if(!$('#v-salat').hidden)draw()},1000);
+  clearInterval(tick);draw();tick=setInterval(draw,1000);
+  if(chipOnly)return;
+  $('#pList').innerHTML=PN.map(([k,n])=>`<div class="pr${k===cur?' now':''}${pt[k].getTime()<now&&k!==cur?' past':''}"><div><span>${n}</span><br><b>${tf.format(pt[k])}</b></div><div class="ic"><svg viewBox="0 0 24 24">${ICO[k]}</svg></div></div>`).join('');
+  // day line from fajr to isha
+  const t0=pt.fajr.getTime()-3600e3,t1=pt.isha.getTime()+3600e3,pc=t=>((t-t0)/(t1-t0)*100).toFixed(2);
+  $('#dayline').innerHTML=PN.map(([k,n])=>`<span class="t" style="left:${pc(pt[k].getTime())}%">${n}</span>`).join('')+(now>t0&&now<t1?`<span class="m" style="left:calc(${pc(now)}% - 2px)" title="هلق"></span>`:'');
+  // qibla
+  const q=A.Qibla(new A.Coordinates(city[1],city[2]));
+  $('#qibla').textContent=`${arNum(Math.round(q))}°`;
+  let tk='';for(let i=0;i<72;i++){const a=i*5,l=i%18===0?14:i%2===0?7:4;tk+=`<line x1="100" y1="${8}" x2="100" y2="${8+l}" transform="rotate(${a} 100 100)"/>`}
+  $('#compass').innerHTML=`<circle cx="100" cy="100" r="94" fill="var(--card2)" stroke="var(--gold)" stroke-width="2"/><g stroke="var(--mute)" stroke-width="1.4">${tk}</g>
+   <text x="100" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">N</text><text x="166" y="106" text-anchor="middle" font-size="13" fill="var(--mute)">E</text><text x="100" y="172" text-anchor="middle" font-size="13" fill="var(--mute)">S</text><text x="34" y="106" text-anchor="middle" font-size="13" fill="var(--mute)">W</text>
+   <g transform="rotate(${q.toFixed(1)} 100 100)"><path d="M100 26l9 74h-18z" fill="#d2a447"/><path d="M100 174l-9-74h18z" fill="var(--line)"/><rect x="92" y="14" width="16" height="16" rx="2" fill="#111" stroke="#d2a447" stroke-width="2"/></g><circle cx="100" cy="100" r="6" fill="var(--night)" stroke="#d2a447" stroke-width="2"/>`;
+  // night
+  const st=new A.SunnahTimes(pt);
+  const duha=new Date(pt.sunrise.getTime()+15*60e3);
+  $('#night').innerHTML=[['منتصف الليل',st.middleOfTheNight],['الثلث الأخير',st.lastThirdOfTheNight],['الضحى',duha]].map(([n,t])=>`<div class="stat"><span class="mute">${n}</span><b style="direction:ltr">${tf.format(t)}</b></div>`).join('');
+  // week
   const df=new Intl.DateTimeFormat('ar',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'});
   let rows='';
-  for(let i=0;i<7;i++){const d=ymdIn(tz,now+i*DAY),p=times(city,d);rows+=`<tr><td>${df.format(new Date(utc(d.year,d.month,d.day)))}</td>${PN.map(([k])=>`<td>${tf.format(p[k])}</td>`).join('')}</tr>`}
+  for(let i=0;i<7;i++){const d=ymdIn(tz,now+i*DAY),p=times(city,d);rows+=`<tr${i===0?' class="today"':''}><td>${df.format(new Date(utc(d.year,d.month,d.day)))}</td>${PN.map(([k])=>`<td>${tf.format(p[k])}</td>`).join('')}</tr>`}
   $('#pWeek').innerHTML=`<thead><tr><th>اليوم</th>${PN.map(([,n])=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${rows}</tbody>`;
 }
 
 /* ---------- Quran ---------- */
-const LANGS=[['en','English','ltr'],['fr','Français','ltr'],['es','Español','ltr'],['tr','Türkçe','ltr']];
+const LANGS=[['en','English'],['fr','Français'],['es','Español'],['tr','Türkçe']];
 let Q=null;const T={};let qLoading=null;
-let sel=store.get('langs',['en','fr']),cur=store.get('surah',1),qs=store.get('qs',28);
+let sel=store.get('langs',['en','fr']),cur=store.get('surah',1),qs=store.get('qs',30),lastA=store.get('ayah',1);
 async function getJSON(url,onp){
   const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+  if(!r.body||!r.body.getReader)return r.json();
   const rd=r.body.getReader(),parts=[];let n=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;onp&&onp(n)}
   const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
@@ -297,25 +516,41 @@ function loadQuran(){
       Q=await getJSON('data/ar.json',n=>{$('#qBytes').textContent=(n/1048576).toFixed(1)+' MB';$('#qProg').style.width=Math.min(100,n/13525)+'%'});
       await Promise.all(sel.map(loadLang));
       $('#qLoad').hidden=true;$('#qApp').hidden=false;
-      $('#surah').innerHTML=Q.meta.map(m=>`<option value="${m[0]}">${arNum(m[0])}. سورة ${esc(m[1])} · ${esc(m[2])} (${arNum(m[4])} آية)</option>`).join('');
-      $('#langs').innerHTML='<label><input type="checkbox" checked disabled> العربية</label>'+LANGS.map(([k,n])=>`<label><input type="checkbox" value="${k}"${sel.includes(k)?' checked':''}> ${n}</label>`).join('');
-      showSurah(cur,false);
+      $('#surah').innerHTML=Q.meta.map(m=>`<option value="${m[0]}">${arNum(m[0])}. سورة ${esc(m[1])} · ${esc(m[2])}</option>`).join('');
+      $('#langs').innerHTML=LANGS.map(([k,n])=>`<label><input type="checkbox" value="${k}"${sel.includes(k)?' checked':''}> ${n}</label>`).join('');
+      renderIndex();
     }catch(e){$('#qLoad').innerHTML='<p>ما قدرنا نحمّل القرآن. جرّب مرة تانية.</p>';qLoading=null}
   })();
   return qLoading;
 }
 async function loadLang(k){if(!T[k])T[k]=await getJSON(`data/${k}.json`)}
+function renderIndex(){
+  const L=sel[0];
+  $('#sgrid').innerHTML=Q.meta.map(m=>`<button class="sc" data-s="${m[0]}"><span class="star">${arNum(m[0])}</span><span><span class="nm">${esc(m[1])}</span><br><span class="sub">${m[3]==='m'?'مكية':'مدنية'} · ${arNum(m[4])} آية</span></span><span class="lt">${esc(m[2])}${L&&T[L]?'<br><small>'+esc(T[L].names[m[0]-1])+'</small>':''}</span></button>`).join('');
+  const m=Q.meta[cur-1];
+  $('#cont').hidden=false;
+  $('#cont').innerHTML=`<p class="kicker">كمّل القراءة</p><div class="row" style="align-items:center"><div><p class="mid" style="color:#f3d58e">سورة ${esc(m[1])}</p><p class="mute" style="margin:0">الآية ${arNum(lastA)} من ${arNum(m[4])}</p></div><div style="flex:0 0 auto"><button class="pri" id="contBtn">كمّل ←</button></div></div>`;
+  $('#contBtn').onclick=()=>showSurah(cur,false,lastA);
+}
+$('#sgrid').addEventListener('click',e=>{const b=e.target.closest('.sc');if(b)showSurah(+b.dataset.s)});
+function showIndex(){$('#qRead').hidden=true;$('#qIndex').hidden=false;renderIndex()}
+$('#toIndex').addEventListener('click',showIndex);
 const BASM='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+let io=null;
 function showSurah(n,scroll=true,ayah=0){
-  n=Math.min(114,Math.max(1,n));cur=n;store.set('surah',n);$('#surah').value=n;
+  n=Math.min(114,Math.max(1,n));if(n!==cur){lastA=1;store.set('ayah',1)}cur=n;store.set('surah',n);$('#surah').value=n;
+  $('#qIndex').hidden=true;$('#qRead').hidden=false;
   const m=Q.meta[n-1],vs=Q.v[n-1];
-  let h=`<div class="shead"><h2>سورة ${esc(m[1])}</h2><p class="mute">${esc(m[2])} · ${m[3]==='m'?'مكية':'مدنية'} · ${arNum(m[4])} آية<br>${sel.map(k=>T[k]?esc(T[k].names[n-1]):'').filter(Boolean).join(' · ')}</p></div>`;
+  let h=`<div class="frame"><p style="margin:0;color:#e6c27a">${arNum(n)}</p><h2>سورة ${esc(m[1])}</h2><p>${esc(m[2])} · ${m[3]==='m'?'مكية':'مدنية'} · ${arNum(m[4])} آية${sel.map(k=>T[k]?' · '+esc(T[k].names[n-1]):'').join('')}</p></div>`;
   if(n!==1&&n!==9)h+=`<div class="basm">${BASM}</div>`;
-  h+=vs.map((t,i)=>`<div class="ayah" id="a${i+1}"><div class="ar" style="--qs:${qs}px">${esc(t)} <span class="num">${arNum(i+1)}</span></div>${sel.map(k=>T[k]?`<div class="tr" dir="ltr" lang="${k}"><small>${k.toUpperCase()}</small>${esc(T[k].v[n-1][i])}</div>`:'').join('')}</div>`).join('');
+  h+=vs.map((t,i)=>`<div class="ayah" id="a${i+1}" data-a="${i+1}"><div class="ar" style="--qs:${qs}px">${esc(t)} <span class="num">${arNum(i+1)}</span></div>${sel.map(k=>T[k]?`<p class="tr" dir="ltr" lang="${k}"><small>${k.toUpperCase()}</small>${esc(T[k].v[n-1][i])}</p>`:'').join('')}</div>`).join('');
   $('#sView').innerHTML=h;
   $('#prevS').disabled=n===1;$('#nextS').disabled=n===114;
-  if(ayah)document.getElementById('a'+ayah)?.scrollIntoView();
-  else if(scroll)$('#sView').scrollIntoView();
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){lastA=+e.target.dataset.a;store.set('ayah',lastA)}},{rootMargin:'0px 0px -70% 0px'});
+  document.querySelectorAll('.ayah').forEach(x=>io.observe(x));
+  if(ayah>1){const el=document.getElementById('a'+ayah);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('hl'),2500)}}
+  else if(scroll||ayah)$('#qRead').scrollIntoView();
 }
 $('#surah').addEventListener('change',e=>showSurah(+e.target.value));
 $('#prevS').addEventListener('click',()=>showSurah(cur-1));
@@ -325,9 +560,9 @@ $('#langs').addEventListener('change',async e=>{
   sel=e.target.checked?[...sel,k]:sel.filter(x=>x!==k);
   sel=LANGS.map(l=>l[0]).filter(x=>sel.includes(x));store.set('langs',sel);
   if(e.target.checked){e.target.disabled=true;try{await loadLang(k)}catch(err){}e.target.disabled=false}
-  showSurah(cur,false);
+  if($('#qRead').hidden)renderIndex();else showSurah(cur,false);
 });
-const setQs=d=>{qs=Math.min(48,Math.max(18,qs+d));store.set('qs',qs);document.querySelectorAll('.ar').forEach(x=>x.style.setProperty('--qs',qs+'px'))};
+const setQs=d=>{qs=Math.min(52,Math.max(20,qs+d));store.set('qs',qs);document.querySelectorAll('.ar').forEach(x=>x.style.setProperty('--qs',qs+'px'))};
 $('#fsMinus').addEventListener('click',()=>setQs(-2));$('#fsPlus').addEventListener('click',()=>setQs(2));
 const norm=s=>s.normalize('NFKD').replace(/[ً-ٰٟۖ-ۭـ]/g,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[̀-ͯ]/g,'').toLowerCase();
 let NQ=null,qt=null;
@@ -344,10 +579,11 @@ function search(){
     if(txt)out.push([s+1,i+1,txt]);
   }
   box.hidden=false;
-  box.innerHTML=out.length?`<p class="mute">${arNum(out.length)}${out.length===60?'+':''} نتيجة</p>`+out.map(([s,a,t])=>`<a href="#quran" data-s="${s}" data-a="${a}"><b>${esc(Q.meta[s-1][1])} ${arNum(a)}</b> — ${esc(t.length>160?t.slice(0,160)+'…':t)}</a>`).join(''):'<p class="mute">ما في نتائج.</p>';
+  box.innerHTML=out.length?`<p class="mute">${arNum(out.length)}${out.length===60?'+':''} نتيجة</p>`+out.map(([s,a,t])=>`<a href="#quran" data-s="${s}" data-a="${a}"><b style="color:var(--goldk)">${esc(Q.meta[s-1][1])} ${arNum(a)}</b> — ${esc(t.length>160?t.slice(0,160)+'…':t)}</a>`).join(''):'<p class="mute">ما في نتائج.</p>';
 }
 $('#qRes').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('#qRes').hidden=true;showSurah(+a.dataset.s,false,+a.dataset.a)});
 
+try{if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 route();
 }
 </script>
