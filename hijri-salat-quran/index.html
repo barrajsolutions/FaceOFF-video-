@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نور · عمرك بالهجري، الصلاة والقرآن</title>
-<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world, found by typing a city or country name, with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, the full Quran with English, French, Spanish and Turkish translations, an electronic tasbih counter (masbaha) with daily and weekly dhikr statistics, and morning and evening adhkar you tap through with counts. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
+<meta name="claude:search" content="An Arabic Islamic companion app called Nour: a Hijri age calculator, prayer times for any city in the world, found by typing a city or country name, with a countdown, Qibla direction and night prayer times, a Hijri month calendar with upcoming Islamic occasions, a verse of the day, the full Quran with English, French, Spanish and Turkish translations, an electronic tasbih counter (masbaha) with daily and weekly dhikr statistics, morning and evening adhkar you tap through with counts, and a timeline of the 25 prophets named in the Quran from Adam to Muhammad with their mission, miracles and verses. Night-sky header with a mosque skyline and crescent, gold Islamic geometric pattern background, app-style bottom tab bar on phones.">
 <meta name="theme-color" content="#0a2622">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -154,6 +154,25 @@ tr.today td{background:light-dark(#f3e6c5,#183b34);font-weight:700}
 .pres p{margin:8px 12px;color:var(--mute);font-size:14px}
 .btnl{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:14px;background:var(--night);color:#f3d58e;border:1px solid #d2a44777;text-decoration:none;font-weight:500}
 .qcard.pulse #qLive{animation:pl 1.2s ease-in-out 4}@keyframes pl{50%{box-shadow:0 0 0 10px #d2a44755}}
+/* anbiya */
+.anbhead h2{font:700 clamp(30px,6vw,44px)/1.15 "Amiri",serif;margin:0 0 8px;color:#f3d58e}
+.anbc button{background:var(--card2);color:var(--ink);border-color:var(--line);font-size:16px}
+.anbc button[aria-selected=true]{background:var(--night);color:#f3d58e;border-color:var(--night)}
+.tline{position:relative;margin-top:16px;padding-inline-start:26px}
+.tline::before{content:"";position:absolute;inset-block:10px;inset-inline-start:9px;width:2px;background:linear-gradient(var(--gold),var(--sea))}
+.nb{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 10px 30px -22px #3b2a0660}
+.nb::before{content:"";position:absolute;inset-inline-start:-23px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.nb.azm{border-color:var(--gold);background:linear-gradient(160deg,light-dark(#fffaf0,#132d28),var(--card))}
+.nbh{display:flex;gap:12px;align-items:center}
+.nbs{width:52px;height:52px;flex:none;font-size:15px}
+.nb h3{font:700 32px/1.1 "Amiri",serif;margin:0;color:var(--goldk)}.nb h3 small{font-size:17px;color:var(--mute);font-weight:400}
+.nb .mute{margin:2px 0 0}.nb .az{color:var(--sea)}
+.nb dl{margin:12px 0 0;display:grid;gap:10px}
+.nb dt{font-size:13px;font-weight:700;color:var(--mute)}.nb dd{margin:2px 0 0}
+.nb .mj{background:light-dark(#f6ead0,#183b34);border-radius:14px;padding:10px 12px}.nb .mj dt{color:var(--goldk)}
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.refs a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-size:14px;color:var(--goldk);background:var(--card2)}
+@media(max-width:480px){nav a{font-size:11.5px;padding:8px 2px}nav svg{width:22px;height:22px}}
 /* azkar */
 .seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:16px}
 .seg button{flex:1;border:0;background:none;border-radius:12px;font-weight:700;min-height:46px;padding:6px 4px;font-size:15px}
@@ -234,6 +253,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
  <a href="#salat"><svg viewBox="0 0 24 24"><path d="M4 21V12q0-5 8-8 8 3 8 8v9zM12 4V1M2 21h20M10 21v-4a2 2 0 0 1 4 0v4"/></svg>الصلاة</a>
  <a href="#quran"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5C17 4 14 4.4 12 6zM12 6v14.5"/></svg>القرآن</a>
  <a href="#tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="1.6"/><circle cx="17.7" cy="6.3" r="1.6"/><circle cx="20" cy="12" r="1.6"/><circle cx="17.7" cy="17.7" r="1.6"/><circle cx="6.3" cy="6.3" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="6.3" cy="17.7" r="1.6"/><path d="M12 19v3M10.5 22h3"/></svg>الأذكار</a>
+ <a href="#anbiya"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 7.3l5-.7z"/><path d="M5 21h14"/></svg>الأنبياء</a>
 </nav></div>
 
 <main class="wrap">
@@ -329,6 +349,17 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
  </div>
 </section>
 
+<!-- ANBIYA -->
+<section id="v-anbiya" hidden>
+ <div class="card night anbhead"><p class="kicker">من آدم إلى محمد ﷺ</p><h2>الأنبياء والرسل في القرآن</h2>
+  <p>ذكر القرآن الكريم ٢٥ نبيًّا ورسولًا بأسمائهم. هون كل واحد منهم: لمين أُرسل، شو كانت رسالته، وشو كانت معجزته، مع الآيات اللي بتحكي عنه.</p>
+  <p class="mute" style="margin:0">«وَرُسُلًا قَدْ قَصَصْنَاهُمْ عَلَيْكَ مِن قَبْلُ وَرُسُلًا لَّمْ نَقْصُصْهُمْ عَلَيْكَ» (النساء ١٦٤)</p></div>
+ <div class="card mt"><div class="row"><div><label for="anbQ">ابحث عن نبي أو معجزة</label><input id="anbQ" type="search" placeholder="مثلاً: موسى، الحوت، النار"></div></div>
+  <div class="dchips anbc mt" id="anbChips"><button data-f="all" aria-selected="true">الكل (٢٥)</button><button data-f="azm" aria-selected="false">أولو العزم (٥)</button></div></div>
+ <div class="tline" id="anbList"></div>
+ <p class="mute" style="text-align:center">الترتيب تاريخي تقريبي. التفاصيل اللي مكتوب قبلها «يُقال» من كتب التفسير والسيرة، مش من نص القرآن.</p>
+</section>
+
 <!-- TASBIH -->
 <section id="v-tasbih" hidden>
  <div class="seg" role="tablist" id="seg"><button role="tab" data-p="tas">المسبحة</button><button role="tab" data-p="s">أذكار الصباح</button><button role="tab" data-p="m">أذكار المساء</button></div>
@@ -406,7 +437,7 @@ setInterval(()=>{const n=new Date();$('#clock').textContent=n.toLocaleTimeString
 header();
 
 /* ---------- routing ---------- */
-const views=['home','age','salat','quran','tasbih'];
+const views=['home','age','salat','quran','tasbih','anbiya'];
 function route(){
   const hh=location.hash.slice(1),v=hh==='qibla'?'salat':hh==='azkar'?'tasbih':views.includes(hh)?hh:'home';
   views.forEach(x=>$('#v-'+x).hidden=x!==v);
@@ -414,6 +445,7 @@ function route(){
   if(v==='quran')loadQuran();
   if(v==='salat')renderPrayers().then(()=>{if(hh==='qibla')goQibla()});else if(v!=='home')renderPrayers(true);
   if(v==='home')renderHome();
+  if(v==='anbiya')renderAnb();
   if(v==='tasbih'){if(hh==='azkar')setPane(azNow());else setPane(store.get('pane','tas'))}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
@@ -908,6 +940,49 @@ function azHome(){
   const m=azNow(),st=azState(m),its=azItems(m),done=its.filter(z=>(st[z.id]||0)>=z.n).length;
   $('#azLink').innerHTML=`<span>${done>=its.length?'✓ ':''}${m==='s'?'أذكار الصباح':'أذكار المساء'}<small>${done>=its.length?'خلّصتها اليوم، تقبّل الله':done?`${arNum(done)} من ${arNum(its.length)} خلصت، كمّل`:'هلّق وقتها، اكبس لتبلّش'}</small></span><span aria-hidden="true">←</span>`;
 }
+
+
+/* ---------- Prophets ---------- */
+// [name, honorific, laqab, sent to / place, mission, miracle / sign, refs [[surah,ayah,label]], ulul-azm]
+const ANB=[
+ ['آدم','عليه السلام','أبو البشر وأول الأنبياء','ذرّيته، أول إنسان على الأرض','جعله الله خليفة في الأرض، وعلّم أبناءه عبادة الله وحده وكيف يعيشون على الأرض. أخطأ بالأكل من الشجرة فتاب، فتاب الله عليه.','خلقه الله بيده من طين، بلا أب ولا أم، ونفخ فيه من روحه، وعلّمه الأسماء كلها، وأمر الملائكة فسجدوا له.',[[2,30,'البقرة ٣٠–٣٧'],[7,11,'الأعراف ١١'],[20,115,'طه ١١٥–١٢٢']]],
+ ['إدريس','عليه السلام','صدّيقًا نبيًّا','قومه، من نسل آدم بعد شيث','دعا الناس إلى التوحيد والصبر والعمل الصالح. يُقال إنه أول من خطّ بالقلم.','قال الله عنه: «ورفعناه مكانًا عليًّا»، ووصفه بالصدّيق والصابر.',[[19,56,'مريم ٥٦–٥٧'],[21,85,'الأنبياء ٨٥']]],
+ ['نوح','عليه السلام','أول الرسل إلى أهل الأرض','قومه، لما عبدوا الأصنام (ودًّا وسواعًا ويغوث ويعوق ونسرًا)','دعا قومه إلى عبادة الله ٩٥٠ سنة، ليلًا ونهارًا، سرًّا وجهارًا، وما آمن معه إلا قليل.','أمره الله ببناء السفينة، فجاء الطوفان فأغرق المكذّبين، ونجّى الله نوحًا ومن آمن معه ومن كل زوجين اثنين.',[[71,1,'سورة نوح'],[11,25,'هود ٢٥–٤٩'],[29,14,'العنكبوت ١٤']],1],
+ ['هود','عليه السلام','رسول عاد','قوم عاد في الأحقاف، جنوب جزيرة العرب','نهى قومه عن الشرك والتكبّر والبطش، وذكّرهم بنعمة الله عليهم بالقوة والأنعام والجنات.','تحدّاهم وحده: «فكيدوني جميعًا ثم لا تنظرون»، فما استطاعوا أن يضرّوه. ثم أرسل الله على المكذّبين ريحًا صرصرًا عاتية سبع ليالٍ وثمانية أيام، ونجّى المؤمنين.',[[11,50,'هود ٥٠–٦٠'],[46,21,'الأحقاف ٢١–٢٥'],[69,6,'الحاقة ٦–٨']]],
+ ['صالح','عليه السلام','رسول ثمود','قوم ثمود في الحِجر (مدائن صالح)، شمال الحجاز','دعا قومه للتوحيد، وكانوا ينحتون من الجبال بيوتًا، فذكّرهم بنعمة الله ونهاهم عن الفساد.','الناقة: آية من الله، لها شِرب يوم ولهم شِرب يوم. فلما عقروها جاءتهم الصيحة فأصبحوا في ديارهم جاثمين.',[[11,61,'هود ٦١–٦٨'],[26,141,'الشعراء ١٤١–١٥٨'],[91,11,'الشمس ١١–١٥']]],
+ ['إبراهيم','عليه السلام','خليل الرحمن وأبو الأنبياء','قومه في العراق، ثم هاجر إلى الشام، وأسكن ذريّته في مكة','حاجّ قومه والنمرود في عبادة الأصنام وكسّرها، وبنى الكعبة مع ابنه إسماعيل، ودعا الناس إلى الحج. من نسله جاء أكثر الأنبياء.','ألقوه في النار فقال الله: «يا نار كوني بردًا وسلامًا على إبراهيم». وأراه الله كيف يحيي الموتى بالطيور الأربعة.',[[21,51,'الأنبياء ٥١–٧٠'],[2,258,'البقرة ٢٥٨–٢٦٠'],[2,124,'البقرة ١٢٤–١٢٩']],1],
+ ['لوط','عليه السلام','ابن أخي إبراهيم','أهل سدوم، قرب البحر الميت','آمن بإبراهيم وهاجر معه، ثم أُرسل إلى قوم يأتون الفاحشة، فنهاهم ودعاهم إلى الطهارة والتوحيد.','جاءته الملائكة في صورة رجال، فجعل الله عالي قريتهم سافلها وأمطر عليهم حجارة من سجّيل، ونجّاه وأهله إلا امرأته.',[[11,77,'هود ٧٧–٨٣'],[26,160,'الشعراء ١٦٠–١٧٥'],[15,61,'الحجر ٦١–٧٧']]],
+ ['إسماعيل','عليه السلام','الذبيح وجدّ العرب','العرب في مكة (قبيلة جُرهم)','رفع قواعد الكعبة مع أبيه إبراهيم، وكان صادق الوعد، يأمر أهله بالصلاة والزكاة. من نسله جاء محمد ﷺ.','صبر لما رأى أبوه في المنام أنه يذبحه، ففداه الله بذِبح عظيم. ونبع ماء زمزم له وهو رضيع في وادٍ بلا ماء.',[[37,101,'الصافات ١٠١–١٠٧'],[19,54,'مريم ٥٤–٥٥'],[2,127,'البقرة ١٢٧']]],
+ ['إسحاق','عليه السلام','ابن إبراهيم من سارة','أهل الشام','نبي دعا إلى التوحيد، ومن نسله جاء أنبياء بني إسرائيل.','بشّرت به الملائكة أمّه سارة وهي عجوز وأبوه شيخ كبير، وبشّرتها معه بابنه يعقوب.',[[11,71,'هود ٧١–٧٣'],[37,112,'الصافات ١١٢–١١٣']]],
+ ['يعقوب','عليه السلام','إسرائيل، أبو الأسباط','أهل الشام، ثم انتقل إلى مصر','وصّى بنيه بالتوحيد: «يا بنيّ إن الله اصطفى لكم الدين فلا تموتنّ إلا وأنتم مسلمون». إليه يُنسب بنو إسرائيل.','صبر صبرًا جميلًا على فقد يوسف حتى ابيضّت عيناه من الحزن، فلما أُلقي قميص يوسف على وجهه ارتدّ بصيرًا.',[[2,132,'البقرة ١٣٢–١٣٣'],[12,93,'يوسف ٩٣–٩٦']]],
+ ['يوسف','عليه السلام','الصدّيق','أهل مصر','ألقاه إخوته في البئر، وبيع في مصر، وسُجن ظلمًا فدعا من في السجن إلى التوحيد، ثم صار على خزائن مصر وأنقذ الناس من سنين القحط.','علّمه الله تأويل الرؤى، ففسّر رؤيا الملك عن السبع البقرات. وأوتي شطر الحسن، وعُرف بعفّته وصبره وعفوه عن إخوته.',[[12,4,'سورة يوسف'],[12,43,'يوسف ٤٣–٤٩'],[12,92,'يوسف ٩٢']]],
+ ['أيوب','عليه السلام','مثال الصبر','قومه، ويُقال في حوران بالشام','نبي دعا إلى التوحيد، وصار قدوة في الصبر على البلاء والشكر في النعمة.','ابتُلي في جسده وماله وأهله سنين فصبر، فقال الله له: «اركض برجلك هذا مغتسل بارد وشراب»، فشفاه الله وردّ عليه أهله ومثلهم معهم.',[[21,83,'الأنبياء ٨٣–٨٤'],[38,41,'ص ٤١–٤٤']]],
+ ['شعيب','عليه السلام','خطيب الأنبياء','أهل مدين وأصحاب الأيكة، شمال غرب الجزيرة','دعا قومه إلى التوحيد، ونهاهم عن تطفيف الكيل والميزان وبخس الناس أشياءهم والفساد في الأرض.','لما كذّبوه أخذتهم الرجفة والصيحة، وأخذ أصحاب الأيكة عذاب يوم الظُّلّة، ونجّاه الله ومن آمن معه.',[[11,84,'هود ٨٤–٩٥'],[7,85,'الأعراف ٨٥–٩٣'],[26,176,'الشعراء ١٧٦–١٩١']]],
+ ['موسى','عليه السلام','كليم الله','فرعون وبنو إسرائيل في مصر','دعا فرعون إلى عبادة الله، وأخرج بني إسرائيل من ظلمه، وأنزل الله عليه التوراة، وكلّمه الله تكليمًا.','العصا تصير حيّة تسعى، واليد البيضاء، وانفلاق البحر، والآيات التسع (الطوفان والجراد والقُمّل والضفادع والدم…)، وتفجّر الماء من الحجر اثنتي عشرة عينًا.',[[20,9,'طه ٩–٧٩'],[26,10,'الشعراء ١٠–٦٨'],[7,133,'الأعراف ١٣٣'],[2,60,'البقرة ٦٠']],1],
+ ['هارون','عليه السلام','وزير موسى وأخوه','فرعون وبنو إسرائيل في مصر','كان أفصح لسانًا من موسى، فجعله الله وزيرًا ونبيًّا معه، وخلفه في قومه لما ذهب موسى لميقات ربه.','شارك موسى في الرسالة والآيات، استجابةً لدعاء موسى: «واجعل لي وزيرًا من أهلي، هارون أخي».',[[20,29,'طه ٢٩–٣٦'],[19,53,'مريم ٥٣'],[20,90,'طه ٩٠–٩٤']]],
+ ['ذو الكفل','عليه السلام','من الصابرين الأخيار','قومه','ذكره الله مع الصابرين والأخيار. يُقال إنه تكفّل بأمر فوفّى به، فسُمّي ذا الكفل.','لم يذكر القرآن له معجزة مخصوصة، وأثنى عليه بالصبر والصلاح.',[[21,85,'الأنبياء ٨٥–٨٦'],[38,48,'ص ٤٨']]],
+ ['داود','عليه السلام','النبي الملك','بنو إسرائيل في فلسطين','قتل جالوت وهو شاب، فآتاه الله الملك والنبوة والحكمة وفصل الخطاب، وأنزل عليه الزبور، وكان يصوم يومًا ويفطر يومًا.','ألان الله له الحديد فصنع منه الدروع، وكانت الجبال والطير تسبّح معه إذا سبّح بصوته الحسن.',[[2,251,'البقرة ٢٥١'],[34,10,'سبأ ١٠–١١'],[38,17,'ص ١٧–٢٦']]],
+ ['سليمان','عليه السلام','النبي الملك ابن داود','بنو إسرائيل، ودعا ملكة سبأ في اليمن','حكم بالعدل، وبنى وعمّر، ودعا بلقيس ملكة سبأ وقومها إلى عبادة الله فأسلمت مع سليمان لله رب العالمين.','سخّر الله له الريح والجن، وعلّمه منطق الطير وفهم كلام النملة، وأسال له عين القِطر (النحاس)، وأعطاه ملكًا لا ينبغي لأحد من بعده.',[[27,15,'النمل ١٥–٤٤'],[34,12,'سبأ ١٢–١٤'],[38,35,'ص ٣٥–٤٠']]],
+ ['إلياس','عليه السلام','من المرسلين','قومه الذين عبدوا صنمًا اسمه «بعل»، ويُقال إنهم أهل بعلبك في لبنان','نهى قومه عن عبادة بعل: «أتدعون بعلًا وتذرون أحسن الخالقين»، ودعاهم إلى عبادة الله ربهم ورب آبائهم.','لم يذكر القرآن له معجزة مخصوصة، وقال: «سلامٌ على إل ياسين».',[[37,123,'الصافات ١٢٣–١٣٢'],[6,85,'الأنعام ٨٥']]],
+ ['اليسع','عليه السلام','من الأخيار','بنو إسرائيل، بعد إلياس','خلف إلياس في دعوة بني إسرائيل إلى التوحيد والعمل بالتوراة.','لم يذكر القرآن له معجزة مخصوصة، وعدّه من الأخيار المفضّلين على العالمين.',[[6,86,'الأنعام ٨٦'],[38,48,'ص ٤٨']]],
+ ['يونس','عليه السلام','ذو النون، صاحب الحوت','أهل نينوى قرب الموصل في العراق','دعا قومه إلى التوحيد، ثم خرج غاضبًا قبل أن يأذن الله له، فابتُلي ثم عاد إليهم فآمنوا كلهم.','التقمه الحوت فنادى في الظلمات: «لا إله إلا أنت سبحانك إني كنت من الظالمين»، فنجّاه الله. وقومه الوحيدون الذين آمنوا جميعًا فكُشف عنهم العذاب.',[[37,139,'الصافات ١٣٩–١٤٨'],[21,87,'الأنبياء ٨٧–٨٨'],[10,98,'يونس ٩٨']]],
+ ['زكريا','عليه السلام','كافل مريم','بنو إسرائيل في بيت المقدس','كان يخدم في المحراب ويدعو إلى الله، وكفل مريم ابنة عمران، وكان يجد عندها رزقًا من الله.','رزقه الله يحيى وهو شيخ كبير وامرأته عاقر، وجعل آيته ألّا يكلّم الناس ثلاث ليالٍ وهو سويّ.',[[19,2,'مريم ٢–١١'],[3,37,'آل عمران ٣٧–٤١']]],
+ ['يحيى','عليه السلام','السيّد الحصور','بنو إسرائيل في فلسطين','صدّق بعيسى، ودعا الناس إلى التوبة والعمل بالتوراة، وكان بارًّا بوالديه.','لم يُسمَّ أحد قبله بهذا الاسم، وآتاه الله الحكم وهو صبي: «يا يحيى خذ الكتاب بقوة وآتيناه الحكم صبيًّا».',[[19,7,'مريم ٧–١٥'],[3,39,'آل عمران ٣٩']]],
+ ['عيسى','عليه السلام','المسيح ابن مريم، روح الله وكلمته','بنو إسرائيل في فلسطين','أنزل الله عليه الإنجيل مصدّقًا للتوراة، ودعا بني إسرائيل إلى عبادة الله وحده، وبشّر برسول يأتي من بعده اسمه أحمد.','وُلد من غير أب، وتكلّم في المهد، وأحيا الموتى وأبرأ الأكمه والأبرص بإذن الله، وصنع من الطين كهيئة الطير فيكون طيرًا بإذن الله، ونزلت المائدة من السماء، ثم رفعه الله إليه.',[[19,16,'مريم ١٦–٣٤'],[3,45,'آل عمران ٤٥–٥٥'],[5,110,'المائدة ١١٠–١١٥'],[61,6,'الصف ٦']],1],
+ ['محمد','ﷺ','خاتم الأنبياء والمرسلين','الناس كافّة، من مكة ثم المدينة','أنزل الله عليه القرآن، وأرسله رحمة للعالمين إلى الناس جميعًا، فأتمّ الله به الدين، ولا نبي بعده.','القرآن الكريم، معجزته الخالدة. والإسراء من مكة إلى بيت المقدس ثم المعراج إلى السماوات، وانشقاق القمر، ونبع الماء من بين أصابعه.',[[33,40,'الأحزاب ٤٠'],[17,1,'الإسراء ١'],[54,1,'القمر ١'],[21,107,'الأنبياء ١٠٧']],1]
+];
+let anbF='all';
+function renderAnb(){
+  const q=pn($('#anbQ').value||'');
+  const list=ANB.map((a,i)=>[a,i]).filter(([a])=>(anbF==='all'||a[7])&&(!q||pn(a.slice(0,6).join(' ')).includes(q)));
+  $('#anbList').innerHTML=list.length?list.map(([a,i])=>`<article class="nb${a[7]?' azm':''}" id="nb${i+1}">
+   <div class="nbh"><span class="star nbs">${arNum(i+1)}</span><div><h3>${esc(a[0])} <small>${esc(a[1])}</small></h3><p class="mute">${esc(a[2])}${a[7]?' · <b class="az">من أولي العزم</b>':''}</p></div></div>
+   <dl><div><dt>أُرسل إلى</dt><dd>${esc(a[3])}</dd></div><div><dt>رسالته ودوره</dt><dd>${esc(a[4])}</dd></div><div class="mj"><dt>معجزته وآيته</dt><dd>${esc(a[5])}</dd></div></dl>
+   <div class="refs">${a[6].map(([s,v,l])=>`<a href="#quran" data-go="${s}:${v}">${esc(l)}</a>`).join('')}</div></article>`).join(''):'<p class="mute">ما في نتائج.</p>';
+}
+$('#anbQ').addEventListener('input',renderAnb);
+$('#anbChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;anbF=b.dataset.f;document.querySelectorAll('#anbChips button').forEach(x=>x.setAttribute('aria-selected',x===b));renderAnb()});
+$('#anbList').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();const [s,k]=a.dataset.go.split(':').map(Number);location.hash='quran';loadQuran().then(()=>showSurah(s,false,k))});
 
 /* ---------- Quran ---------- */
 const LANGS=[['en','English'],['fr','Français'],['es','Español'],['tr','Türkçe']];
