@@ -12,3 +12,4 @@ jobs/
 *.jpg
 *.webp
 *.tflite
+__pycache__/
