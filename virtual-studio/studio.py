@@ -97,6 +97,16 @@ def probe(path):
     }
 
 
+def standard_fps(f):
+    """Snap a phone's measured average (e.g. 29.9988) to the nearest standard rate."""
+    std = {"24000/1001": 23.976, "24/1": 24, "25/1": 25, "30000/1001": 29.97, "30/1": 30,
+           "50/1": 50, "60000/1001": 59.94, "60/1": 60}
+    if not f:
+        return "30/1"
+    best = min(std, key=lambda k: abs(std[k] - f))
+    return best if abs(std[best] - f) < 0.1 else str(Fraction(f).limit_denominator(1001))
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -247,7 +257,7 @@ def cmd_prepare(args):
     dur = min(args.duration, max(info["duration"] - start, 0))
     if dur <= 0.5:
         raise StudioError("The chosen window is empty: check --start and --duration.")
-    fps = info["fps_fraction"] if info["fps"] else "30/1"
+    fps = standard_fps(info["fps"])
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     job = Path(args.out) / f"{stamp}_{args.preset}_{args.mode}"
     print(f"Job: {job}\nSource: {args.video} ({info['display_width']}x{info['display_height']}, "
@@ -378,7 +388,7 @@ def cmd_composite(args):
     try:
         composite.run(src=job / "test_source.mp4", plate=Path(plate), out=raw,
                       model=Path(args.model), blur=args.plate_blur, color=args.color_match,
-                      smooth=args.smooth)
+                      smooth=args.smooth, keep_bottom=args.keep_bottom, erode=args.erode)
     except (RuntimeError, OSError) as e:
         hint = (" On Linux, MediaPipe needs libEGL: sudo apt-get install libegl1 libgles2."
                 if "libEGL" in str(e) or "libGLES" in str(e) else "")
@@ -433,6 +443,9 @@ def main():
     s.add_argument("--plate-blur", type=float, default=6.0, help="background blur (depth of field)")
     s.add_argument("--color-match", type=float, default=0.35, help="0-1 pull of your colors to the set")
     s.add_argument("--smooth", type=float, default=0.6, help="0-0.9 temporal matte smoothing")
+    s.add_argument("--keep-bottom", type=float, default=0.0,
+                   help="share of the frame height, from the bottom, kept from the real video (a table)")
+    s.add_argument("--erode", type=int, default=2, help="pixels to pull the person edge in")
     s.set_defaults(fn=cmd_composite)
 
     args = ap.parse_args()

@@ -50,7 +50,7 @@ def _color_match(fg, plate, matte, strength):
     return cv2.cvtColor(np.clip(out, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
 
 
-def run(src, plate, out, model, blur=6.0, color=0.35, smooth=0.6):
+def run(src, plate, out, model, blur=6.0, color=0.35, smooth=0.6, keep_bottom=0.0, erode=2):
     import mediapipe as mp
     seg = _segmenter(model)
     plate_img = cv2.imread(str(plate))
@@ -64,6 +64,15 @@ def run(src, plate, out, model, blur=6.0, color=0.35, smooth=0.6):
     if blur > 0:
         plate_img = cv2.GaussianBlur(plate_img, (0, 0), blur)
     plate_f = plate_img.astype(np.float32)
+
+    # rows kept from the real video (e.g. the table you lean on), with a soft 24 px edge
+    keep = np.zeros((H, 1), np.float32)
+    if keep_bottom > 0:
+        y = int(H * (1 - keep_bottom))
+        keep[y:] = 1.0
+        ramp = np.linspace(0, 1, 24, dtype=np.float32)[:, None]
+        keep[max(y - 24, 0):y] = ramp[-(y - max(y - 24, 0)):]
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * erode + 1, 2 * erode + 1)) if erode else None
 
     cap = cv2.VideoCapture(str(src))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
@@ -89,8 +98,11 @@ def run(src, plate, out, model, blur=6.0, color=0.35, smooth=0.6):
             if prev is not None:
                 matte = smooth * prev + (1 - smooth) * matte
             prev = matte
-            m = np.clip((matte - 0.35) / 0.3, 0, 1)  # tighten the soft ramp
-            m = cv2.GaussianBlur(m, (0, 0), 1.5)[..., None]
+            m = np.clip((matte - 0.45) / 0.3, 0, 1)  # tighten the soft ramp
+            if kernel is not None:
+                m = cv2.erode(m, kernel)  # pull the edge in: removes the dark halo of the old room
+            m = cv2.GaussianBlur(m, (0, 0), 1.5)
+            m = np.maximum(m, keep)[..., None]
             fg = _color_match(frame, plate_img, m[..., 0], color).astype(np.float32)
             comp = fg * m + plate_f * (1 - m)
             enc.stdin.write(np.clip(comp, 0, 255).astype(np.uint8).tobytes())
