@@ -1,0 +1,96 @@
+{
+  "_note": "Crop boxes are in pixels of the original 1672x941 reference images. A 9:16 crop of a 941 px tall image is 529 px wide. 'has_person' references are framing/wardrobe targets only and must never be used as a background plate.",
+  "presets": {
+    "bf-office": {
+      "file": "Barrage Finance Studio Office.png",
+      "label": "Barrage Finance studio office (desk, mesh chair, world map, logo wall)",
+      "has_person": false,
+      "crop_x": 455,
+      "seat": "black ergonomic mesh office chair with headrest, white desk behind",
+      "wardrobe": null,
+      "set": "bright apartment office, cream wall with black world-map decal, dark bookshelf with warm lamps and plants, white desk, warm floor lamp, grey curtains and snowy window, warm evening light",
+      "avoid": "softbox, tripod, camera, wall logo text unless approved"
+    },
+    "cozy-armchair": {
+      "file": "Cozy Living Room Recording Setup.png",
+      "label": "Cozy living room, cream boucle armchair",
+      "has_person": false,
+      "crop_x": 395,
+      "seat": "cream boucle armchair with navy cushion",
+      "wardrobe": null,
+      "set": "warm living room, wooden floating shelves with plants and globe, tripod floor lamp, framed black-and-white mountain print, potted palm, warm amber lighting",
+      "avoid": "softbox, tripod, camera, exercise bike"
+    },
+    "three-angle-a": {
+      "file": "Cozy Three-Angle Home Studio Setup.png",
+      "label": "Three-angle overview, panel A (grey armchair)",
+      "has_person": false,
+      "crop_x": 12,
+      "seat": "dark grey armchair with navy cushion",
+      "wardrobe": null,
+      "set": "shelves with books and globe, tripod floor lamp, side table, plants, warm light",
+      "avoid": "phone on tripod, softbox"
+    },
+    "three-angle-b": {
+      "file": "Cozy Three-Angle Home Studio Setup.png",
+      "label": "Three-angle overview, panel B (desk and world map)",
+      "has_person": false,
+      "crop_x": 571,
+      "seat": "black office chair at white desk",
+      "wardrobe": null,
+      "set": "black world-map wall decal, white desk with laptop, globe lamp, plants, bookshelf",
+      "avoid": "phone on tripod, softbox"
+    },
+    "three-angle-c": {
+      "file": "Cozy Three-Angle Home Studio Setup.png",
+      "label": "Three-angle overview, panel C (sofa and window)",
+      "has_person": false,
+      "crop_x": 1131,
+      "seat": "grey sofa with mustard cushions",
+      "wardrobe": null,
+      "set": "grey sofa, mustard cushions, cream throw, grey curtains, snowy city window, coffee table with candle",
+      "avoid": "phone on tripod, softbox"
+    },
+    "modern-office-portrait": {
+      "file": "Modern Home Office Studio Setup.png",
+      "label": "Modern home office portrait (black office chair, white sweater)",
+      "has_person": true,
+      "crop_x": 543,
+      "seat": "black high-back office chair",
+      "wardrobe": "white crew-neck knit sweater, black smartwatch",
+      "set": "world-map wall decal, white desk with laptop and globe lamp, bookshelf with plants and warm lamp, grey curtains and window at right, mustard sofa cushions",
+      "avoid": "softbox, the reference person"
+    },
+    "living-room-sofa": {
+      "file": "Modern Living Room Vlogging Setup.png",
+      "label": "Modern living room, sofa and big window (no chair)",
+      "has_person": false,
+      "crop_x": 635,
+      "seat": "grey sofa (no chair in reference)",
+      "wardrobe": null,
+      "set": "grey sofa with navy and cream cushions, fiddle-leaf fig, framed mountain print, wood coffee table with candle, snowy city window, grey curtains",
+      "avoid": "softbox, tripod, camera, microphone"
+    },
+    "thoughtful-portrait": {
+      "file": "Thoughtful Home Studio Portrait.png",
+      "label": "Thoughtful portrait (cream armchair, white knit sweater)",
+      "has_person": true,
+      "crop_x": 600,
+      "seat": "cream boucle armchair",
+      "wardrobe": "white textured crew-neck knit sweater, black smartwatch, small lavalier mic",
+      "set": "dark bookshelf with plants and warm lamp, framed mountain print, grey curtains, large snowy window, grey sofa with navy cushions, side table with candle",
+      "avoid": "softbox, the reference person, the reference person's hand pose"
+    },
+    "warm-portrait": {
+      "file": "Warm Home Studio Portrait.png",
+      "label": "Warm portrait (grey armchair, world map, desk behind)",
+      "has_person": true,
+      "crop_x": 590,
+      "seat": "grey upholstered armchair",
+      "wardrobe": "white knit crew-neck sweater, dark trousers, silver watch, small lavalier mic",
+      "set": "black world-map wall decal, white desk with laptop, globe lamp, bookshelf with warm lamp and plants, framed mountain print, grey sofa, wood coffee table with candle, warm evening light",
+      "avoid": "softbox, the reference person"
+    }
+  },
+  "identity_photo": "IMG_5788.webp"
+}

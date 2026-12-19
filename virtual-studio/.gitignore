@@ -1,0 +1,14 @@
+# Private material: never commit (this repository is public)
+input/
+output/
+references/
+models/
+jobs/
+.env
+*.mp4
+*.mov
+*.wav
+*.png
+*.jpg
+*.webp
+*.tflite
